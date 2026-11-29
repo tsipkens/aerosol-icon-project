@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aerosol-icon-project</title>
+<title>aerosol icon project</title>
+<meta name="description" content="An open source set of icons for aerosol instrumentation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3E.i%7Bstroke:%230B1220;fill:%230B1220%7D.p%7Bfill:%232F6BFF%7D@media(prefers-color-scheme:dark)%7B.i%7Bstroke:%23F2F5FA;fill:%23F2F5FA%7D.p%7Bfill:%235C8DFF%7D%7D%3C/style%3E%3Cpath class='i' d='M70 16H30a14 14 0 0 0-14 14v60a14 14 0 0 0 14 14h60a14 14 0 0 0 14-14V50' fill='none' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle class='i' stroke='none' cx='46' cy='74' r='14'/%3E%3Ccircle class='p' cx='74' cy='46' r='8'/%3E%3Ccircle class='p' cx='94' cy='26' r='4.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,11 +16,23 @@
 <div class="top">
   <div class="wrap">
     <div class="head">
-      <h1><span id="title">aerosol-icon-project</span><span class="count" id="count"></span></h1>
+      <h1>
+        <a class="brand" href="./" aria-label="aerosol icon project">
+          <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M70 16H30a14 14 0 0 0-14 14v60a14 14 0 0 0 14 14h60a14 14 0 0 0 14-14V50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="46" cy="74" r="14" fill="currentColor"/>
+            <circle class="p" cx="74" cy="46" r="8"/>
+            <circle class="p" cx="94" cy="26" r="4.5"/>
+          </svg>
+          <span class="wm"><b>aerosol</b><span>icon project</span></span>
+        </a>
+        <span class="count" id="count"></span>
+      </h1>
       <div class="tools">
-        <label class="size">Size
-          <input type="range" id="size" min="48" max="128" value="128" aria-label="Icon size">
+        <label class="size">size
+          <input type="range" id="size" min="48" max="128" value="96" aria-label="Icon size">
         </label>
+        <a class="btn" href="https://github.com/tsipkens/aerosol-icon-project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>GitHub</a>
         <button class="switch" id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle theme">
           <span class="knob">
             <svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none"/></svg>
@@ -29,7 +43,8 @@
     </div>
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" placeholder="Search icons" autocomplete="off" spellcheck="false" aria-label="Search icons">
+      <input id="q" placeholder="Search instruments" autocomplete="off" spellcheck="false" aria-label="Search icons">
+      <span class="kbd" aria-hidden="true">/</span>
       <button class="clear" id="clear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
@@ -49,6 +64,11 @@
     <button class="btn primary" id="choose" hidden>Choose folder</button>
   </div>
 </main>
+
+<footer class="wrap foot">
+  <span>Open source icons for aerosol instrumentation · GPL-3.0</span>
+  <span><a href="https://github.com/tsipkens/aerosol-icon-project">github.com/tsipkens/aerosol-icon-project</a> · <a href="https://doi.org/10.5281/zenodo.22691988">DOI</a></span>
+</footer>
 
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Icon details">
   <header>
