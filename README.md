@@ -24,19 +24,15 @@
 
 A public icon pack for a range of common aerosol-related devices: particle counters, mobility and mass analyzers, samplers, generators, diluters, and the equipment around them. The icons are provided as SVGs (a subset) or in PPTX (the full set). Click the preview above to browse them all.
 
----
-
 ## Using the icons
 
 | I want… | Go to |
 | :-- | :-- |
 | A single icon for a web page, poster, or paper | [`svg/`](svg), one file per icon, named after the instrument (e.g. `cpc.svg`) |
 | The full icon set, editable in PowerPoint | [`icons.pptx`](icons.pptx) |
-| A quick visual index | [`icons.pdf`](icons.pdf) or the [online gallery](https://tsipkens.github.io/aerosol-icon-project/) |
+| A quick visual index | [online gallery](https://tsipkens.github.io/aerosol-icon-project/) |
 
 Missing an instrument? [Open an issue](../../issues) and say which device you need. A photo or product page helps.
-
----
 
 ## Style guide
 
@@ -81,11 +77,11 @@ The icons are meant to read as one family. They keep the detail that makes each 
 | ![#C5D2EA](https://img.shields.io/badge/-%20%20%20%20-C5D2EA?style=flat) | Mid tint | `#C5D2EA` | Secondary panels |
 | ![#5B6B8A](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Slate | `#5B6B8A` | Recesses, shadows |
 | ![#0B1220](https://img.shields.io/badge/-%20%20%20%20-0B1220?style=flat) | Ink | `#0B1220` | Outline, dark housings |
-| ![#2F6BFF](https://img.shields.io/badge/-%20%20%20%20-2F6BFF?style=flat) | Blue | `#2F6BFF` | Accent (also the logo accent) |
-| ![#9DBBFF](https://img.shields.io/badge/-%20%20%20%20-9DBBFF?style=flat) | Light blue | `#9DBBFF` | Accent |
+| ![#2F6BFF](https://img.shields.io/badge/-%20%20%20%20-2F6BFF?style=flat) | Blue | `#2F6BFF` | Accent |
+| ![#9FD5FD](https://img.shields.io/badge/-%20%20%20%20-9DBBFF?style=flat) | Light blue | `#9FD5FD` | Accent |
 | ![#F5B700](https://img.shields.io/badge/-%20%20%20%20-F5B700?style=flat) | Amber | `#F5B700` | Accent |
-| ![#E5484D](https://img.shields.io/badge/-%20%20%20%20-E5484D?style=flat) | Red | `#E5484D` | Accent |
-| ![#12A579](https://img.shields.io/badge/-%20%20%20%20-12A579?style=flat) | Green | `#12A579` | Accent |
+| ![#D9253A](https://img.shields.io/badge/-%20%20%20%20-E5484D?style=flat) | Red | `#D9253A` | Accent |
+| ![#02B256](https://img.shields.io/badge/-%20%20%20%20-12A579?style=flat) | Green | `#02B256` | Accent |
 
 **NOTE**: Icons are being updated to match this palette. The neutral tones are not currently reflected and may be updated. 
 
@@ -130,7 +126,6 @@ Contributions can be made, whether by way of a new icon, a fix, or a request. Re
 - [ ] If you removed one more detail, it would stop being recognizable (otherwise, remove it)
 - [ ] The file name follows the [naming](#naming) convention -->
 
----
 
 ### Citing
 
@@ -146,6 +141,5 @@ If you use these icons in a publication or presentation, please cite the project
 }
 ```
 
----
 
 Released under the <a href="LICENSE">GPL-3.0 license</a>. The mark and icons are part of this repository.

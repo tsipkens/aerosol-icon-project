@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aerosol icon project</title>
 <meta name="description" content="An open source set of icons for aerosol instrumentation.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3E.i%7Bstroke:%230B1220;fill:%230B1220%7D.p%7Bfill:%232F6BFF%7D@media(prefers-color-scheme:dark)%7B.i%7Bstroke:%23F2F5FA;fill:%23F2F5FA%7D.p%7Bfill:%235C8DFF%7D%7D%3C/style%3E%3Cpath class='i' d='M70 16H30a14 14 0 0 0-14 14v60a14 14 0 0 0 14 14h60a14 14 0 0 0 14-14V50' fill='none' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle class='i' stroke='none' cx='46' cy='74' r='14'/%3E%3Ccircle class='p' cx='74' cy='46' r='8'/%3E%3Ccircle class='p' cx='94' cy='26' r='4.5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M70 16H30a14 14 0 0 0-14 14v60a14 14 0 0 0 14 14h60a14 14 0 0 0 14-14V50' fill='none' stroke='%237A8CB4' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='74' r='15' fill='%237A8CB4'/%3E%3Ccircle cx='74' cy='46' r='9' fill='%234D82FF'/%3E%3Ccircle cx='94' cy='26' r='5.5' fill='%234D82FF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,7 +44,6 @@
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" placeholder="Search instruments" autocomplete="off" spellcheck="false" aria-label="Search icons">
-      <span class="kbd" aria-hidden="true">/</span>
       <button class="clear" id="clear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
@@ -65,9 +64,11 @@
   </div>
 </main>
 
-<footer class="wrap foot">
-  <span>Open source icons for aerosol instrumentation · GPL-3.0</span>
-  <span><a href="https://github.com/tsipkens/aerosol-icon-project">github.com/tsipkens/aerosol-icon-project</a> · <a href="https://doi.org/10.5281/zenodo.22691988">DOI</a></span>
+<footer class="foot">
+  <div class="foot-in">
+    <span><b>Open source</b> icons for aerosol instrumentation. Released under GPL-3.0.</span>
+    <span><a href="https://github.com/tsipkens/aerosol-icon-project">GitHub</a> &nbsp;·&nbsp; <a href="https://doi.org/10.5281/zenodo.22691988">DOI</a></span>
+  </div>
 </footer>
 
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Icon details">
@@ -83,7 +84,8 @@
     <button class="btn primary wide" id="copySvg">Copy SVG</button>
     <button class="btn" id="copyJsx">Copy JSX</button>
     <button class="btn" id="copyName">Copy name</button>
-    <button class="btn wide" id="download">Download .svg</button>
+    <button class="btn" id="download">Download .svg</button>
+    <button class="btn" id="downloadPng">Download .png</button>
   </div>
   <pre id="pCode"></pre>
 </aside>
@@ -263,6 +265,26 @@ $('download').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([cur().svg], { type: 'image/svg+xml' }));
   a.download = cur().name + '.svg'; a.click(); URL.revokeObjectURL(a.href);
+};
+// PNG export: rasterise the SVG on a canvas (transparent background, 1024 px on the long side).
+$('downloadPng').onclick = () => {
+  const ic = cur(), vb = (ic.svg.match(/viewBox="([^"]+)"/) || [])[1];
+  const [, , vw, vh] = (vb || '').split(/[\s,]+/).map(Number);
+  if (!vw || !vh) { toast('Couldn’t export PNG'); return; }
+  const k = 1024 / Math.max(vw, vh), w = Math.round(vw * k), h = Math.round(vh * k);
+  const url = URL.createObjectURL(new Blob([ic.svg.replace(/<svg /, `<svg width="${w}" height="${h}" `)], { type: 'image/svg+xml' }));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ic.name + '.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Couldn’t export PNG'); };
+  img.src = url;
 };
 $('close').onclick = closePanel; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 
