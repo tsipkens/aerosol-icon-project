@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-8.25235849056605 -46.6132075471699 99.1698113207547 134.358490566038" width="99.1698113207547px" height="134.358490566038px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
-  <rect id="bounding-box" x="-8.25235849056605" y="-46.6132075471699" width="99.1698113207547" height="134.358490566038" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0235849056603774)"><g id="icon"><g class="Group">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-6.4481132075472 -21.2712264150943 95.561320754717 83.6745283018868" width="95.561320754717px" height="83.6745283018868px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <rect id="bounding-box" x="-6.4481132075472" y="-21.2712264150943" width="95.561320754717" height="83.6745283018868" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0235849056603774)"><g id="icon"><g class="Group">
        <g class="com.sun.star.drawing.CustomShape">
         <g id="id8">
          <path fill="rgb(217,217,217)" stroke="none" d="M 2527,792 L 2527,792 C 2527,788 2528,785 2530,781 2532,778 2534,776 2538,774 2541,772 2544,771 2548,771 L 2996,771 2996,771 C 3000,771 3003,772 3007,774 3010,776 3012,778 3014,782 3016,785 3017,788 3017,792 L 3017,792 3018,876 3018,876 C 3018,880 3017,883 3015,887 3013,890 3011,892 3007,894 3004,896 3001,897 2997,897 L 2548,898 2548,898 C 2544,898 2541,897 2537,895 2534,893 2532,891 2530,887 2528,884 2527,881 2527,877 L 2527,792 Z " />
