@@ -72,10 +72,11 @@ The icons are meant to read as one family. They keep the detail that makes each 
 
 | | Name | Hex | Used for |
 | :-: | :-- | :-- | :-- |
-| ![#FFFFFF](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat) | White | `#FFFFFF` | Screens, highlights |
-| ![#E6EDF8](https://img.shields.io/badge/-%20%20%20%20-E6EDF8?style=flat) | Tint | `#E6EDF8` | Main body |
-| ![#C5D2EA](https://img.shields.io/badge/-%20%20%20%20-C5D2EA?style=flat) | Mid tint | `#C5D2EA` | Secondary panels |
-| ![#5B6B8A](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Slate | `#5B6B8A` | Recesses, shadows |
+| ![#F2F2F2](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat) | Off-white | `#F2F2F2` | White instrument faces |
+| ![#D9D9D9](https://img.shields.io/badge/-%20%20%20%20-E6EDF8?style=flat) | Standard gray | `#D9D9D9` | Main body |
+| ![#BFBFBF](https://img.shields.io/badge/-%20%20%20%20-C5D2EA?style=flat) | Mid tint | `#BFBFBF` | Secondary panels |
+| ![#9B9B9B](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Slate | `#9B9B9B` | Dark regions |
+| ![#9B9B9B](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Off-black | `#9B9B9B` | Black instrument faces |
 | ![#0B1220](https://img.shields.io/badge/-%20%20%20%20-0B1220?style=flat) | Ink | `#0B1220` | Outline, dark housings |
 | ![#2F6BFF](https://img.shields.io/badge/-%20%20%20%20-2F6BFF?style=flat) | Blue | `#2F6BFF` | Accent |
 | ![#9FD5FD](https://img.shields.io/badge/-%20%20%20%20-9DBBFF?style=flat) | Light blue | `#9FD5FD` | Accent |
