@@ -1,0 +1,248 @@
+{
+  "aac": {
+    "alt": "Aerodynamic aerosol classifier"
+  },
+  "aerosol-generator": {
+    "alt": "Aerosol generator"
+  },
+  "aethalometer-1": {
+    "alt": "Aethalometer"
+  },
+  "aethalometer-2": {
+    "alt": "Aethalometer"
+  },
+  "apm": {
+    "alt": "Aerosol particle mass analyzer"
+  },
+  "aps": {
+    "alt": "Aerodynamic particle sizer"
+  },
+  "caps": {
+    "alt": "Cavity attenuated phase shift"
+  },
+  "catalytic-stripper": {
+    "alt": "Catalytic stripper"
+  },
+  "co2-analyzer": {
+    "alt": "CO2 analyzer"
+  },
+  "cpc--magic": {
+    "alt": "Magic condensation particle counter"
+  },
+  "cpc--open": {
+    "alt": "Open condensation particle counter"
+  },
+  "cpc-1": {
+    "alt": "Condensation particle counter"
+  },
+  "cpc-2": {
+    "alt": "Condensation particle counter"
+  },
+  "cpma": {
+    "alt": "Centrifugal particle mass analyzer"
+  },
+  "cyclone-1": {
+    "alt": "Cyclone"
+  },
+  "cyclone-2": {
+    "alt": "Cyclone"
+  },
+  "diluter--di-1000": {
+    "alt": "Diluter DI-1000"
+  },
+  "dma--column": {
+    "alt": "Classifier column"
+  },
+  "dma--nano": {
+    "alt": "nanoDMA w/ neutralizer"
+  },
+  "dma-1": {
+    "alt": "Differential mobility analyzer"
+  },
+  "dma-2": {
+    "alt": "Differential mobility analyzer"
+  },
+  "dma-w-neutralizer": {
+    "alt": "Differential mobility analyzer w/ neutralizer"
+  },
+  "drx": {
+    "alt": "Dustrax"
+  },
+  "drx-handheld": {
+    "alt": "Dustrax handheld"
+  },
+  "dryer-1": {
+    "alt": "Dryer"
+  },
+  "dryer-2": {
+    "alt": "Dryer"
+  },
+  "dryer-3": {
+    "alt": "Dryer"
+  },
+  "e-diluter": {
+    "alt": "eDiluter"
+  },
+  "electrospray": {
+    "alt": "Electrospray aerosol generator"
+  },
+  "elpi": {
+    "alt": "ELPI"
+  },
+  "engine": {
+    "alt": "Engine"
+  },
+  "esp": {
+    "alt": "ESP"
+  },
+  "esp-nano": {
+    "alt": "ESPNano"
+  },
+  "fcae": {
+    "alt": "FCAE"
+  },
+  "filter-holder": {
+    "alt": "Filter holder"
+  },
+  "fluidized-bed-generator": {
+    "alt": "Fluidized bed generator"
+  },
+  "gas-cylinder": {
+    "alt": "Gas cylinder"
+  },
+  "gas-turbine": {
+    "alt": "Gas turbine"
+  },
+  "hepa": {
+    "alt": "HEPA filter"
+  },
+  "lap": {
+    "alt": "LAP aerosol spectrometer"
+  },
+  "lii-300": {
+    "alt": "Laser-induced incandescence"
+  },
+  "mfc": {
+    "alt": "Mass flow controller"
+  },
+  "micro-aethalometer-1": {
+    "alt": "Micro-aethalometer"
+  },
+  "micro-aethalometer-2": {
+    "alt": "Micro-aethalometer"
+  },
+  "micro-aethalometer-3": {
+    "alt": "Micro-aethalometer"
+  },
+  "minicast-1": {
+    "alt": "miniCAST generator"
+  },
+  "minicast-2": {
+    "alt": "miniCAST generator"
+  },
+  "misg": {
+    "alt": "Miniature inverted soot generator"
+  },
+  "moudi": {
+    "alt": "MOUDI"
+  },
+  "mss": {
+    "alt": "Micro soot sensor"
+  },
+  "nebulizer-1": {
+    "alt": "Nebulizer"
+  },
+  "nebulizer-2": {
+    "alt": "Nebulizer"
+  },
+  "nebulizer-3": {
+    "alt": "Nebulizer"
+  },
+  "neutralizer-1": {
+    "alt": "Neutralizer",
+    "type": "charge conditioner"
+  },
+  "neutralizer-2": {
+    "alt": "Neutralizer",
+    "type": "charge conditioner"
+  },
+  "opacimeter": {
+    "alt": "Opacimeter"
+  },
+  "ops": {
+    "alt": "Optical particle sizer"
+  },
+  "organic-coating-unit": {
+    "alt": "Organic coating unit / humidifier"
+  },
+  "oxidation-flow-reactor": {
+    "alt": "Oxidation flow reactor"
+  },
+  "paas": {
+    "alt": "PAAS-4λ"
+  },
+  "partector": {
+    "alt": "Partector"
+  },
+  "partector--tem": {
+    "alt": "Partector TEM"
+  },
+  "pax": {
+    "alt": "PAX"
+  },
+  "ptaam": {
+    "alt": "PTAAM-2λ"
+  },
+  "pump--syringe": {
+    "alt": "Syringe pump"
+  },
+  "pump-1": {
+    "alt": "Pump"
+  },
+  "pump-2": {
+    "alt": "Pump"
+  },
+  "pump-3": {
+    "alt": "Pump"
+  },
+  "rotating-disk-diluter-1": {
+    "alt": "Rotating disk diluter"
+  },
+  "rotating-disk-diluter-2": {
+    "alt": "Rotating disk diluter"
+  },
+  "six-jet-atomizer": {
+    "alt": "Six jet atomizer"
+  },
+  "smps": {
+    "alt": "Scanning mobility particle sizer"
+  },
+  "sp2": {
+    "alt": "SP2"
+  },
+  "sp2--xr": {
+    "alt": "SP2-XR"
+  },
+  "spark-ablation": {
+    "alt": "Spark ablation generator"
+  },
+  "spg": {
+    "alt": "Standard particle generator"
+  },
+  "static-mixer-1": {
+    "alt": "Static mixer"
+  },
+  "static-mixer-2": {
+    "alt": "Static mixer"
+  },
+  "teom": {
+    "alt": "TEOM"
+  },
+  "thermophoretic-sampler": {
+    "alt": "Thermophoretic EM sampler"
+  },
+  "udac": {
+    "alt": "Unipolar diffusion aerosol charger",
+    "type": "charge conditioner"
+  }
+}

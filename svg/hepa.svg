@@ -1,1 +1,18 @@
-<svg width="58" height="41" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="hidden"><g transform="translate(-1094 -146)"><path d="M1120 185 1096 166.5 1120 148Z" stroke="#0B1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="#D9D9D9" fill-rule="evenodd"/><path d="M1126 148 1150 166.5 1126 185Z" stroke="#0B1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="#D9D9D9" fill-rule="evenodd"/></g></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1144 1591" width="11.440mm" height="15.910mm" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <g id="icon"><g class="Group">
+       <g class="com.sun.star.drawing.CustomShape">
+        <g id="id8">
+         <path fill="rgb(217,217,217)" stroke="none" d="M 500,1291 L -147,795 500,299 500,1291 Z "/>
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 500,1291 L -147,795 500,299 500,1291 Z "/>
+        </g>
+       </g>
+       <g class="com.sun.star.drawing.CustomShape">
+        <g id="id9">
+         <path fill="rgb(217,217,217)" stroke="none" d="M 644,299 L 1291,795 644,1291 644,299 Z "/>
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 644,299 L 1291,795 644,1291 644,299 Z "/>
+        </g>
+       </g>
+      </g>
+     </g>
+</svg>

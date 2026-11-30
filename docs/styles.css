@@ -409,6 +409,23 @@ main { padding: 24px 32px 72px; }
 .cell:hover .label,
 .cell[aria-selected="true"] .label { color: var(--ink); }
 
+/* secondary line under the label when a search matched a field other than the file name
+   (e.g. the label from icons.json); centered to line up with .label */
+.sub {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  width: 100%;
+  text-align: center;
+  font: 300 12px / 1.3 var(--font);
+  color: var(--muted);
+}
+
+.cell:hover .sub,
+.cell[aria-selected="true"] .sub { color: var(--ink); }
+
 /* ---------- loading skeleton ---------- */
 .sk .glyph {
   border-color: var(--line);
@@ -535,6 +552,19 @@ body.dragging .grid {
   font-size: 14px;
   min-height: 26px;
 }
+
+/* extra fields from icons.json, shown under the category */
+.panel .meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 14px;
+  margin: 10px 24px 0;
+  font-size: 14px;
+}
+
+.panel .meta[hidden] { display: none; }
+.panel .meta dt { color: var(--muted); font-weight: 300; }
+.panel .meta dd { margin: 0; }
 
 .stage {
   margin: 18px 24px 0;

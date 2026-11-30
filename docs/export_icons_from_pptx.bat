@@ -1,0 +1,1 @@
+python export_icons_from_pptx.py "../icons.pptx" --out "../raw6"

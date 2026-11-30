@@ -79,6 +79,7 @@
     <button class="btn icon" id="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </header>
   <div class="cat" id="pCat"></div>
+  <dl class="meta" id="pMeta" hidden></dl>
   <div class="stage" id="pStage"></div>
   <div class="actions">
     <button class="btn primary wide" id="copySvg">Copy SVG</button>
@@ -129,6 +130,62 @@ function normalize(text) {
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const prettyCat = c => c.replace(/[-_]+/g, ' ').replace(/^./, m => m.toUpperCase());
 
+/* ---------- metadata (icons.json) ----------
+   Extra searchable fields per icon, keyed by file name without ".svg":
+     { "aac": { "label": "AAC", "anything": "else" }, ... }
+   Every field is searched automatically, so a new field in the JSON needs no code change.
+   Values can be strings, numbers, arrays or nested objects. Keys starting with "_" are ignored.
+   A list of records ([{ "file": "aac", ... }]) also works. */
+const FIELD_WEIGHTS = { name: 1, label: 1, category: 0.5 };  // ranking weight per field
+const DEFAULT_WEIGHT = 0.7;                                   // for any field not listed above
+const metaUrls = () => ['icons.json',
+  `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${GITHUB.branch}/icons.json`];
+let META = {};
+const metaKey = s => String(s).replace(/\.svg$/i, '').trim().toLowerCase();
+function parseMeta(data) {
+  const out = {};
+  if (Array.isArray(data)) data.forEach(r => { const k = r && (r.file ?? r.name); if (k != null) out[metaKey(k)] = r; });
+  else if (data && typeof data === 'object') Object.entries(data).forEach(([k, v]) => { if (v && typeof v === 'object') out[metaKey(k)] = v; });
+  return out;
+}
+async function loadMeta() {
+  for (const url of metaUrls()) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const meta = parseMeta(await res.json());
+      console.info(`[icons] metadata for ${Object.keys(meta).length} icons from ${url}`);
+      return meta;
+    } catch (err) { /* try the next location */ }
+  }
+  console.info('[icons] no icons.json found; searching file names only');
+  return {};
+}
+const flatten = (v, out = []) => {
+  if (v == null || v === '') return out;
+  if (Array.isArray(v)) v.forEach(x => flatten(x, out));
+  else if (typeof v === 'object') Object.values(v).forEach(x => flatten(x, out));
+  else out.push(String(v));
+  return out;
+};
+// One searchable field per key: the file name, the category (folder), plus whatever icons.json holds.
+function buildFields(name, cat, meta) {
+  const raw = { name: [name], category: cat ? [cat] : [] };
+  for (const [k, v] of Object.entries(meta || {})) {
+    if (k === 'file' || k.startsWith('_')) continue;
+    (raw[k] ||= []).push(...flatten(v));
+  }
+  return Object.entries(raw).filter(([, vals]) => vals.length).map(([key, vals]) => ({
+    key,
+    weight: FIELD_WEIGHTS[key] ?? DEFAULT_WEIGHT,
+    entries: vals.map(text => {
+      const norm = text.toLowerCase();
+      return { text, norm, words: norm.split(/[\s\-_.]+/).filter(Boolean) };
+    })
+  }));
+}
+const extraFields = ic => ic.fields.filter(f => f.key !== 'name' && f.key !== 'category');
+
 /* ---------- state ---------- */
 let ICONS = [], list = [], category = 'all', selected = -1, loading = true;
 const $ = id => document.getElementById(id);
@@ -139,8 +196,10 @@ function load(items) {
   ICONS = items.map(i => {
     const svg = normalize(i.s);
     if (!svg) return null;
-    const terms = (i.n + ' ' + i.c).toLowerCase();
-    return { name: i.n, cat: i.c, svg, terms, words: i.n.toLowerCase().split(/[\s\-_.]+/) };
+    const fields = buildFields(i.n, i.c, META[metaKey(i.n)]);
+    const ic = { name: i.n, cat: i.c, svg, fields };
+    ic.tip = [i.n, ...extraFields(ic).map(f => `${f.key}: ${f.entries.map(e => e.text).join(', ')}`)].join('\n');
+    return ic;
   }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   category = 'all'; q.value = ''; closePanel(); buildChips(); render();
 }
@@ -156,16 +215,26 @@ function buildChips() {
     [...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([c, n]) => mk(c, prettyCat(c), n)).join('');
 }
 
+// Every query word must match at least one field (any field, file name or metadata).
+// Each word scores by its best match: whole word 10, word prefix 6, substring 2, scaled by the field's weight.
+// An exact match of the whole query against a field adds a bonus. Returns null for no match, otherwise
+// { score, via } where via lists the non-name values that were needed to match (shown under the result).
 function score(ic, tokens, whole) {
-  let s = 0;
-  if (ic.name.toLowerCase() === whole) s += 100;
+  let total = 0, bonus = 0;
+  const via = [];
+  for (const f of ic.fields) for (const e of f.entries) if (e.norm === whole) bonus = Math.max(bonus, 100 * f.weight);
   for (const t of tokens) {
-    if (ic.words.includes(t)) s += 10;
-    else if (ic.words.some(w => w.startsWith(t))) s += 6;
-    else if (ic.terms.includes(t)) s += 2;
-    else return -1;
+    let best = 0, from = null;
+    for (const f of ic.fields) for (const e of f.entries) {
+      const base = e.words.includes(t) ? 10 : e.words.some(w => w.startsWith(t)) ? 6 : e.norm.includes(t) ? 2 : 0;
+      const s = base * f.weight;
+      if (s > best) { best = s; from = { key: f.key, text: e.text }; }   // strict ">": name wins ties
+    }
+    if (!best) return null;
+    total += best;
+    if (from.key !== 'name' && !via.some(v => v.key === from.key && v.text === from.text)) via.push(from);
   }
-  return s;
+  return { score: total + bonus, via };
 }
 
 function highlight(name, tokens) {
@@ -186,9 +255,11 @@ function render() {
   const tokens = whole.split(/\s+/).filter(Boolean);
   $('searchBox').classList.toggle('has-text', !!whole);
   let pool = category === 'all' ? ICONS : ICONS.filter(i => i.cat === category);
+  const via = new Map();
   if (tokens.length) {
-    list = pool.map(ic => [ic, score(ic, tokens, whole)]).filter(x => x[1] >= 0)
-      .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(x => x[0]);
+    list = pool.map(ic => [ic, score(ic, tokens, whole)]).filter(x => x[1])
+      .sort((a, b) => b[1].score - a[1].score || a[0].name.localeCompare(b[0].name))
+      .map(([ic, r]) => (via.set(ic, r.via), ic));
   } else list = pool;
 
   const none = !ICONS.length;
@@ -208,8 +279,9 @@ function render() {
   $('emptyTitle').textContent = whole ? `No icons match “${q.value.trim()}”` : 'No icons in this category';
   $('count').textContent = none ? '' : (list.length === ICONS.length ? `${ICONS.length} icons` : `${list.length} of ${ICONS.length} icons`);
 
+  const subline = ic => { const v = via.get(ic); return v && v.length ? `<span class="sub">${v.map(x => highlight(x.text, tokens)).join(' · ')}</span>` : ''; };
   grid.innerHTML = list.map((ic, i) =>
-    `<button class="cell" role="option" data-i="${i}" aria-selected="false" title="${esc(ic.name)}"><span class="glyph">${ic.svg}</span><span class="label">${highlight(ic.name, tokens)}</span></button>`
+    `<button class="cell" role="option" data-i="${i}" aria-selected="false" title="${esc(ic.tip)}"><span class="glyph">${ic.svg}</span><span class="label">${highlight(ic.name, tokens)}</span>${subline(ic)}</button>`
   ).join('');
   chipsSync();
   selected = -1;
@@ -235,6 +307,9 @@ function openPanel(i) {
   cell.scrollIntoView({ block: 'nearest' });
   $('pName').textContent = ic.name;
   $('pCat').textContent = ic.cat ? prettyCat(ic.cat) : '';
+  const rows = extraFields(ic);
+  $('pMeta').hidden = !rows.length;
+  $('pMeta').innerHTML = rows.map(f => `<dt>${esc(prettyCat(f.key))}</dt><dd>${esc(f.entries.map(e => e.text).join(', '))}</dd>`).join('');
   $('pStage').innerHTML = ic.svg;
   $('pCode').textContent = ic.svg;
   panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
@@ -395,6 +470,8 @@ async function tryLoad(label, getRefs) {
 const picker = $('picker');
 $('choose').onclick = () => picker.click();
 async function fromFiles(files) {
+  const json = [...files].find(f => /\.json$/i.test(f.name));
+  if (json) { try { META = parseMeta(JSON.parse(await json.text())); } catch { toast('Couldn’t read the JSON file'); } }
   const svgs = [...files].filter(f => /\.svg$/i.test(f.name));
   if (!svgs.length) { toast('No SVG files found in that folder'); return; }
   const items = await Promise.all(svgs.map(async f => {
@@ -433,9 +510,11 @@ addEventListener('drop', async e => {
 /* ---------- boot ---------- */
 async function boot() {
   render();
+  const metaPromise = loadMeta();
   const items =
     await tryLoad(`GitHub (${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}/${GITHUB.path})`, githubRefs) ||
     await tryLoad(`local folder (${LOCAL_DIR})`, () => localRefs());
+  META = await metaPromise;
   if (items) { load(items); return; }
   loading = false;
   $('dropTitle').textContent = 'Couldn’t load the icons';
