@@ -1,104 +1,104 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 2761 518" width="27.610mm" height="5.180mm" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
-  <g id="icon"><g class="Group">
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-17.0259433962264 -61.0707547169812 99.1698113207547 134.358490566038" width="99.1698113207547px" height="134.358490566038px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <rect id="bounding-box" x="-17.0259433962264" y="-61.0707547169812" width="99.1698113207547" height="134.358490566038" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0235849056603774)"><g id="icon"><g class="Group">
        <g class="com.sun.star.drawing.CustomShape">
         <g id="id8">
-         <path fill="rgb(217,217,217)" stroke="none" d="M 75,172 L 75,172 C 75,161 78,151 83,142 88,133 96,125 105,120 114,115 125,112 135,112 L 2622,112 2622,112 C 2633,112 2643,115 2652,120 2661,125 2669,133 2674,142 2679,151 2682,162 2682,172 L 2682,172 2683,343 2683,343 C 2683,354 2680,364 2675,373 2670,382 2662,390 2653,395 2644,400 2633,403 2623,403 L 135,404 135,404 C 124,404 114,401 105,396 96,391 88,383 83,374 78,365 75,354 75,344 L 75,172 Z "/>
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 75,172 L 75,172 C 75,161 78,151 83,142 88,133 96,125 105,120 114,115 125,112 135,112 L 2622,112 2622,112 C 2633,112 2643,115 2652,120 2661,125 2669,133 2674,142 2679,151 2682,162 2682,172 L 2682,172 2683,343 2683,343 C 2683,354 2680,364 2675,373 2670,382 2662,390 2653,395 2644,400 2633,403 2623,403 L 135,404 135,404 C 124,404 114,401 105,396 96,391 88,383 83,374 78,365 75,354 75,344 L 75,172 Z "/>
+         <path fill="rgb(217,217,217)" stroke="none" d="M 75,172 L 75,172 C 75,161 78,151 83,142 88,133 96,125 105,120 114,115 125,112 135,112 L 2622,112 2622,112 C 2633,112 2643,115 2652,120 2661,125 2669,133 2674,142 2679,151 2682,162 2682,172 L 2682,172 2683,343 2683,343 C 2683,354 2680,364 2675,373 2670,382 2662,390 2653,395 2644,400 2633,403 2623,403 L 135,404 135,404 C 124,404 114,401 105,396 96,391 88,383 83,374 78,365 75,354 75,344 L 75,172 Z " />
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 75,172 L 75,172 C 75,161 78,151 83,142 88,133 96,125 105,120 114,115 125,112 135,112 L 2622,112 2622,112 C 2633,112 2643,115 2652,120 2661,125 2669,133 2674,142 2679,151 2682,162 2682,172 L 2682,172 2683,343 2683,343 C 2683,354 2680,364 2675,373 2670,382 2662,390 2653,395 2644,400 2633,403 2623,403 L 135,404 135,404 C 124,404 114,401 105,396 96,391 88,383 83,374 78,365 75,354 75,344 L 75,172 Z " />
         </g>
        </g>
        <g class="com.sun.star.drawing.CustomShape">
         <g id="id9">
-         <path fill="rgb(242,242,242)" stroke="none" d="M 355,172 L 355,172 C 355,161 358,151 363,142 368,133 376,125 385,120 394,115 405,112 415,112 L 2345,112 2345,112 C 2356,112 2366,115 2375,120 2384,125 2392,133 2397,142 2402,151 2405,162 2405,172 L 2405,172 2406,343 2406,343 C 2406,354 2403,364 2398,373 2393,382 2385,390 2376,395 2367,400 2356,403 2346,403 L 415,404 415,404 C 404,404 394,401 385,396 376,391 368,383 363,374 358,365 355,354 355,344 L 355,172 Z "/>
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 355,172 L 355,172 C 355,161 358,151 363,142 368,133 376,125 385,120 394,115 405,112 415,112 L 2345,112 2345,112 C 2356,112 2366,115 2375,120 2384,125 2392,133 2397,142 2402,151 2405,162 2405,172 L 2405,172 2406,343 2406,343 C 2406,354 2403,364 2398,373 2393,382 2385,390 2376,395 2367,400 2356,403 2346,403 L 415,404 415,404 C 404,404 394,401 385,396 376,391 368,383 363,374 358,365 355,354 355,344 L 355,172 Z "/>
+         <path fill="rgb(242,242,242)" stroke="none" d="M 355,172 L 355,172 C 355,161 358,151 363,142 368,133 376,125 385,120 394,115 405,112 415,112 L 2345,112 2345,112 C 2356,112 2366,115 2375,120 2384,125 2392,133 2397,142 2402,151 2405,162 2405,172 L 2405,172 2406,343 2406,343 C 2406,354 2403,364 2398,373 2393,382 2385,390 2376,395 2367,400 2356,403 2346,403 L 415,404 415,404 C 404,404 394,401 385,396 376,391 368,383 363,374 358,365 355,354 355,344 L 355,172 Z " />
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 355,172 L 355,172 C 355,161 358,151 363,142 368,133 376,125 385,120 394,115 405,112 415,112 L 2345,112 2345,112 C 2356,112 2366,115 2375,120 2384,125 2392,133 2397,142 2402,151 2405,162 2405,172 L 2405,172 2406,343 2406,343 C 2406,354 2403,364 2398,373 2393,382 2385,390 2376,395 2367,400 2356,403 2346,403 L 415,404 415,404 C 404,404 394,401 385,396 376,391 368,383 363,374 358,365 355,354 355,344 L 355,172 Z " />
         </g>
        </g>
        <g class="Group">
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id10">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 411,397 L 684,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 411,397 L 684,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id11">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 689,124 L 962,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 689,124 L 962,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id12">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 966,397 L 1239,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 966,397 L 1239,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id13">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1243,124 L 1516,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1243,124 L 1516,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id14">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1521,397 L 1794,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1521,397 L 1794,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id15">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1798,124 L 2071,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1798,124 L 2071,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id16">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2076,397 L 2349,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2076,397 L 2349,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id17">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 411,124 L 684,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 411,124 L 684,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id18">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 689,397 L 962,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 689,397 L 962,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id19">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 966,124 L 1239,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 966,124 L 1239,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id20">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1243,397 L 1516,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1243,397 L 1516,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id21">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1521,124 L 1794,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1521,124 L 1794,397 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id22">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1798,397 L 2071,124 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 1798,397 L 2071,124 " />
          </g>
         </g>
         <g class="com.sun.star.drawing.ConnectorShape">
          <g id="id23">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2076,124 L 2349,397 "/>
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2076,124 L 2349,397 " />
          </g>
         </g>
        </g>
        <g class="Group">
         <g class="com.sun.star.drawing.CustomShape">
          <g id="id24">
-          <path fill="rgb(217,217,217)" stroke="none" d="M 258,132 L 258,132 C 258,122 261,112 266,103 271,95 278,87 287,82 295,77 305,75 315,75 L 478,75 478,75 C 488,75 498,78 507,83 515,88 523,95 528,104 533,112 535,122 535,132 L 535,132 536,383 536,383 C 536,393 533,403 528,412 523,420 516,428 507,433 499,438 489,440 479,440 L 315,441 315,441 C 305,441 295,438 286,433 278,428 270,421 265,412 260,404 258,394 258,384 L 258,132 Z "/>
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 258,132 L 258,132 C 258,122 261,112 266,103 271,95 278,87 287,82 295,77 305,75 315,75 L 478,75 478,75 C 488,75 498,78 507,83 515,88 523,95 528,104 533,112 535,122 535,132 L 535,132 536,383 536,383 C 536,393 533,403 528,412 523,420 516,428 507,433 499,438 489,440 479,440 L 315,441 315,441 C 305,441 295,438 286,433 278,428 270,421 265,412 260,404 258,394 258,384 L 258,132 Z "/>
+          <path fill="rgb(217,217,217)" stroke="none" d="M 258,132 L 258,132 C 258,122 261,112 266,103 271,95 278,87 287,82 295,77 305,75 315,75 L 478,75 478,75 C 488,75 498,78 507,83 515,88 523,95 528,104 533,112 535,122 535,132 L 535,132 536,383 536,383 C 536,393 533,403 528,412 523,420 516,428 507,433 499,438 489,440 479,440 L 315,441 315,441 C 305,441 295,438 286,433 278,428 270,421 265,412 260,404 258,394 258,384 L 258,132 Z " />
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 258,132 L 258,132 C 258,122 261,112 266,103 271,95 278,87 287,82 295,77 305,75 315,75 L 478,75 478,75 C 488,75 498,78 507,83 515,88 523,95 528,104 533,112 535,122 535,132 L 535,132 536,383 536,383 C 536,393 533,403 528,412 523,420 516,428 507,433 499,438 489,440 479,440 L 315,441 315,441 C 305,441 295,438 286,433 278,428 270,421 265,412 260,404 258,394 258,384 L 258,132 Z " />
          </g>
         </g>
         <g class="com.sun.star.drawing.CustomShape">
          <g id="id25">
-          <path fill="rgb(217,217,217)" stroke="none" d="M 2223,132 L 2223,132 C 2223,122 2226,112 2231,103 2236,95 2243,87 2252,82 2260,77 2270,75 2280,75 L 2443,75 2443,75 C 2453,75 2463,78 2472,83 2480,88 2488,95 2493,104 2498,112 2500,122 2500,132 L 2500,132 2501,383 2501,383 C 2501,393 2498,403 2493,412 2488,420 2481,428 2472,433 2464,438 2454,440 2444,440 L 2280,441 2280,441 C 2270,441 2260,438 2251,433 2243,428 2235,421 2230,412 2225,404 2223,394 2223,384 L 2223,132 Z "/>
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2223,132 L 2223,132 C 2223,122 2226,112 2231,103 2236,95 2243,87 2252,82 2260,77 2270,75 2280,75 L 2443,75 2443,75 C 2453,75 2463,78 2472,83 2480,88 2488,95 2493,104 2498,112 2500,122 2500,132 L 2500,132 2501,383 2501,383 C 2501,393 2498,403 2493,412 2488,420 2481,428 2472,433 2464,438 2454,440 2444,440 L 2280,441 2280,441 C 2270,441 2260,438 2251,433 2243,428 2235,421 2230,412 2225,404 2223,394 2223,384 L 2223,132 Z "/>
+          <path fill="rgb(217,217,217)" stroke="none" d="M 2223,132 L 2223,132 C 2223,122 2226,112 2231,103 2236,95 2243,87 2252,82 2260,77 2270,75 2280,75 L 2443,75 2443,75 C 2453,75 2463,78 2472,83 2480,88 2488,95 2493,104 2498,112 2500,122 2500,132 L 2500,132 2501,383 2501,383 C 2501,393 2498,403 2493,412 2488,420 2481,428 2472,433 2464,438 2454,440 2444,440 L 2280,441 2280,441 C 2270,441 2260,438 2251,433 2243,428 2235,421 2230,412 2225,404 2223,394 2223,384 L 2223,132 Z " />
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2223,132 L 2223,132 C 2223,122 2226,112 2231,103 2236,95 2243,87 2252,82 2260,77 2270,75 2280,75 L 2443,75 2443,75 C 2453,75 2463,78 2472,83 2480,88 2488,95 2493,104 2498,112 2500,122 2500,132 L 2500,132 2501,383 2501,383 C 2501,393 2498,403 2493,412 2488,420 2481,428 2472,433 2464,438 2454,440 2444,440 L 2280,441 2280,441 C 2270,441 2260,438 2251,433 2243,428 2235,421 2230,412 2225,404 2223,394 2223,384 L 2223,132 Z " />
          </g>
         </g>
        </g>
       </g>
      </g>
-</svg>
+</g></svg>

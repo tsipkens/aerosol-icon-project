@@ -263,7 +263,7 @@ def get_stroke_widths(
 
 def scale_svg(
     root: ET.Element,
-    target_stroke: float = 1.25,
+    target_stroke: float = 1.5,
 ):
     """
     Scale the SVG so that its maximum explicit stroke width becomes
