@@ -363,8 +363,8 @@ main { padding: 24px 32px 72px; }
   place-items: center;
   color: var(--tile-ink);
   background: var(--tile);
-  border: 2px solid var(--tile-line);
-  border-radius: 16%;
+  border: 1px solid var(--tile-line);
+  border-radius: 5%;
   transition: background 0.12s, border-color 0.12s;
 }
 
