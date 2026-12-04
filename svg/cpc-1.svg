@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-26.9905660377358 -17.2382075471698 95.561320754717 83.6745283018868" width="95.561320754717px" height="83.6745283018868px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
-  <rect id="bounding-box" x="-26.9905660377358" y="-17.2382075471698" width="95.561320754717" height="83.6745283018868" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0235849056603774)"><g id="icon"><g class="Group">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-32.1886792452829 -20.4858490566038 114.27358490566 100.009433962264" width="114.27358490566px" height="100.009433962264px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <rect id="bounding-box" x="-32.1886792452829" y="-20.4858490566038" width="114.27358490566" height="100.009433962264" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0283018867924528)"><g id="icon"><g class="Group">
        <g class="com.sun.star.drawing.CustomShape">
         <g id="id8">
          <path fill="rgb(217,217,217)" stroke="none" d="M 76,126 L 76,126 C 76,117 78,108 83,101 87,93 94,87 101,82 109,78 118,75 127,75 L 1636,76 1636,76 C 1645,76 1654,78 1661,83 1669,87 1675,94 1680,101 1684,109 1687,118 1687,127 L 1687,127 1687,1958 1687,1958 C 1687,1967 1685,1976 1680,1983 1676,1991 1669,1997 1662,2002 1654,2006 1645,2009 1636,2009 L 126,2009 126,2009 C 117,2009 108,2007 101,2002 93,1998 87,1991 82,1984 78,1976 75,1967 75,1958 L 76,126 Z " />

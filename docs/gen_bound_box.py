@@ -403,7 +403,7 @@ def scale_svg(
 def standardize_svgs(
     folder_path: str,
     target_path: str,
-    target_stroke: float = 1.25,
+    target_stroke: float = 1.5,
     target_size: Optional[Tuple[float, float]] = None,
     padding: float = 0.0,
 ):
@@ -792,13 +792,13 @@ def standardize_svgs(
 
 if __name__ == "__main__":
 
-    folder_to_clean = "./raw"
-    folder_to_output = "./svg"
+    folder_to_clean = "../raw"
+    folder_to_output = "../svg"
 
     standardize_svgs(
         folder_to_clean,
         folder_to_output,
-        target_stroke=1.25,
+        target_stroke=1.5,
         padding=1,
     )
 
@@ -807,7 +807,7 @@ if __name__ == "__main__":
     # standardize_svgs(
     #     folder_to_clean,
     #     folder_to_output,
-    #     target_stroke=1.25,
+    #     target_stroke=1.5,
     #     target_size=(64.0, 64.0),
     #     padding=8.0,
     # )
