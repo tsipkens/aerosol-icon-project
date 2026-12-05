@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-47.0613207547168 -47.8537735849057 114.27358490566 100.009433962264" width="114.27358490566px" height="100.009433962264px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <rect id="bounding-box" x="-47.0613207547168" y="-47.8537735849057" width="114.27358490566" height="100.009433962264" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0283018867924528)"><g id="icon"><g class="Group">
+       <g class="com.sun.star.drawing.ConnectorShape">
+        <g id="id8">
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 363,76 L 635,76 " />
+        </g>
+       </g>
+       <g class="com.sun.star.drawing.ConnectorShape">
+        <g id="id9">
+         <path fill="none" stroke="rgb(217,37,58)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 76,76 L 348,76 " />
+        </g>
+       </g>
+      </g>
+     </g>
+</g></svg>

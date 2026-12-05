@@ -30,14 +30,16 @@
          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" d="M 508,392 L 508,392 C 508,388 509,383 511,380 513,376 517,373 520,371 524,369 528,367 533,367 L 1187,368 1187,368 C 1191,368 1196,369 1199,371 1203,373 1206,377 1208,380 1210,384 1212,388 1212,393 L 1212,393 1212,755 1212,755 C 1212,759 1211,764 1209,767 1207,771 1203,774 1200,776 1196,778 1192,780 1187,780 L 532,780 532,780 C 528,780 523,779 520,777 516,775 513,771 511,768 509,764 507,760 507,755 L 508,392 Z " />
         </g>
        </g>
-       <g class="com.sun.star.drawing.ConnectorShape">
-        <g id="id13">
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2562,432 L 2805,432 " />
+       <g class="Group">
+        <g class="com.sun.star.drawing.ConnectorShape">
+         <g id="id13">
+          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2533,437 L 2805,437 " />
+         </g>
         </g>
-       </g>
-       <g class="com.sun.star.drawing.ConnectorShape">
-        <g id="id14">
-         <path fill="none" stroke="rgb(217,37,58)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2227,432 L 2471,432 " />
+        <g class="com.sun.star.drawing.ConnectorShape">
+         <g id="id14">
+          <path fill="none" stroke="rgb(217,37,58)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2246,437 L 2518,437 " />
+         </g>
         </g>
        </g>
       </g>

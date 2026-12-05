@@ -1,9 +1,9 @@
 {
   "aac": {
-    "alt": "Aerodynamic aerosol classifier"
+    "alt": "Aerodynamic Aerosol Classifier"
   },
   "aerosol-generator": {
-    "alt": "Aerosol generator"
+    "alt": "Aerosol Generator"
   },
   "aethalometer-1": {
     "alt": "Aethalometer"
@@ -12,31 +12,40 @@
     "alt": "Aethalometer"
   },
   "apm": {
-    "alt": "Aerosol particle mass analyzer"
+    "alt": "Aerosol Particle Mass Analyzer"
   },
   "aps": {
-    "alt": "Aerodynamic particle sizer"
+    "alt": "Aerodynamic Particle Sizer"
   },
   "caps": {
-    "alt": "Cavity attenuated phase shift"
+    "alt": "Cavity Attenuated Phase Shift"
   },
-  "catalytic-stripper": {
-    "alt": "Catalytic stripper"
+  "cs--ccs004": {
+    "alt": "Catalytic Stripper"
+  },
+  "cs--03-015": {
+    "alt": "Catalytic Stripper"
+  },
+  "cs--10-15": {
+    "alt": "Catalytic Stripper"
+  },
+  "particle-sintering": {
+    "alt": "Particle Sintering Device S8000"
   },
   "co2-analyzer": {
     "alt": "CO2 analyzer"
   },
   "cpc--magic": {
-    "alt": "Magic condensation particle counter"
+    "alt": "Magic Condensation Particle Counter"
   },
   "cpc--open": {
-    "alt": "Open condensation particle counter"
+    "alt": "Open Condensation Particle Counter"
   },
   "cpc-1": {
-    "alt": "Condensation particle counter"
+    "alt": "Condensation Particle Counter"
   },
   "cpc-2": {
-    "alt": "Condensation particle counter"
+    "alt": "Condensation Particle Counter"
   },
   "cpma": {
     "alt": "Centrifugal particle mass analyzer"
