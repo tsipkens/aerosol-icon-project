@@ -321,24 +321,8 @@ input[type="range"]::-moz-range-thumb {
 .dn[aria-checked="true"] .dn-stars i { opacity: 1; transform: none; }
 
 /* the one cloud, day only */
-.dn-cloud {
-  position: absolute;
-  right: 0.42em;
-  bottom: 0.34em;
-  width: 1em;
-  height: 0.4em;
-  border-radius: 0.22em;
-  background: var(--cloud);
-}
-
-.dn-cloud::before,
-.dn-cloud::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: var(--cloud);
-}
-
+.dn-cloud { position: absolute; right: 0.62em; bottom: 0.52em; width: 1em; height: 0.4em; border-radius: 0.22em; background: var(--cloud); }
+.dn-cloud::before, .dn-cloud::after { content: ""; position: absolute; border-radius: 50%; background: var(--cloud); }
 .dn-cloud::before { width: 0.52em; height: 0.52em; left: 0.12em; bottom: 0.16em; }
 .dn-cloud::after  { width: 0.38em; height: 0.38em; right: 0.1em; bottom: 0.16em; }
 .dn[aria-checked="true"] .dn-cloud { opacity: 0; transform: translateY(0.8em); }
