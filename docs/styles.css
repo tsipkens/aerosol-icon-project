@@ -11,6 +11,9 @@
   --accent: #2F6BFF;
   --accent-ink: #ffffff;
   --dots: #D5DCE9;
+  /* day/night toggle + size slider */
+  --pill: #F7F7F7;
+  --thumb: #F5B700;
   /* icon tiles */
   --tile: #F5F8FD;
   --tile-line: #E3E8F0;
@@ -18,6 +21,7 @@
   --tile-sel: #E3ECFF;
   --tile-ink: #0B1220;
   --size: 96px;
+  --stroke: 1.25pt;   /* line weight for every outline and rule on the page */
   --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -32,6 +36,8 @@
   --accent: #5C8DFF;
   --accent-ink: #0B1220;
   --dots: #26334D;
+  --pill: #000000;
+  --thumb: #F5F5F5;
   --tile: #111B2E;
   --tile-line: #1E2A40;
   --tile-hover: #16233B;
@@ -51,6 +57,8 @@
     --accent: #5C8DFF;
     --accent-ink: #0B1220;
     --dots: #26334D;
+    --pill: #000000;
+    --thumb: #F5F5F5;
     --tile: #111B2E;
     --tile-line: #1E2A40;
     --tile-hover: #16233B;
@@ -86,7 +94,7 @@ a { color: inherit; }
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--stroke) solid var(--line);
 }
 
 .wrap {
@@ -94,6 +102,8 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 16px 32px;
 }
+
+.top .wrap { padding-bottom: 10px; }   /* tighter gap between the search/chips and the rule below */
 
 .head {
   display: flex;
@@ -136,7 +146,7 @@ a { color: inherit; }
   color: var(--muted);
   font: 400 14px / 1 var(--font);
   padding-left: 14px;
-  border-left: 1px solid var(--line);
+  border-left: var(--stroke) solid var(--line);
 }
 
 .head .count:empty { display: none; }
@@ -149,10 +159,52 @@ a { color: inherit; }
   gap: 10px;
   color: var(--muted);
   font: 400 14px / 1 var(--font);
-  margin-right: 8px;
+  margin-right: 20px;
 }
 
-input[type="range"] { width: 96px; accent-color: var(--accent); }
+/* size slider: styled like the theme toggle (pill track, round thumb that is the sun by day and the moon by night) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 20px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 12px;
+  border: var(--stroke) solid var(--line);
+  border-radius: 99px;
+  background: var(--pill);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 12px;
+  box-sizing: border-box;
+  border: var(--stroke) solid var(--line);
+  border-radius: 99px;
+  background: var(--pill);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(-3px - var(--stroke));
+  border: 0;
+  border-radius: 50%;
+  background: var(--thumb);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--thumb);
+}
 
 .btn {
   display: inline-flex;
@@ -160,7 +212,7 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
   gap: 8px;
   height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--line);
+  border: var(--stroke) solid var(--line);
   border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
@@ -185,53 +237,119 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
 
 .btn svg { width: 16px; height: 16px; flex: none; }
 
-/* ---------- theme switch ---------- */
-.switch {
+/* ---------- theme switch: day/night toggle (greyscale, high contrast) ----------
+   Sized in em, so font-size scales the whole control (15px = 54 x 30 px).
+   Light theme shows the day state, dark theme shows the night state. */
+.dn {
+  --edge: var(--line);   /* same border as the search box */
+  --track: var(--pill);
+  --sun: #F5B700;   /* icon set yellow */
+  --cloud: #BDBDBD;
+  --moon: #F5F5F5;
+  --crater: #A8A8A8;
+
   position: relative;
   flex: none;
-  width: 54px;
-  height: 30px;
+  display: inline-block;
+  width: 3.6em;
+  height: 2em;
   padding: 0;
   border: 0;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 1em;
+  background: none;
+  font-size: 15px;
 }
 
-.switch:hover { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.dn[aria-checked="true"] {
+  --edge: #E8E8E8;
+  --track: #000000;
+}
 
-.knob {
+/* the track clips the stars and the cloud */
+.dn-track {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
+  inset: 0;
+  overflow: hidden;
+  border: 0.111em solid var(--edge);   /* 1.25pt at 15px, scales with the toggle */
+  border-radius: inherit;
+  background: var(--track);
+}
+
+.dn-knob {
+  position: absolute;
+  top: 0.35em;
+  left: 0.35em;
+  width: 1.3em;
+  height: 1.3em;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--sun);
 }
 
-.knob svg { grid-area: 1 / 1; width: 14px; height: 14px; }
+.dn[aria-checked="true"] .dn-knob { transform: translateX(1.6em); background: var(--moon); }
 
-.knob .moon,
-.switch[aria-checked="true"] .knob .sun {
+/* moon craters */
+.dn-knob i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--crater);
   opacity: 0;
-  transform: rotate(-70deg) scale(0.5);
 }
 
-.switch[aria-checked="true"] .knob .moon { opacity: 1; transform: none; }
-.switch[aria-checked="true"] .knob { transform: translateX(24px); }
+.dn-knob i:nth-child(1) { width: 0.3em; height: 0.3em; top: 0.17em; right: 0.19em; }
+.dn-knob i:nth-child(2) { width: 0.21em; height: 0.21em; bottom: 0.17em; right: 0.4em; }
+.dn-knob i:nth-child(3) { width: 0.14em; height: 0.14em; top: 0.58em; left: 0.2em; }
+.dn[aria-checked="true"] .dn-knob i { opacity: 1; }
 
-.switch.ready,
-.switch.ready .knob,
-.switch.ready .knob svg {
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s, background 0.12s;
+/* stars, night only */
+.dn-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+  transform: translateY(-0.4em);
 }
+
+.dn-stars i:nth-child(1) { left: 0.42em; top: 0.5em;  width: 0.11em; height: 0.11em; }
+.dn-stars i:nth-child(2) { left: 0.85em; top: 0.68em; width: 0.17em; height: 0.17em; }
+.dn-stars i:nth-child(3) { left: 1.25em; top: 0.38em; width: 0.11em; height: 0.11em; }
+.dn-stars i:nth-child(4) { left: 1.0em;  top: 1.2em;  width: 0.13em; height: 0.13em; }
+.dn-stars i:nth-child(5) { left: 0.5em;  top: 1.08em; width: 0.15em; height: 0.15em; }
+.dn-stars i:nth-child(6) { left: 1.5em;  top: 0.9em;  width: 0.11em; height: 0.11em; }
+.dn[aria-checked="true"] .dn-stars i { opacity: 1; transform: none; }
+
+/* the one cloud, day only */
+.dn-cloud {
+  position: absolute;
+  right: 0.42em;
+  bottom: 0.34em;
+  width: 1em;
+  height: 0.4em;
+  border-radius: 0.22em;
+  background: var(--cloud);
+}
+
+.dn-cloud::before,
+.dn-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cloud);
+}
+
+.dn-cloud::before { width: 0.52em; height: 0.52em; left: 0.12em; bottom: 0.16em; }
+.dn-cloud::after  { width: 0.38em; height: 0.38em; right: 0.1em; bottom: 0.16em; }
+.dn[aria-checked="true"] .dn-cloud { opacity: 0; transform: translateY(0.8em); }
+
+/* animate only once JS adds .ready, so the saved theme doesn't animate on load */
+.dn.ready .dn-track { transition: background 0.35s, border-color 0.35s; }
+.dn.ready .dn-knob { transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), background 0.35s; }
+.dn.ready .dn-knob i { transition: opacity 0.3s 0.12s; }
+.dn.ready .dn-stars i { transition: opacity 0.3s, transform 0.4s; }
+.dn.ready .dn-stars i:nth-child(2n) { transition-delay: 0.1s; }
+.dn.ready .dn-cloud { transition: opacity 0.3s, transform 0.4s; }
 
 /* ---------- search ---------- */
-.search { position: relative; margin: 20px 0 14px; }
+.search { position: relative; margin: 20px 0 8px; }
 
 .search > svg {
   position: absolute;
@@ -249,7 +367,7 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
   height: 54px;
   padding: 0 64px 0 52px;
   border-radius: 14px;
-  border: 1px solid var(--line);
+  border: var(--stroke) solid var(--line);
   background: var(--surface);
   font-size: 17px;
   font-weight: 300;
@@ -288,7 +406,7 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 14px;
+  padding-bottom: 8px;
   scrollbar-width: none;
 }
 
@@ -299,7 +417,7 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
   height: 32px;
   padding: 0 14px;
   border-radius: 99px;
-  border: 1px solid transparent;
+  border: var(--stroke) solid transparent;
   background: none;
   color: var(--muted);
   font-size: 14px;
@@ -318,6 +436,7 @@ input[type="range"] { width: 96px; accent-color: var(--accent); }
 
 /* ---------- grid ---------- */
 main { padding: 24px 32px 72px; }
+main.wrap { padding-top: 32px; }   /* more room under the header rule */
 
 .grid {
   display: grid;
@@ -346,7 +465,7 @@ main { padding: 24px 32px 72px; }
 
 .cell:focus-visible { outline: none; }
 
-/* the tile: same 2px border in every state, only the colour changes, so lines never jump in weight.
+/* the tile: same border weight in every state, only the colour changes, so lines never jump in weight.
    Corner radius is proportional (matches the logo's rounded square). */
 .glyph {
   aspect-ratio: 1 / 1;
@@ -355,7 +474,7 @@ main { padding: 24px 32px 72px; }
   place-items: center;
   color: var(--tile-ink);
   background: var(--tile);
-  border: 1px solid var(--tile-line);
+  border: var(--stroke) solid var(--tile-line);
   border-radius: 5%;
   transition: background 0.12s, border-color 0.12s;
 }
@@ -370,7 +489,7 @@ main { padding: 24px 32px 72px; }
   border-color: var(--accent);
 }
 
-/* keyboard focus: soft halo outside the border, so the border itself stays 2px */
+/* keyboard focus: soft halo outside the border, so the border weight doesn't change */
 .cell:focus-visible .glyph {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
@@ -458,7 +577,7 @@ mark {
   max-width: 520px;
   text-align: center;
   padding: 56px 24px;
-  border: 1.5px dashed var(--line);
+  border: var(--stroke) dashed var(--line);
   border-radius: 20px;
   color: var(--muted);
 }
@@ -475,7 +594,7 @@ body.dragging .grid {
 
 /* ---------- footer: the rule spans the full page, content stays in the column ---------- */
 .foot {
-  border-top: 1px solid var(--line);
+  border-top: var(--stroke) solid var(--line);
   color: var(--muted);
   font: 300 14px / 1.5 var(--font);
 }
@@ -494,13 +613,18 @@ body.dragging .grid {
 .foot b { color: var(--ink); font-weight: 600; }
 
 .foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
 }
 
-.foot a:hover { color: var(--accent); border-color: var(--accent); }
+.foot .links { display: inline-flex; align-items: center; gap: 10px; }
+
+.foot a svg { width: 16px; height: 16px; flex: none; }
+.foot a:hover { color: var(--accent); }
 
 /* ---------- detail panel ---------- */
 .panel {
@@ -512,7 +636,7 @@ body.dragging .grid {
   width: 400px;
   max-width: 100%;
   background: var(--surface);
-  border-left: 1px solid var(--line);
+  border-left: var(--stroke) solid var(--line);
   visibility: hidden;
   transform: translateX(102%);
   transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.22s;
@@ -559,7 +683,7 @@ body.dragging .grid {
 
 .stage {
   margin: 18px 24px 0;
-  border: 2px solid var(--tile-line);
+  border: var(--stroke) solid var(--tile-line);
   border-radius: 16px;
   height: 220px;
   display: grid;
@@ -581,7 +705,7 @@ pre {
   padding: 14px;
   border-radius: 12px;
   background: var(--hover);
-  border: 1px solid var(--line);
+  border: var(--stroke) solid var(--line);
   font: 300 13px / 1.6 var(--font);
   color: var(--muted);
   overflow: auto;
@@ -612,6 +736,7 @@ pre {
 @media (max-width: 760px) {
   .wrap { padding: 16px; }
   main { padding: 20px 16px 56px; }
+  main.wrap { padding-top: 24px; }
   .foot-in { padding: 20px 16px 36px; }
   .head { flex-wrap: wrap; padding-top: 10px; }
   .head .count { display: none; }
@@ -622,7 +747,7 @@ pre {
     width: 100%;
     height: 78vh;
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: var(--stroke) solid var(--line);
     border-radius: 20px 20px 0 0;
     transform: translateY(102%);
   }
