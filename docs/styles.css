@@ -2,25 +2,24 @@
    Brand: Ink #0B1220 · Particle Blue #2F6BFF · Outfit throughout */
 
 :root {
-  /* day palette: soft sage-tinted off-whites with an earthy moss-green accent */
-  --bg: #FBFDFA;
-  --surface: #FBFDFA;
+  --bg: #ffffff;
+  --surface: #ffffff;
   --ink: #0B1220;
-  --muted: #566057;
-  --line: #E0E7DF;
-  --hover: #F0F5EE;
-  --accent: #469C56;   /* green: selection, focus, primary buttons, highlights */
-  --focus: #469C56;
+  --muted: #5B6475;
+  --line: #E3E8F0;
+  --hover: #F2F5FA;
+  --accent: #2F6BFF;
+  --focus: #2F6BFF;
   --accent-ink: #ffffff;
-  --dots: #D6DFD2;
+  --dots: #D5DCE9;
   /* day/night toggle + size slider */
-  --pill: #F3F7F1;
-  --thumb: #469C56;
+  --pill: #F7F7F7;
+  --thumb: #2F6BFF;
   /* icon tiles */
-  --tile: #F3F7F1;
-  --tile-line: #E0E7DF;
-  --tile-hover: #E6F1E3;
-  --tile-sel: #D6EBD6;
+  --tile: #F5F8FD;
+  --tile-line: #E3E8F0;
+  --tile-hover: #EAF0FD;
+  --tile-sel: #E3ECFF;
   --tile-ink: #0B1220;
   --size: 96px;
   --stroke: 1.25pt;   /* line weight for every outline and rule on the page */
@@ -248,7 +247,7 @@ input[type="range"]::-moz-range-thumb {
   --edge: var(--line);   /* same border as the search box */
   --track: var(--pill);
   --sun: #F5B700;   /* icon set yellow */
-  --cloud: #C1CABE;
+  --cloud: #BDBDBD;
   --moon: #F5F5F5;
   --crater: #A8A8A8;
 
@@ -564,7 +563,7 @@ main.wrap { padding-top: 32px; }   /* more room under the header rule */
 @media (prefers-reduced-motion: reduce) { .sk .glyph { animation: none; } }
 
 mark {
-  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
   color: inherit;
   border-radius: 3px;
   padding: 0 1px;
@@ -628,7 +627,7 @@ body.dragging .grid {
 .foot .links { display: inline-flex; align-items: center; gap: 10px; }
 
 .foot a svg { width: 16px; height: 16px; flex: none; }
-.foot a:hover { color: var(--muted); }
+.foot a:hover { color: var(--accent); }
 
 /* ---------- detail panel ---------- */
 .panel {
