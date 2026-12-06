@@ -1,10 +1,8 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/logo-mark-dark.svg">
-  <img alt="Aerosol icon project mark" src="docs/logo-mark.svg" width="96" height="96">
+  <img alt="Aerosol icon project mark" src="docs/logo-mark.svg" width="256">
 </picture>
-
-# aerosol icon project
 
 **An open source set of icons for aerosol instrumentation.**
 

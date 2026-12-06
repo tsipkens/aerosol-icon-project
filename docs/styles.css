@@ -112,7 +112,7 @@ a { color: inherit; }
   font-weight: 400;
 }
 
-/* logo lockup: mark + two-line wordmark */
+/* logo: logo-mark.svg (light) and logo-mark-dark.svg (dark), swapped with the theme */
 .brand {
   display: flex;
   align-items: center;
@@ -121,24 +121,16 @@ a { color: inherit; }
   color: var(--ink);
 }
 
-.mark {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  overflow: visible;
+.brand .logo { display: block; height: 40px; width: auto; }
+.brand .logo-dark { display: none; }
+
+:root[data-theme="dark"] .brand .logo-light { display: none; }
+:root[data-theme="dark"] .brand .logo-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand .logo-light { display: none; }
+  :root:not([data-theme="light"]) .brand .logo-dark { display: block; }
 }
-
-.mark .p { fill: var(--accent); }
-
-.wm {
-  display: block;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  font-size: 19px;
-}
-
-.wm b { display: block; font-weight: 600; }
-.wm span { display: block; font-weight: 300; }
 
 .head .count {
   color: var(--muted);
@@ -626,7 +618,6 @@ pre {
   .head .count { display: none; }
   .tools .size,
   .tools .btn:not(.icon) { display: none; }
-  .wm { font-size: 17px; }
   .panel {
     top: auto;
     width: 100%;
