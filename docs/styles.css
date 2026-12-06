@@ -386,13 +386,13 @@ main { padding: 24px 32px 72px; }
 
 .cell:hover .glyph svg { transform: scale(1.06); }
 
-/* label below the tile: up to two lines, wraps at hyphens */
+/* label below the tile: always one line; overflow is cut off with an ellipsis (full name is in the tooltip) */
 .label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  display: block;
+  width: 100%;
+  white-space: nowrap;
   overflow: hidden;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
   text-align: center;
   font: 400 14px / 1.3 var(--font);
   color: var(--muted);
@@ -402,13 +402,12 @@ main { padding: 24px 32px 72px; }
 .cell[aria-selected="true"] .label { color: var(--ink); }
 
 /* secondary line under the label when a search matched a field other than the file name
-   (e.g. the label from icons.json); centered to line up with .label */
+   (e.g. the label from icons.json); centered to line up with .label, also one line with ellipsis */
 .sub {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  display: block;
+  white-space: nowrap;
   overflow: hidden;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
   width: 100%;
   text-align: center;
   font: 300 12px / 1.3 var(--font);
