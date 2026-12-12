@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-33.9575471698111 -23.9528301886792 114.27358490566 100.009433962264" width="114.27358490566px" height="100.009433962264px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <rect id="bounding-box" x="-33.9575471698111" y="-23.9528301886792" width="114.27358490566" height="100.009433962264" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0283018867924528)"><g id="icon"><g class="Group">
+       <g class="com.sun.star.drawing.CustomShape">
+        <g id="id8">
+         <path fill="rgb(217,217,217)" stroke="none" d="M 804,241 L -26,921 804,1602 804,241 Z " />
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 804,241 L -26,921 804,1602 804,241 Z " />
+        </g>
+       </g>
+       <g class="com.sun.star.drawing.CustomShape">
+        <g id="id9">
+         <path fill="rgb(217,217,217)" stroke="none" d="M 834,1600 L 1664,920 834,239 834,1600 Z " />
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 834,1600 L 1664,920 834,239 834,1600 Z " />
+        </g>
+       </g>
+       <g class="com.sun.star.drawing.CustomShape">
+        <g id="id10">
+         <path fill="rgb(64,64,64)" stroke="none" d="M 708,177 L 708,177 C 698,177 689,180 680,184 672,189 665,196 660,205 656,213 653,222 653,232 L 653,1607 653,1607 C 653,1617 656,1626 660,1635 665,1643 672,1650 681,1655 689,1659 698,1662 708,1662 L 708,1662 927,1663 927,1663 C 937,1663 946,1660 955,1656 963,1651 970,1644 975,1635 979,1627 982,1618 982,1608 L 983,232 983,232 C 983,222 980,213 976,204 971,196 964,189 955,184 947,180 938,177 928,177 L 708,177 Z " />
+         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 708,177 L 708,177 C 698,177 689,180 680,184 672,189 665,196 660,205 656,213 653,222 653,232 L 653,1607 653,1607 C 653,1617 656,1626 660,1635 665,1643 672,1650 681,1655 689,1659 698,1662 708,1662 L 708,1662 927,1663 927,1663 C 937,1663 946,1660 955,1656 963,1651 970,1644 975,1635 979,1627 982,1618 982,1608 L 983,232 983,232 C 983,222 980,213 976,204 971,196 964,189 955,184 947,180 938,177 928,177 L 708,177 Z " />
+        </g>
+       </g>
+      </g>
+     </g>
+</g></svg>
