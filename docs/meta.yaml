@@ -5,8 +5,8 @@
 #                 keep their official spelling (e.g. DustTrak, eDiluter, miniCAST).
 #   aliases       Other names and abbreviations people search for.
 #   category      One of: Source, Classifier, Size distribution, Number concentration,
-#                 Mass concentration, Optical / black carbon, Composition, Gas analyzer,
-#                 Ice nucleation, Sampler, Conditioner, Diluter, Flow.
+#                 Mass concentration, Charge, Optical / black carbon, Composition,
+#                 Gas analyzer, Ice nucleation, Sampler, Conditioner, Diluter, Flow.
 #   manufacturer  Only for icons of a specific commercial product, and only when certain.
 #   models        Model names or numbers the icon depicts, only when certain.
 #   icons         SVG file names in svg/ (without ".svg") that show this instrument.
@@ -22,7 +22,10 @@
   icons: [aac]
 
 - name: Aerosol generator
+  aliases: [ATM]
   category: Source
+  manufacturer: Topas
+  models: [ATM 230, ATM 231]
   icons: [aerosol-generator]
 
 - name: Aethalometer
@@ -31,7 +34,7 @@
   icons: [aethalometer-1, aethalometer-2]
 
 - name: Aerosol mass spectrometer
-  aliases: [AMS]
+  aliases: [AMS, Aerodyne AMS]
   category: Composition
   manufacturer: Aerodyne Research
   icons: [ams]
@@ -66,14 +69,16 @@
   manufacturer: Aerosol Dynamics
   icons: [cpc--magic]
 
-- name: Open condensation particle counter
-  aliases: [CPC]
+- name: openCPC condensation particle counter
+  aliases: [openCPC, open CPC, CPC]
   category: Number concentration
+  manufacturer: OpenAeros
   icons: [cpc--open]
 
 - name: Condensation particle counter
   aliases: [CPC, condensation nucleus counter, CNC]
   category: Number concentration
+  manufacturer: TSI
   icons: [cpc-1, cpc-2]
 
 - name: Centrifugal particle mass analyzer
@@ -128,8 +133,9 @@
   icons: [dma--neutralizer]
 
 - name: Differential mobility analyzer
-  aliases: [DMA]
+  aliases: [DMA, SMPS]
   category: Classifier
+  manufacturer: TSI
   icons: [dma-1, dma-2]
 
 - name: DustTrak
@@ -157,8 +163,10 @@
   icons: [e-diluter]
 
 - name: Electrospray aerosol generator
-  aliases: [electrospray]
+  aliases: [EAG, electrospray]
   category: Source
+  manufacturer: TSI
+  models: ['3480']
   icons: [electrospray]
 
 - name: Electrical low pressure impactor
@@ -171,9 +179,10 @@
   category: Source
   icons: [engine]
 
-- name: Electrostatic precipitator
-  aliases: [ESP]
+- name: Electrostatic aerosol precipitator
+  aliases: [ESP, electrostatic precipitator]
   category: Sampler
+  manufacturer: Cambustion
   icons: [esp]
 
 - name: ESPnano electrostatic precipitator
@@ -182,8 +191,8 @@
   icons: [esp-nano]
 
 - name: Faraday cup aerosol electrometer
-  aliases: [FCAE, aerosol electrometer]
-  category: Number concentration
+  aliases: [FCAE, aerosol electrometer, charge density]
+  category: Charge
   manufacturer: TSI
   icons: [fcae]
 
@@ -231,11 +240,26 @@
   category: Flow
   icons: [mfc]
 
-- name: Micro-aethalometer
-  aliases: [microAeth]
+- name: Micro-aethalometer (AE51)
+  aliases: [microAeth, aethalometer]
   category: Optical / black carbon
   manufacturer: AethLabs
-  icons: [micro-aethalometer-1, micro-aethalometer-2, micro-aethalometer-3]
+  models: [AE51]
+  icons: [micro-aethalometer-1]
+
+- name: Micro-aethalometer (MA200)
+  aliases: [microAeth, aethalometer]
+  category: Optical / black carbon
+  manufacturer: AethLabs
+  models: [MA200]
+  icons: [micro-aethalometer-2]
+
+- name: Micro-aethalometer (MA300)
+  aliases: [microAeth, aethalometer]
+  category: Optical / black carbon
+  manufacturer: AethLabs
+  models: [MA300]
+  icons: [micro-aethalometer-3]
 
 - name: miniCAST soot generator
   aliases: [CAST, soot generator]
@@ -276,8 +300,10 @@
   manufacturer: Argonaut Scientific
   icons: [misg--liquid]
 
-- name: Mobility separator
-  category: Classifier
+- name: Mobility separator electrometer
+  aliases: [mobility separator]
+  category: Size distribution
+  manufacturer: Cambustion
   icons: [mobility-separator]
 
 - name: Micro-orifice uniform deposit impactor
@@ -292,9 +318,26 @@
   manufacturer: AVL
   icons: [mss]
 
+# Roughly modelled on the Topas ATM 226.
 - name: Nebulizer
+  aliases: [atomizer, ATM]
   category: Source
-  icons: [nebulizer-1, nebulizer-2, nebulizer-3]
+  manufacturer: Topas
+  models: [ATM 226]
+  icons: [nebulizer-1]
+
+# Roughly modelled on the TSI 3076.
+- name: Nebulizer
+  aliases: [atomizer, constant output atomizer]
+  category: Source
+  manufacturer: TSI
+  models: ['3076']
+  icons: [nebulizer-2]
+
+- name: Nebulizer
+  aliases: [atomizer]
+  category: Source
+  icons: [nebulizer-3]
 
 - name: Neutralizer
   aliases: [charge conditioner, bipolar charger, aerosol neutralizer]
@@ -374,7 +417,15 @@
 
 - name: Rotating disk diluter
   category: Diluter
-  icons: [rotating-disk-diluter-1, rotating-disk-diluter-2]
+  icons: [rotating-disk-diluter-1]
+
+# Discontinued.
+- name: Rotating disk thermodiluter
+  aliases: [rotating disk diluter, thermodiluter, thermal conditioner]
+  category: Diluter
+  manufacturer: TSI
+  models: [379020A]
+  icons: [rotating-disk-diluter-2]
 
 - name: Six-jet atomizer
   aliases: [atomizer]
@@ -396,6 +447,7 @@
 - name: Scanning mobility particle sizer
   aliases: [SMPS, mobility particle size spectrometer, MPSS]
   category: Size distribution
+  manufacturer: TSI
   icons: [smps]
 
 - name: Single particle soot photometer
@@ -412,12 +464,16 @@
   icons: [sp2--xr]
 
 - name: Spark ablation generator
-  aliases: [spark discharge generator]
+  aliases: [spark discharge generator, DNP]
   category: Source
+  manufacturer: Palas
+  models: [DNP digital 3000]
   icons: [spark-ablation-generator]
 
 - name: Standard particle generator
+  aliases: [silver particle generator, SPG]
   category: Source
+  manufacturer: Catalytic Instruments
   icons: [spg]
 
 - name: Static mixer
