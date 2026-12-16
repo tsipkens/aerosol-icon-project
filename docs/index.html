@@ -122,21 +122,32 @@ function normalize(text) {
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const prettyCat = c => c.replace(/[-_]+/g, ' ').replace(/^./, m => m.toUpperCase());
 
-/* ---------- metadata (icons.json) ----------
-   Extra searchable fields per icon, keyed by file name without ".svg":
-     { "aac": { "label": "AAC", "anything": "else" }, ... }
-   Every field is searched automatically, so a new field in the JSON needs no code change.
-   Values can be strings, numbers, arrays or nested objects. Keys starting with "_" are ignored.
-   A list of records ([{ "file": "aac", ... }]) also works. */
-const FIELD_WEIGHTS = { name: 1, label: 1, category: 0.5 };  // ranking weight per field
+/* ---------- metadata (meta.yaml) ----------
+   A list of records, one per instrument; `icons` lists the SVG file names (without ".svg") it applies to:
+     - name: Condensation particle counter
+       manufacturer: TSI
+       icons: [cpc-1, cpc-2]
+   Every other field is searched automatically, so a new field needs no code change.
+   Values can be strings, numbers, lists or nested maps. Keys starting with "_" are ignored.
+   An object keyed by file name ({ "aac": { ... } }) and JSON also work. */
+// Ranking weight per field. `file` (SVG name) and `folder` (subfolder of svg/) are built in;
+// the rest come from meta.yaml (name, aliases, category, manufacturer, models, ...).
+const FIELD_WEIGHTS = { file: 1, name: 1, aliases: 1, models: 0.9, manufacturer: 0.8, category: 0.6, folder: 0.5 };
 const DEFAULT_WEIGHT = 0.7;                                   // for any field not listed above
-const metaUrls = () => ['icons.json',
-  `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${GITHUB.branch}/icons.json`];
+const META_FILE = 'meta.yaml';
+const metaUrls = () => [META_FILE,
+  `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${GITHUB.branch}/docs/${META_FILE}`];
+const JS_YAML = 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.mjs';
+const parseYaml = async text => (await import(JS_YAML)).load(text);   // YAML is a superset of JSON
 let META = {};
 const metaKey = s => String(s).replace(/\.svg$/i, '').trim().toLowerCase();
 function parseMeta(data) {
   const out = {};
-  if (Array.isArray(data)) data.forEach(r => { const k = r && (r.file ?? r.name); if (k != null) out[metaKey(k)] = r; });
+  if (Array.isArray(data)) data.forEach(r => {
+    if (!r || typeof r !== 'object') return;
+    const { icons, file, ...rest } = r;
+    [].concat(icons ?? file ?? []).forEach(k => { out[metaKey(k)] = rest; });
+  });
   else if (data && typeof data === 'object') Object.entries(data).forEach(([k, v]) => { if (v && typeof v === 'object') out[metaKey(k)] = v; });
   return out;
 }
@@ -145,12 +156,12 @@ async function loadMeta() {
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) continue;
-      const meta = parseMeta(await res.json());
+      const meta = parseMeta(await parseYaml(await res.text()));
       console.info(`[icons] metadata for ${Object.keys(meta).length} icons from ${url}`);
       return meta;
-    } catch (err) { /* try the next location */ }
+    } catch (err) { console.warn(`[icons] couldn’t read metadata from ${url}: ${err.message}`); }
   }
-  console.info('[icons] no icons.json found; searching file names only');
+  console.info(`[icons] no ${META_FILE} found; searching file names only`);
   return {};
 }
 const flatten = (v, out = []) => {
@@ -160,11 +171,11 @@ const flatten = (v, out = []) => {
   else out.push(String(v));
   return out;
 };
-// One searchable field per key: the file name, the category (folder), plus whatever icons.json holds.
+// One searchable field per key: the file name, the folder, plus whatever meta.yaml holds.
 function buildFields(name, cat, meta) {
-  const raw = { name: [name], category: cat ? [cat] : [] };
+  const raw = { file: [name], folder: cat ? [cat] : [] };
   for (const [k, v] of Object.entries(meta || {})) {
-    if (k === 'file' || k.startsWith('_')) continue;
+    if (k === 'file' || k === 'icons' || k.startsWith('_')) continue;
     (raw[k] ||= []).push(...flatten(v));
   }
   return Object.entries(raw).filter(([, vals]) => vals.length).map(([key, vals]) => ({
@@ -176,7 +187,7 @@ function buildFields(name, cat, meta) {
     })
   }));
 }
-const extraFields = ic => ic.fields.filter(f => f.key !== 'name' && f.key !== 'category');
+const extraFields = ic => ic.fields.filter(f => f.key !== 'file' && f.key !== 'folder');
 
 /* ---------- state ---------- */
 let ICONS = [], list = [], category = 'all', selected = -1, loading = true;
@@ -220,11 +231,11 @@ function score(ic, tokens, whole) {
     for (const f of ic.fields) for (const e of f.entries) {
       const base = e.words.includes(t) ? 10 : e.words.some(w => w.startsWith(t)) ? 6 : e.norm.includes(t) ? 2 : 0;
       const s = base * f.weight;
-      if (s > best) { best = s; from = { key: f.key, text: e.text }; }   // strict ">": name wins ties
+      if (s > best) { best = s; from = { key: f.key, text: e.text }; }   // strict ">": file name wins ties
     }
     if (!best) return null;
     total += best;
-    if (from.key !== 'name' && !via.some(v => v.key === from.key && v.text === from.text)) via.push(from);
+    if (from.key !== 'file' && !via.some(v => v.key === from.key && v.text === from.text)) via.push(from);
   }
   return { score: total + bonus, via };
 }
@@ -462,8 +473,8 @@ async function tryLoad(label, getRefs) {
 const picker = $('picker');
 $('choose').onclick = () => picker.click();
 async function fromFiles(files) {
-  const json = [...files].find(f => /\.json$/i.test(f.name));
-  if (json) { try { META = parseMeta(JSON.parse(await json.text())); } catch { toast('Couldn’t read the JSON file'); } }
+  const metaFile = [...files].find(f => /\.(ya?ml|json)$/i.test(f.name));
+  if (metaFile) { try { META = parseMeta(await parseYaml(await metaFile.text())); } catch { toast(`Couldn’t read ${metaFile.name}`); } }
   const svgs = [...files].filter(f => /\.svg$/i.test(f.name));
   if (!svgs.length) { toast('No SVG files found in that folder'); return; }
   const items = await Promise.all(svgs.map(async f => {

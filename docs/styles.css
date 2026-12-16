@@ -508,7 +508,7 @@ main.wrap { padding-top: 32px; }   /* more room under the header rule */
 .cell[aria-selected="true"] .label { color: var(--ink); }
 
 /* secondary line under the label when a search matched a field other than the file name
-   (e.g. the label from icons.json); centered to line up with .label, also one line with ellipsis */
+   (e.g. the label from meta.yaml); centered to line up with .label, also one line with ellipsis */
 .sub {
   display: block;
   white-space: nowrap;
@@ -655,7 +655,7 @@ body.dragging .grid {
   min-height: 26px;
 }
 
-/* extra fields from icons.json, shown under the category */
+/* extra fields from meta.yaml, shown under the category */
 .panel .meta {
   display: grid;
   grid-template-columns: max-content 1fr;
