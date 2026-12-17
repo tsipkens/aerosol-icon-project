@@ -367,7 +367,12 @@ $('downloadPng').onclick = () => {
 $('close').onclick = closePanel; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 
 /* ---------- events ---------- */
-grid.addEventListener('click', e => { const c = e.target.closest('.cell'); if (c) openPanel(+c.dataset.i); });
+// Clicking the selected icon again deselects it and closes the panel.
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  const i = +c.dataset.i;
+  if (i === selected && panel.classList.contains('open')) closePanel(); else openPanel(i);
+});
 // Pressing anywhere outside the open panel closes it; pressing another icon switches to it instead.
 document.addEventListener('pointerdown', e => {
   if (panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.cell')) closePanel();
