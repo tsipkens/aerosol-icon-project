@@ -58,8 +58,9 @@
   icons: [aerosol-generator]
 
 - name: Micro-aethalometer (AL30)
-  aliases: [aethalometer]
+  aliases: [microAeth, aethalometer]
   category: Optical / black carbon
+  manufacturer: AethLabs
   models: [AL30]
   icons: [al30]
 
