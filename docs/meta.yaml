@@ -21,6 +21,35 @@
   manufacturer: Cambustion
   icons: [aac]
 
+# Discontinued; succeeded by the AE33.
+- name: Aethalometer (AE31)
+  aliases: [AE31, black carbon monitor]
+  category: Optical / black carbon
+  manufacturer: Magee Scientific
+  models: [AE31]
+  icons: [ae31]
+
+- name: Aethalometer (AE33)
+  aliases: [AE33, black carbon monitor]
+  category: Optical / black carbon
+  manufacturer: Magee Scientific
+  models: [AE33]
+  icons: [ae33]
+
+- name: Aethalometer (AE36)
+  aliases: [AE36, AE36s, black carbon monitor]
+  category: Optical / black carbon
+  manufacturer: Magee Scientific
+  models: [AE36]
+  icons: [ae36]
+
+- name: Micro-aethalometer (AE51)
+  aliases: [microAeth, aethalometer]
+  category: Optical / black carbon
+  manufacturer: AethLabs
+  models: [AE51]
+  icons: [ae51]
+
 - name: Aerosol generator
   aliases: [ATM]
   category: Source
@@ -28,10 +57,11 @@
   models: [ATM 230, ATM 231]
   icons: [aerosol-generator]
 
-- name: Aethalometer
+- name: Micro-aethalometer (AL30)
+  aliases: [aethalometer]
   category: Optical / black carbon
-  manufacturer: Magee Scientific
-  icons: [aethalometer-1, aethalometer-2]
+  models: [AL30]
+  icons: [al30]
 
 - name: Aerosol mass spectrometer
   aliases: [AMS, Aerodyne AMS]
@@ -62,6 +92,13 @@
   aliases: [CO2 analyzer, carbon dioxide analyzer]
   category: Gas analyzer
   icons: [co2-analyzer]
+
+- name: A30 condensation particle counter
+  aliases: [A30, CPC]
+  category: Number concentration
+  manufacturer: Airmodus (now Envea)
+  models: [A30]
+  icons: [cpc--a30]
 
 - name: MAGIC condensation particle counter
   aliases: [MAGIC, CPC, water-based CPC]
@@ -138,6 +175,13 @@
   manufacturer: TSI
   icons: [dma-1, dma-2]
 
+- name: Exhaust particulate analyser (DMS500)
+  aliases: [DMS500, DMS, differential mobility spectrometer, fast particle analyser]
+  category: Size distribution
+  manufacturer: Cambustion
+  models: [DMS500]
+  icons: [dms-500]
+
 - name: DustTrak
   aliases: [DustTrak DRX]
   category: Mass concentration
@@ -161,6 +205,12 @@
   category: Diluter
   manufacturer: Dekati
   icons: [e-diluter]
+
+- name: Electrical aerosol spectrometer
+  aliases: [EAS]
+  category: Size distribution
+  manufacturer: Airel
+  icons: [electrical-aerosol-spectrometer]
 
 - name: Electrospray aerosol generator
   aliases: [EAG, electrospray]
@@ -205,6 +255,13 @@
   manufacturer: TSI
   icons: [fluidized-bed-generator]
 
+- name: Fast mobility particle sizer
+  aliases: [FMPS]
+  category: Size distribution
+  manufacturer: TSI
+  models: ['3091']
+  icons: [fmps]
+
 - name: Gas cylinder
   category: Flow
   icons: [gas-cylinder]
@@ -235,31 +292,24 @@
   models: [LII 300]
   icons: [lii-300]
 
-- name: Mass flow controller
-  aliases: [MFC]
-  category: Flow
-  icons: [mfc]
-
-- name: Micro-aethalometer (AE51)
-  aliases: [microAeth, aethalometer]
-  category: Optical / black carbon
-  manufacturer: AethLabs
-  models: [AE51]
-  icons: [micro-aethalometer-1]
-
 - name: Micro-aethalometer (MA200)
   aliases: [microAeth, aethalometer]
   category: Optical / black carbon
   manufacturer: AethLabs
   models: [MA200]
-  icons: [micro-aethalometer-2]
+  icons: [ma200]
 
 - name: Micro-aethalometer (MA300)
   aliases: [microAeth, aethalometer]
   category: Optical / black carbon
   manufacturer: AethLabs
   models: [MA300]
-  icons: [micro-aethalometer-3]
+  icons: [ma300]
+
+- name: Mass flow controller
+  aliases: [MFC]
+  category: Flow
+  icons: [mfc]
 
 - name: miniCAST soot generator
   aliases: [CAST, soot generator]
@@ -399,6 +449,13 @@
   category: Ice nucleation
   manufacturer: Bilfinger Noell
   icons: [pine]
+
+- name: PSMPS nano mobility particle size spectrometer
+  aliases: [PSMPS, SMPS, MPSS]
+  category: Size distribution
+  manufacturer: GRIMM
+  models: [PSMPS]
+  icons: [psmps]
 
 - name: Photothermal aerosol absorption monitor (PTAAM-2λ)
   aliases: [PTAAM]
