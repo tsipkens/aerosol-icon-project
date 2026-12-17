@@ -368,6 +368,10 @@ $('close').onclick = closePanel; $('prev').onclick = () => step(-1); $('next').o
 
 /* ---------- events ---------- */
 grid.addEventListener('click', e => { const c = e.target.closest('.cell'); if (c) openPanel(+c.dataset.i); });
+// Pressing anywhere outside the open panel closes it; pressing another icon switches to it instead.
+document.addEventListener('pointerdown', e => {
+  if (panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.cell')) closePanel();
+});
 $('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { category = c.dataset.cat; render(); } });
 let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 60); });
 $('clear').onclick = () => { q.value = ''; render(); q.focus(); };
