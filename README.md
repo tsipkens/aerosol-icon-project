@@ -45,7 +45,7 @@ The icons are meant to read as one family. They keep the detail that makes each 
 
 2. **One outline weight.** A single stroke weight with round caps and joins, so the set looks consistent at any size.
 
-3. **A small, shared palette.** Five neutrals and four accents across the whole set (below). One accent hue per instrument.
+3. **A small, shared palette.** Five grays plus white and ink, and seven accents, across the whole set (below). One accent hue per instrument.
 
 4. **One signature detail.** Each icon keeps the one thing that makes it recognizable (a gauge, a droplet, a laser beam, a syringe) and drops the rest. Keep screens to two text lines at most, and leave out screws, vents, and secondary borders.
 
@@ -70,19 +70,22 @@ The icons are meant to read as one family. They keep the detail that makes each 
 
 | | Name | Hex | Used for |
 | :-: | :-- | :-- | :-- |
-| ![#F2F2F2](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat) | Off-white | `#F2F2F2` | White instrument faces |
-| ![#D9D9D9](https://img.shields.io/badge/-%20%20%20%20-E6EDF8?style=flat) | Standard gray | `#D9D9D9` | Main body |
-| ![#BFBFBF](https://img.shields.io/badge/-%20%20%20%20-C5D2EA?style=flat) | Mid tint | `#BFBFBF` | Secondary panels |
-| ![#9B9B9B](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Slate | `#9B9B9B` | Dark regions |
-| ![#9B9B9B](https://img.shields.io/badge/-%20%20%20%20-5B6B8A?style=flat) | Off-black | `#9B9B9B` | Black instrument faces |
+| ![#FFFFFF](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat) | White | `#FFFFFF` | Screens and labels |
+| ![#F2F2F2](https://img.shields.io/badge/-%20%20%20%20-F2F2F2?style=flat) | Off-white | `#F2F2F2` | White instrument faces |
+| ![#D9D9D9](https://img.shields.io/badge/-%20%20%20%20-D9D9D9?style=flat) | Standard gray | `#D9D9D9` | Main body |
+| ![#BFBFBF](https://img.shields.io/badge/-%20%20%20%20-BFBFBF?style=flat) | Mid tint | `#BFBFBF` | Secondary panels |
+| ![#808080](https://img.shields.io/badge/-%20%20%20%20-808080?style=flat) | Slate | `#808080` | Dark regions |
+| ![#404040](https://img.shields.io/badge/-%20%20%20%20-404040?style=flat) | Off-black | `#404040` | Black instrument faces |
 | ![#0B1220](https://img.shields.io/badge/-%20%20%20%20-0B1220?style=flat) | Ink | `#0B1220` | Outline, dark housings |
 | ![#2F6BFF](https://img.shields.io/badge/-%20%20%20%20-2F6BFF?style=flat) | Blue | `#2F6BFF` | Accent |
-| ![#9FD5FD](https://img.shields.io/badge/-%20%20%20%20-9DBBFF?style=flat) | Light blue | `#9FD5FD` | Accent |
+| ![#9FD5FD](https://img.shields.io/badge/-%20%20%20%20-9FD5FD?style=flat) | Light blue | `#9FD5FD` | Accent |
 | ![#F5B700](https://img.shields.io/badge/-%20%20%20%20-F5B700?style=flat) | Amber | `#F5B700` | Accent |
-| ![#D9253A](https://img.shields.io/badge/-%20%20%20%20-E5484D?style=flat) | Red | `#D9253A` | Accent |
-| ![#02B256](https://img.shields.io/badge/-%20%20%20%20-12A579?style=flat) | Green | `#02B256` | Accent |
+| ![#ED7D31](https://img.shields.io/badge/-%20%20%20%20-ED7D31?style=flat) | Orange | `#ED7D31` | Accent |
+| ![#D9253A](https://img.shields.io/badge/-%20%20%20%20-D9253A?style=flat) | Red | `#D9253A` | Accent |
+| ![#02B256](https://img.shields.io/badge/-%20%20%20%20-02B256?style=flat) | Green | `#02B256` | Accent |
+| ![#6BD337](https://img.shields.io/badge/-%20%20%20%20-6BD337?style=flat) | Lime | `#6BD337` | Accent |
 
-**NOTE**: Icons are being updated to match this palette. The neutral tones are not currently reflected and may be updated. 
+**NOTE**: A few icons still use in-between grays (`#A6A6A6`, `#595959`) or pure black (`#000000`) and are being brought in line with this palette. Near-miss colors are snapped to the palette automatically when icons are exported from the PPTX. 
 
 <!-- <details>
 <summary><b>Updating an older icon? Color mapping</b></summary>

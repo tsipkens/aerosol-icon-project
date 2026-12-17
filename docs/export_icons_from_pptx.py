@@ -208,6 +208,32 @@ INHERITED_ROOT_ATTRS = ("fill-rule", "stroke-width", "stroke-linejoin", "stroke-
 DEF_TAGS = {"clipPath", "linearGradient", "radialGradient", "pattern", "mask", "marker"}
 
 
+# Off-palette colours that are close to a palette colour (see "Palette" in the
+# README) are snapped to it on export, so stray near-misses in the deck don't
+# reach the SVGs. Keys and values are (r, g, b).
+PALETTE_SNAP = {
+    (217, 217, 216): (217, 217, 217),  # -> standard gray  #D9D9D9
+    (198, 198, 197): (191, 191, 191),  # -> mid tint       #BFBFBF
+    (243, 243, 243): (242, 242, 242),  # -> off-white      #F2F2F2
+    (250, 250, 250): (242, 242, 242),  # -> off-white      #F2F2F2
+    (127, 127, 127): (128, 128, 128),  # -> slate          #808080
+    (207, 49, 49):   (217, 37, 58),    # -> red            #D9253A
+    (255, 0, 0):     (217, 37, 58),    # -> red            #D9253A
+    (0, 176, 80):    (2, 178, 86),     # -> green          #02B256
+    (0, 131, 230):   (47, 107, 255),   # -> blue           #2F6BFF
+    (0, 112, 218):   (47, 107, 255),   # -> blue           #2F6BFF
+    (102, 191, 226): (159, 213, 253),  # -> light blue     #9FD5FD
+}
+
+
+def snap_colors(svg_text):
+    """Replace rgb(r,g,b) values listed in PALETTE_SNAP with their palette colour."""
+    def repl(m):
+        rgb = tuple(int(v) for v in m.groups())
+        return "rgb({},{},{})".format(*PALETTE_SNAP.get(rgb, rgb))
+    return re.sub(r"rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)", repl, svg_text)
+
+
 def clean_svg(src, dest):
     """
     LibreOffice's SVG export is a slideshow player: ~450 KB of JavaScript,
@@ -267,6 +293,8 @@ def clean_svg(src, dest):
     etree.ElementTree(new_root).write(
         str(dest), xml_declaration=True, encoding="UTF-8", pretty_print=True
     )
+    dest = Path(dest)
+    dest.write_text(snap_colors(dest.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------
