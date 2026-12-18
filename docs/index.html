@@ -27,6 +27,10 @@
         <label class="size">Size
           <input type="range" id="size" min="48" max="128" value="96" aria-label="Icon size">
         </label>
+        <label class="size tone" title="Accent colors: pastel (left) to vibrant (right)">Tone
+          <input type="range" id="tone" min="-100" max="100" value="0" aria-label="Accent tone, pastel to vibrant">
+        </label>
+        <button class="btn icon reset" id="toneReset" aria-label="Reset color palette" title="Reset color palette" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
         <button class="dn" id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle theme">
           <span class="dn-track"><span class="dn-stars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dn-cloud"></span></span>
           <span class="dn-knob"><i></i><i></i><i></i></span>
@@ -200,7 +204,7 @@ function load(items) {
     const svg = normalize(i.s);
     if (!svg) return null;
     const fields = buildFields(i.n, i.c, META[metaKey(i.n)]);
-    const ic = { name: i.n, cat: i.c, svg, fields };
+    const ic = { name: i.n, cat: i.c, base: svg, svg: recolor(svg), fields };   // base = as drawn, svg = with accent tone applied
     ic.tip = [i.n, ...extraFields(ic).map(f => `${f.key}: ${f.entries.map(e => e.text).join(', ')}`)].join('\n');
     return ic;
   }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
@@ -406,6 +410,75 @@ darkQuery.addEventListener('change', syncTheme);
 // enable the slide animation only after the initial state is set, so it doesn't animate on load
 requestAnimationFrame(() => requestAnimationFrame(() => $('theme').classList.add('ready')));
 if (store.get('ig-size')) setSize(store.get('ig-size'));
+
+/* ---------- accent tone ----------
+   One slider from pastel (-100) through the default palette (0) to vibrant (+100). Only the seven palette
+   accents are changed; grays, ink and any other colors stay as drawn. Shifts happen in OKLCH so the accents
+   stay balanced against each other. Exports (copy / download) use the adjusted colors, since they read ic.svg. */
+const ACCENTS = ['47,107,255', '159,213,253', '245,183,0', '237,125,49', '217,37,58', '2,178,86', '107,211,55'];
+const toLin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const toGam = c => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function toOklch(rgb) {
+  const [r, g, b] = rgb.map(toLin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+}
+function fromOklch(L, C, h) {   // -> linear sRGB, possibly out of gamut
+  const A = C * Math.cos(h), B = C * Math.sin(h);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.2914855480 * B) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+}
+// t in [-1, 1]: negative = lighter and softer (pastel), positive = more saturated (vibrant).
+// The pastel end is kept mild (past this the accents wash out); the vibrant end mostly adds chroma,
+// with only a slight darkening to give the already-saturated accents room inside the sRGB gamut.
+const PASTEL = 0.14, VIVID_CHROMA = 0.8, VIVID_DARKEN = 0.06;
+function shiftTone(rgb, t) {
+  let [L, C, h] = toOklch(rgb);
+  if (t < 0) { L += (0.93 - L) * PASTEL * -t; C *= 1 + PASTEL * t; }
+  else { L *= 1 - VIVID_DARKEN * t; C *= 1 + VIVID_CHROMA * t; }
+  const inGamut = c => fromOklch(L, c, h).every(v => v >= -1e-4 && v <= 1 + 1e-4);
+  if (!inGamut(C)) {   // pull chroma back until the color fits in sRGB, keeping lightness and hue
+    let lo = 0, hi = C;
+    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (inGamut(mid)) lo = mid; else hi = mid; }
+    C = lo;
+  }
+  return fromOklch(L, C, h).map(v => Math.round(toGam(Math.min(1, Math.max(0, v)))));
+}
+let toneMap = null;   // 'r,g,b' -> [r, g, b] for the accents, or null at the default palette
+const hex2 = n => n.toString(16).padStart(2, '0').toUpperCase();
+function recolor(svg) {
+  if (!toneMap) return svg;
+  return svg.replace(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)|#([0-9a-f]{6})\b/gi, (m, r, g, b, hex) => {
+    const rgb = hex ? [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)) : [+r, +g, +b];
+    const out = toneMap.get(rgb.join(','));
+    if (!out) return m;
+    return hex ? '#' + out.map(hex2).join('') : `rgb(${out.join(',')})`;   // keep the original notation
+  });
+}
+function setTone(v) {
+  const tone = Math.max(-100, Math.min(100, Math.round(+v) || 0));
+  $('tone').value = tone; $('toneReset').disabled = !tone; store.set('ig-tone', tone || null);
+  toneMap = tone ? new Map(ACCENTS.map(k => [k, shiftTone(k.split(',').map(Number), tone / 100)])) : null;
+  ICONS.forEach(ic => { ic.svg = recolor(ic.base); });
+  // update the existing tiles in place, so scroll position and selection survive
+  grid.querySelectorAll('.cell').forEach((c, i) => { if (list[i]) c.querySelector('.glyph').innerHTML = list[i].svg; });
+  if (panel.classList.contains('open') && cur()) { $('pStage').innerHTML = cur().svg; $('pCode').textContent = cur().svg; }
+}
+let tonePending = null;   // coalesce slider drags to one repaint per frame
+$('tone').oninput = e => {
+  if (tonePending === null) requestAnimationFrame(() => { setTone(tonePending); tonePending = null; });
+  tonePending = e.target.value;
+};
+$('toneReset').onclick = () => setTone(0);
+if (store.get('ig-tone')) setTone(store.get('ig-tone'));
 
 /* ---------- icon sources ----------
    Tried in order: 1) GitHub repo  2) local folder next to this page  3) folder picker / drag-and-drop */

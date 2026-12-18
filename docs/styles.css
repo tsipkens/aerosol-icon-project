@@ -165,6 +165,12 @@ a { color: inherit; }
   margin-right: 20px;
 }
 
+/* accent tone slider sits snug against its reset button */
+.tools .tone { margin-right: 0; }
+.tools .reset { margin-right: 12px; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn:disabled:hover { background: var(--surface); }
+
 /* size slider: styled like the theme toggle (pill track, round thumb that is the sun by day and the moon by night) */
 input[type="range"] {
   -webkit-appearance: none;
@@ -728,6 +734,7 @@ pre {
   .head { flex-wrap: wrap; padding-top: 10px; }
   .head .count { display: none; }
   .tools .size,
+  .tools .reset,
   .tools .btn:not(.icon) { display: none; }
   .panel {
     top: auto;
