@@ -70,6 +70,13 @@
   manufacturer: Aerodyne Research
   icons: [ams]
 
+- name: PM mass monitor (T640x)
+  aliases: [T640x, T640, API T640x, PM2.5, PM10, particulate matter monitor]
+  category: Mass concentration
+  manufacturer: Teledyne API
+  models: [T640x]
+  icons: [api-t640x]
+
 - name: Aerosol particle mass analyzer
   aliases: [APM]
   category: Classifier
@@ -89,13 +96,20 @@
   manufacturer: Aerodyne Research
   icons: [caps]
 
+- name: Cloud condensation nuclei counter (CCN-100)
+  aliases: [CCN, CCNC, CCN counter]
+  category: Number concentration
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [CCN-100]
+  icons: [ccn-100]
+
 - name: CO₂ analyzer
   aliases: [CO2 analyzer, carbon dioxide analyzer]
   category: Gas analyzer
   icons: [co2-analyzer]
 
 - name: A30 condensation particle counter
-  aliases: [A30, CPC]
+  aliases: [A30, Airmodus A30, CPC, condensation nucleus counter]
   category: Number concentration
   manufacturer: Airmodus (now Envea)
   models: [A30]
@@ -442,7 +456,7 @@
 - name: Photoacoustic extinctiometer
   aliases: [PAX]
   category: Optical / black carbon
-  manufacturer: Droplet Measurement Technologies
+  manufacturer: Droplet Measurement Technologies (now Envea)
   icons: [pax]
 
 - name: Portable ice nucleation experiment
@@ -450,6 +464,13 @@
   category: Ice nucleation
   manufacturer: Bilfinger Noell
   icons: [pine]
+
+- name: PMS5003 particulate matter sensor
+  aliases: [PMS5003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS5003]
+  icons: [pms5003]
 
 - name: PSMPS nano mobility particle size spectrometer
   aliases: [PSMPS, SMPS, MPSS]
@@ -511,13 +532,13 @@
 - name: Single particle soot photometer
   aliases: [SP2]
   category: Optical / black carbon
-  manufacturer: Droplet Measurement Technologies
+  manufacturer: Droplet Measurement Technologies (now Envea)
   icons: [sp2]
 
 - name: Single particle soot photometer (SP2-XR)
   aliases: [SP2]
   category: Optical / black carbon
-  manufacturer: Droplet Measurement Technologies
+  manufacturer: Droplet Measurement Technologies (now Envea)
   models: [SP2-XR]
   icons: [sp2--xr]
 
@@ -533,6 +554,13 @@
   category: Source
   manufacturer: Catalytic Instruments
   icons: [spg]
+
+- name: SPS30 particulate matter sensor
+  aliases: [SPS30, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Sensirion
+  models: [SPS30]
+  icons: [sps30]
 
 - name: Static mixer
   category: Flow
@@ -564,3 +592,11 @@
   category: Gas analyzer
   manufacturer: Tofwerk
   icons: [vocus]
+
+# Sister instrument to the WIBS-5, but not the same instrument.
+- name: Wideband integrated bioaerosol sensor (WIBS-NEO)
+  aliases: [WIBS, WIBS-NEO, bioaerosol sensor, UV-LIF, fluorescence]
+  category: Composition
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [WIBS-NEO]
+  icons: [wibs-neo]
