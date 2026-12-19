@@ -1,58 +1,15 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-14.3443396226413 -17.4858490566038 114.27358490566 100.009433962264" width="114.27358490566px" height="100.009433962264px" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
-  <rect id="bounding-box" x="-14.3443396226413" y="-17.4858490566038" width="114.27358490566" height="100.009433962264" fill="none" pointer-events="all" /><g id="svg_scaling_group" transform="scale(0.0283018867924528)"><g id="icon"><g class="Group">
-       <g class="Group">
-        <g class="com.sun.star.drawing.CustomShape">
-         <g id="id8">
-          <path fill="rgb(217,217,217)" stroke="none" d="M 489,1459 L 75,1150 489,840 489,1459 Z " />
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 489,1459 L 75,1150 489,840 489,1459 Z " />
-         </g>
-        </g>
-        <g class="com.sun.star.drawing.ConnectorShape">
-         <g id="id9">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="miter" d="M 229,1033 L 171,1216 " />
-         </g>
-        </g>
-        <g class="com.sun.star.drawing.ConnectorShape">
-         <g id="id10">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="miter" d="M 373,925 L 258,1287 " />
-         </g>
-        </g>
-        <g class="com.sun.star.drawing.ConnectorShape">
-         <g id="id11">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="miter" d="M 500,930 L 366,1351 " />
-         </g>
-        </g>
-        <g class="com.sun.star.drawing.CustomShape">
-         <g id="id12">
-          <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 489,1459 L 75,1150 489,840 489,1459 Z " />
-         </g>
-        </g>
-       </g>
-       <g class="com.sun.star.drawing.CustomShape">
-        <g id="id13">
-         <path fill="rgb(89,89,89)" stroke="none" d="M 2635,998 L 2947,1148 2635,1299 2635,998 Z " />
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2635,998 L 2947,1148 2635,1299 2635,998 Z " />
-        </g>
-       </g>
-       <g class="com.sun.star.drawing.CustomShape">
-        <g id="id14">
-         <path fill="rgb(166,166,166)" stroke="none" d="M 694,85 L 694,2214 676,2212 C 561,2198 454,2134 364,2033 L 338,2001 329,1612 C 327,1460 326,1305 326,1149 326,993 327,838 329,686 L 338,297 364,265 C 454,164 561,100 676,86 L 694,85 Z " />
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 694,85 L 694,2214 676,2212 C 561,2198 454,2134 364,2033 L 338,2001 329,1612 C 327,1460 326,1305 326,1149 326,993 327,838 329,686 L 338,297 364,265 C 454,164 561,100 676,86 L 694,85 Z " />
-        </g>
-       </g>
-       <g class="com.sun.star.drawing.CustomShape">
-        <g id="id15">
-         <path fill="rgb(166,166,166)" stroke="none" d="M 2363,736 L 2703,877 2703,885 C 2705,972 2706,1060 2706,1149 2706,1238 2705,1326 2703,1413 L 2703,1421 2363,1563 2363,736 Z " />
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 2363,736 L 2703,877 2703,885 C 2705,972 2706,1060 2706,1149 2706,1238 2705,1326 2703,1413 L 2703,1421 2363,1563 2363,736 Z " />
-        </g>
-       </g>
-       <g class="com.sun.star.drawing.CustomShape">
-        <g id="id16">
-         <path fill="rgb(217,217,217)" stroke="none" d="M 908,75 C 1484,75 1997,239 2322,495 L 2426,591 2438,1105 2424,1706 2322,1800 C 1997,2056 1484,2221 908,2221 846,2221 785,2219 725,2215 L 671,2210 671,85 725,80 C 785,76 846,75 908,75 L 908,75 Z " />
-         <path fill="none" stroke="rgb(11,18,32)" stroke-width="53" stroke-linejoin="round" stroke-linecap="round" d="M 908,75 C 1484,75 1997,239 2322,495 L 2426,591 2438,1105 2424,1706 2322,1800 C 1997,2056 1484,2221 908,2221 846,2221 785,2219 725,2215 L 671,2210 671,85 725,80 C 785,76 846,75 908,75 Z " />
-        </g>
-       </g>
-      </g>
-     </g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 112 98" width="112" height="98" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+  <rect id="bounding-box" x="0" y="0" width="112" height="98" fill="none" pointer-events="all" />
+  <g id="icon">
+    <path fill="#D9D9D9" stroke="#0B1220" stroke-width="1.5" d="M 27.076 57.801 L 15.359 49.056 L 27.076 40.283 L 27.076 57.801 Z" />
+    <path fill="none" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="butt" d="M 19.717 45.745 L 18.076 50.924" />
+    <path fill="none" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="butt" d="M 23.793 42.688 L 20.538 52.934" />
+    <path fill="none" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="butt" d="M 27.387 42.83 L 23.594 54.745" />
+    <path fill="none" stroke="#0B1220" stroke-width="1.5" d="M 27.076 57.801 L 15.359 49.056 L 27.076 40.283 L 27.076 57.801 Z" />
+    <path fill="#595959" stroke="#0B1220" stroke-width="1.5" d="M 87.811 44.754 L 96.642 49 L 87.811 53.273 L 87.811 44.754 Z" />
+    <path fill="#A6A6A6" stroke="#0B1220" stroke-width="1.5" d="M 32.878 18.915 L 32.878 79.169 L 32.368 79.113 C 29.113 78.717 26.085 76.905 23.538 74.047 L 22.802 73.141 L 22.547 62.132 C 22.491 57.83 22.462 53.443 22.462 49.028 C 22.462 44.613 22.491 40.226 22.547 35.924 L 22.802 24.915 L 23.538 24.009 C 26.085 21.151 29.113 19.339 32.368 18.943 L 32.878 18.915 Z" />
+    <path fill="#A6A6A6" stroke="#0B1220" stroke-width="1.5" d="M 80.113 37.339 L 89.736 41.33 L 89.736 41.556 C 89.793 44.018 89.821 46.509 89.821 49.028 C 89.821 51.547 89.793 54.037 89.736 56.5 L 89.736 56.726 L 80.113 60.745 L 80.113 37.339 Z" />
+    <path fill="#D9D9D9" stroke="none" d="M 38.934 18.632 C 55.236 18.632 69.755 23.273 78.953 30.518 L 81.896 33.235 L 82.236 47.783 L 81.84 64.792 L 78.953 67.452 C 69.755 74.698 55.236 79.367 38.934 79.367 C 37.179 79.367 35.453 79.311 33.755 79.198 L 32.227 79.056 L 32.227 18.915 L 33.755 18.773 C 35.453 18.66 37.179 18.632 38.934 18.632 L 38.934 18.632 Z" />
+    <path fill="none" stroke="#0B1220" stroke-width="1.5" d="M 38.934 18.632 C 55.236 18.632 69.755 23.273 78.953 30.518 L 81.896 33.235 L 82.236 47.783 L 81.84 64.792 L 78.953 67.452 C 69.755 74.698 55.236 79.367 38.934 79.367 C 37.179 79.367 35.453 79.311 33.755 79.198 L 32.227 79.056 L 32.227 18.915 L 33.755 18.773 C 35.453 18.66 37.179 18.632 38.934 18.632 Z" />
+  </g>
+</svg>

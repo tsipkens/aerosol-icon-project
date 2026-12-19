@@ -481,10 +481,19 @@ $('toneReset').onclick = () => setTone(0);
 if (store.get('ig-tone')) setTone(store.get('ig-tone'));
 
 /* ---------- icon sources ----------
-   Tried in order: 1) GitHub repo  2) local folder next to this page  3) folder picker / drag-and-drop */
+   Online (github.io etc.):        1) GitHub repo  2) local folder  3) folder picker / drag-and-drop
+   On localhost (a dev server):    1) local folder (svg/ in this repo) 2) GitHub repo  3) folder picker
+   Override with ?source=local or ?source=github, e.g. http://localhost:8000/docs/?source=github
+   To work on icons locally, serve the repository root so that ../svg/ is reachable:
+       python -m http.server 8000      then open  http://localhost:8000/docs/
+   (opening index.html straight from disk can't read files; use the folder picker there.) */
 const GITHUB = { owner: 'tsipkens', repo: 'aerosol-icon-project', branch: 'developer', path: 'svg' };
-const LOCAL_DIR = 'raw/';
+const LOCAL_DIRS = ['../svg/', 'svg/', 'raw/'];   // tried in order, relative to this page; first one with SVGs wins
+const MANIFEST_FILE = 'icons.json';                // fallback when the server has no directory listing
 const MAX_DEPTH = 4;
+const IS_LOCALHOST = /^(localhost|127(\.\d+){3}|\[::1\]|::1)$/.test(location.hostname);
+const SOURCE_PARAM = new URLSearchParams(location.search).get('source');
+const PREFER_LOCAL = SOURCE_PARAM ? SOURCE_PARAM === 'local' : IS_LOCALHOST;
 
 // Each source returns a list of { n: name, c: category, url } for fetchAll().
 async function githubRefs() {
@@ -507,7 +516,7 @@ async function githubRefs() {
 }
 
 // Reads the web server's directory listing (python -m http.server, nginx autoindex, Apache, …).
-async function localRefs(dirUrl = LOCAL_DIR, depth = 0, cat = '') {
+async function localRefs(dirUrl, depth = 0, cat = '') {
   const res = await fetch(dirUrl, { cache: 'no-cache' });
   if (!res.ok || !(res.headers.get('content-type') || '').includes('html')) throw new Error('no directory listing');
   const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
@@ -521,16 +530,38 @@ async function localRefs(dirUrl = LOCAL_DIR, depth = 0, cat = '') {
     const rel = decodeURIComponent(u.pathname.slice(base.pathname.length));
     if (u.pathname.endsWith('/')) {
       if (depth < MAX_DEPTH) out.push(...await localRefs(u.href, depth + 1, cat || rel.replace(/\/$/, '')));
-    } else if (/\.svg$/i.test(rel)) out.push({ n: rel.replace(/\.svg$/i, ''), c: cat, url: u.href });
+    } else if (/\.svg$/i.test(rel)) out.push({ n: rel.replace(/\.svg$/i, ''), c: cat, url: u.href, local: true });
   }
   return out;
+}
+
+// A local dev server: look for svg/ next to or above this page. Without a directory listing,
+// fall back to docs/icons.json (written by tools/build_manifest.py), whose paths are relative to the repo root.
+async function localAnyRefs() {
+  const problems = [];
+  for (const dir of LOCAL_DIRS) {
+    try {
+      const refs = await localRefs(dir);
+      if (refs.length) { console.info(`[icons] using ${new URL(dir, location.href).pathname}`); return refs; }
+      problems.push(`${dir}: no SVG files`);
+    } catch (err) { problems.push(`${dir}: ${err.message}`); }
+  }
+  try {
+    const res = await fetch(MANIFEST_FILE, { cache: 'no-cache' });
+    if (res.ok) {
+      const refs = ((await res.json()).icons || []).map(i => ({
+        n: i.id, c: '', url: new URL('../' + i.file, location.href).href, local: true }));
+      if (refs.length) { console.info(`[icons] using ${MANIFEST_FILE}`); return refs; }
+    }
+  } catch (err) { problems.push(`${MANIFEST_FILE}: ${err.message}`); }
+  throw new Error(problems.join('; '));
 }
 
 async function fetchAll(refs) {
   const items = [], queue = [...refs];
   const worker = async () => {
     for (let m; (m = queue.shift());) {
-      try { const r = await fetch(m.url); if (r.ok) items.push({ n: m.n, c: m.c, s: await r.text() }); } catch {}
+      try { const r = await fetch(m.url, m.local ? { cache: 'no-cache' } : undefined); if (r.ok) items.push({ n: m.n, c: m.c, s: await r.text() }); } catch {}
     }
   };
   await Promise.all(Array.from({ length: 12 }, worker));
@@ -544,6 +575,7 @@ async function tryLoad(label, getRefs) {
     const items = await fetchAll(refs);
     if (!items.length) throw new Error('none of the SVG files could be fetched');
     console.info(`[icons] ${items.length} icons from ${label}`);
+    items.label = label;
     return items;
   } catch (err) {
     console.warn(`[icons] ${label} unavailable: ${err.message}`);
@@ -596,11 +628,18 @@ addEventListener('drop', async e => {
 async function boot() {
   render();
   const metaPromise = loadMeta();
-  const items =
-    await tryLoad(`GitHub (${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}/${GITHUB.path})`, githubRefs) ||
-    await tryLoad(`local folder (${LOCAL_DIR})`, () => localRefs());
+  const sources = [
+    [`GitHub (${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}/${GITHUB.path})`, githubRefs],
+    [`local folder (${LOCAL_DIRS.join(', ')})`, localAnyRefs],
+  ];
+  if (PREFER_LOCAL) sources.reverse();
+  let items = null;
+  for (const [label, getRefs] of sources) { items = await tryLoad(label, getRefs); if (items) break; }
   META = await metaPromise;
-  if (items) { load(items); return; }
+  if (items) {
+    if (items.label.startsWith('local')) document.title += ' (local)';
+    load(items); return;
+  }
   loading = false;
   $('dropTitle').textContent = 'Couldn’t load the icons';
   $('dropText').textContent = 'GitHub and the local folder were both unavailable. Choose a folder of SVGs, or drop one here. It’s only read in your browser.';
