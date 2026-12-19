@@ -1,0 +1,29 @@
+#!/bin/sh
+# On every commit:
+#   1. check docs/meta.yaml against svg/ and refresh docs/icons.json (blocks the commit on errors)
+#   2. regenerate the README previews (docs/icons-light.svg, docs/icons-dark.svg)
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# (this replaces the untracked .git/hooks/pre-commit, which Git then ignores)
+# Skip for one commit:     git commit --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Use the first Python that actually runs. `command -v` alone isn't enough on Windows:
+# the Microsoft Store aliases (WindowsApps\python3.exe) exist on PATH but fail when run.
+PY=
+for c in python3 python py; do
+  command -v "$c" >/dev/null 2>&1 && "$c" -c "" >/dev/null 2>&1 && { PY=$c; break; }
+done
+[ -n "$PY" ] || { echo "pre-commit: Python not found, skipping checks"; exit 0; }
+
+# 1. metadata check and manifest (only when icons, their metadata or the citation file are part of the commit)
+staged=$(git diff --cached --name-only --diff-filter=ACMRD -- 'svg/*.svg' docs/meta.yaml CITATION.cff)
+if [ -n "$staged" ]; then
+  "$PY" tools/build_manifest.py || exit 1
+  git add docs/icons.json
+fi
+
+# 2. previews: stage only the generated files, not everything in docs/
+"$PY" tools/generate_preview.py svg docs || exit 1
+git add docs/icons-light.svg docs/icons-dark.svg
+exit 0

@@ -29,6 +29,7 @@ A public icon pack for a range of common aerosol-related devices: particle count
 | A single icon for a web page, poster, or paper | [`svg/`](svg), one file per icon, named after the instrument (e.g. `cpc.svg`) |
 | The full icon set, editable in PowerPoint | [`icons.pptx`](icons.pptx) |
 | A quick visual index | [online gallery](https://tsipkens.github.io/aerosol-icon-project/) |
+| A machine-readable list (names, categories, aliases, URLs, canvas size) | [`docs/icons.json`](docs/icons.json), generated from [`docs/meta.yaml`](docs/meta.yaml) |
 
 Missing an instrument? [Open an issue](../../issues) and say which device you need. A photo or product page helps.
 
@@ -109,6 +110,35 @@ The icons are meant to read as one family. They keep the detail that makes each 
 ### Naming
 
 Use lowercase, hyphenated names after the instrument: `cpc.svg`, `dma.svg`, `rotating-disk-diluter.svg`. For alternative versions of the same instrument, use a double hyphen and a descriptor, such as `cpc--handheld.svg`, where possible. The plain name is the default version.
+
+### Rebuilding the SVGs
+
+The icons are drawn in `icons.pptx` and exported to `svg/` with the scripts in `tools/`. On Windows, `tools/export_icons_from_pptx.bat` runs all of this. Otherwise, from the repository root:
+
+```bash
+pip install python-pptx lxml pyyaml          # plus LibreOffice (`soffice`) on your PATH
+python tools/export_icons_from_pptx.py icons.pptx -o raw --incremental   # PPTX -> raw/ (LibreOffice)
+python tools/gen_bound_box.py raw svg                                    # raw/ -> svg/ (standardize)
+python tools/verify_svgs.py <old svg folder> svg                         # optional: prove nothing moved
+python tools/build_manifest.py                                           # check meta.yaml, write docs/icons.json
+```
+
+- **Export** runs several LibreOffice processes at once; `--incremental` skips icons that have not changed since the last run.
+- **Standardize** puts every icon on the same fixed 112 × 98 canvas (set by `DEFAULT_CANVAS` in `tools/gen_bound_box.py`; an icon that does not fit stops the run) with `viewBox="0 0 W H"`, one outline weight (1.5), real coordinates rather than a scaling wrapper, `#RRGGBB` colors, and an invisible `bounding-box` rectangle that keeps the frame when an SVG is imported into PowerPoint or an editor. Running it again on its own output changes nothing.
+- **Manifest** fails if `docs/meta.yaml` and `svg/` disagree (an icon without a record, a record without a file, an unknown category) or if any SVG is not on the standard canvas.
+
+**Automatic.** On every push to `main` or `developer`, CI checks `docs/meta.yaml` against `svg/` and regenerates the preview and `docs/icons.json`; pull requests get the same check. Standardizing is *not* automatic: run `python tools/gen_bound_box.py` yourself on new icons (the check fails, with that command in the message, if an SVG is not on the standard canvas). To run the same check and refresh `docs/icons.json` and the README previews locally on every commit, enable the pre-commit hook once per clone: `git config core.hooksPath .githooks` (Git then ignores any older, untracked `.git/hooks/pre-commit`). So adding an icon is: standardize the SVG into `svg/`, add its record to `docs/meta.yaml`, commit.
+
+### Previewing locally
+
+To see your edits in the gallery before pushing, serve the repository root and open the docs page:
+
+```bash
+python -m http.server 8000      # from the repository root
+# then open http://localhost:8000/docs/
+```
+
+On `localhost` the gallery reads `svg/` and `docs/meta.yaml` from disk (the tab title ends in "(local)"); on the published site it reads the GitHub repo. Add `?source=github` or `?source=local` to the address to force one. Opening `index.html` directly from disk can't read files, so use the "choose folder" button there.
 
 ---
 

@@ -1,0 +1,1950 @@
+{
+ "schema": 1,
+ "project": {
+  "name": "Aerosol icon project",
+  "version": "v26.11",
+  "doi": "10.5281/zenodo.22691988",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/tsipkens/aerosol-icon-project",
+  "website": "https://tsipkens.github.io/aerosol-icon-project/"
+ },
+ "svg_base_url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/",
+ "svg_base_url_cdn": "https://cdn.jsdelivr.net/gh/tsipkens/aerosol-icon-project@main/svg/",
+ "canvas": {
+  "width": 112,
+  "height": 98,
+  "uniform": true
+ },
+ "categories": [
+  {
+   "name": "Source",
+   "count": 17
+  },
+  {
+   "name": "Classifier",
+   "count": 9
+  },
+  {
+   "name": "Size distribution",
+   "count": 11
+  },
+  {
+   "name": "Number concentration",
+   "count": 6
+  },
+  {
+   "name": "Mass concentration",
+   "count": 8
+  },
+  {
+   "name": "Charge",
+   "count": 1
+  },
+  {
+   "name": "Optical / black carbon",
+   "count": 17
+  },
+  {
+   "name": "Composition",
+   "count": 2
+  },
+  {
+   "name": "Gas analyzer",
+   "count": 2
+  },
+  {
+   "name": "Ice nucleation",
+   "count": 1
+  },
+  {
+   "name": "Sampler",
+   "count": 6
+  },
+  {
+   "name": "Conditioner",
+   "count": 10
+  },
+  {
+   "name": "Diluter",
+   "count": 4
+  },
+  {
+   "name": "Flow",
+   "count": 6
+  }
+ ],
+ "count": 115,
+ "icons": [
+  {
+   "id": "aac",
+   "file": "svg/aac.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/aac.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aerodynamic aerosol classifier",
+   "aliases": [
+    "AAC"
+   ],
+   "category": "Classifier",
+   "manufacturer": "Cambustion",
+   "variants": []
+  },
+  {
+   "id": "ae31",
+   "file": "svg/ae31.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ae31.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aethalometer (AE31)",
+   "aliases": [
+    "AE31",
+    "black carbon monitor"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Magee Scientific",
+   "models": [
+    "AE31"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ae33",
+   "file": "svg/ae33.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ae33.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aethalometer (AE33)",
+   "aliases": [
+    "AE33",
+    "black carbon monitor"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Magee Scientific",
+   "models": [
+    "AE33"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ae36",
+   "file": "svg/ae36.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ae36.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aethalometer (AE36)",
+   "aliases": [
+    "AE36",
+    "AE36s",
+    "black carbon monitor"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Magee Scientific",
+   "models": [
+    "AE36"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ae51",
+   "file": "svg/ae51.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ae51.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro-aethalometer (AE51)",
+   "aliases": [
+    "microAeth",
+    "aethalometer"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "AethLabs",
+   "models": [
+    "AE51"
+   ],
+   "variants": []
+  },
+  {
+   "id": "aerosol-generator",
+   "file": "svg/aerosol-generator.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/aerosol-generator.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aerosol generator",
+   "aliases": [
+    "ATM"
+   ],
+   "category": "Source",
+   "manufacturer": "Topas",
+   "models": [
+    "ATM 230",
+    "ATM 231"
+   ],
+   "variants": []
+  },
+  {
+   "id": "al30",
+   "file": "svg/al30.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/al30.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro-aethalometer (AL30)",
+   "aliases": [
+    "microAeth",
+    "aethalometer"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "AethLabs",
+   "models": [
+    "AL30"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ams",
+   "file": "svg/ams.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ams.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aerosol mass spectrometer",
+   "aliases": [
+    "AMS",
+    "Aerodyne AMS"
+   ],
+   "category": "Composition",
+   "manufacturer": "Aerodyne Research",
+   "variants": []
+  },
+  {
+   "id": "api-t640x",
+   "file": "svg/api-t640x.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/api-t640x.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "PM mass monitor (T640x)",
+   "aliases": [
+    "T640x",
+    "T640",
+    "API T640x",
+    "PM2.5",
+    "PM10",
+    "particulate matter monitor"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Teledyne API",
+   "models": [
+    "T640x"
+   ],
+   "variants": []
+  },
+  {
+   "id": "apm",
+   "file": "svg/apm.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/apm.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aerosol particle mass analyzer",
+   "aliases": [
+    "APM"
+   ],
+   "category": "Classifier",
+   "manufacturer": "Kanomax",
+   "variants": []
+  },
+  {
+   "id": "aps",
+   "file": "svg/aps.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/aps.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Aerodynamic particle sizer",
+   "aliases": [
+    "APS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "TSI",
+   "models": [
+    "3321"
+   ],
+   "variants": []
+  },
+  {
+   "id": "caps",
+   "file": "svg/caps.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/caps.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Cavity attenuated phase shift monitor",
+   "aliases": [
+    "CAPS"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Aerodyne Research",
+   "variants": []
+  },
+  {
+   "id": "ccn-100",
+   "file": "svg/ccn-100.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ccn-100.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Cloud condensation nuclei counter (CCN-100)",
+   "aliases": [
+    "CCN",
+    "CCNC",
+    "CCN counter"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "Droplet Measurement Technologies (now Envea)",
+   "models": [
+    "CCN-100"
+   ],
+   "variants": []
+  },
+  {
+   "id": "co2-analyzer",
+   "file": "svg/co2-analyzer.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/co2-analyzer.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "CO₂ analyzer",
+   "aliases": [
+    "CO2 analyzer",
+    "carbon dioxide analyzer"
+   ],
+   "category": "Gas analyzer",
+   "variants": []
+  },
+  {
+   "id": "cpc-1",
+   "file": "svg/cpc-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpc-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Condensation particle counter",
+   "aliases": [
+    "CPC",
+    "condensation nucleus counter",
+    "CNC"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "TSI",
+   "variants": [
+    "cpc-2"
+   ]
+  },
+  {
+   "id": "cpc-2",
+   "file": "svg/cpc-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpc-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Condensation particle counter",
+   "aliases": [
+    "CPC",
+    "condensation nucleus counter",
+    "CNC"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "TSI",
+   "variants": [
+    "cpc-1"
+   ]
+  },
+  {
+   "id": "cpc--a30",
+   "file": "svg/cpc--a30.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpc--a30.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "A30 condensation particle counter",
+   "aliases": [
+    "A30",
+    "Airmodus A30",
+    "CPC",
+    "condensation nucleus counter"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "Airmodus (now Envea)",
+   "models": [
+    "A30"
+   ],
+   "variants": []
+  },
+  {
+   "id": "cpc--magic",
+   "file": "svg/cpc--magic.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpc--magic.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "MAGIC condensation particle counter",
+   "aliases": [
+    "MAGIC",
+    "CPC",
+    "water-based CPC"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "Aerosol Dynamics",
+   "variants": []
+  },
+  {
+   "id": "cpc--open",
+   "file": "svg/cpc--open.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpc--open.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "openCPC condensation particle counter",
+   "aliases": [
+    "openCPC",
+    "open CPC",
+    "CPC"
+   ],
+   "category": "Number concentration",
+   "manufacturer": "OpenAeros",
+   "variants": []
+  },
+  {
+   "id": "cpma",
+   "file": "svg/cpma.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cpma.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Centrifugal particle mass analyzer",
+   "aliases": [
+    "CPMA"
+   ],
+   "category": "Classifier",
+   "manufacturer": "Cambustion",
+   "variants": []
+  },
+  {
+   "id": "cs--03-015",
+   "file": "svg/cs--03-015.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cs--03-015.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Catalytic stripper (03-015)",
+   "aliases": [
+    "CS"
+   ],
+   "category": "Conditioner",
+   "manufacturer": "Catalytic Instruments",
+   "variants": []
+  },
+  {
+   "id": "cs--10-15",
+   "file": "svg/cs--10-15.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cs--10-15.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Catalytic stripper (10-15)",
+   "aliases": [
+    "CS"
+   ],
+   "category": "Conditioner",
+   "manufacturer": "Catalytic Instruments",
+   "variants": []
+  },
+  {
+   "id": "cs--ccs004",
+   "file": "svg/cs--ccs004.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cs--ccs004.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Catalytic stripper (CCS004)",
+   "aliases": [
+    "CS"
+   ],
+   "category": "Conditioner",
+   "manufacturer": "Catalytic Instruments",
+   "variants": []
+  },
+  {
+   "id": "cyclone-1",
+   "file": "svg/cyclone-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cyclone-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Cyclone",
+   "category": "Classifier",
+   "variants": [
+    "cyclone-2"
+   ]
+  },
+  {
+   "id": "cyclone-2",
+   "file": "svg/cyclone-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/cyclone-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Cyclone",
+   "category": "Classifier",
+   "variants": [
+    "cyclone-1"
+   ]
+  },
+  {
+   "id": "diluter--di-1000",
+   "file": "svg/diluter--di-1000.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/diluter--di-1000.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "DI-1000 diluter",
+   "category": "Diluter",
+   "manufacturer": "Dekati",
+   "models": [
+    "DI-1000"
+   ],
+   "variants": []
+  },
+  {
+   "id": "dma-1",
+   "file": "svg/dma-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dma-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Differential mobility analyzer",
+   "aliases": [
+    "DMA",
+    "SMPS"
+   ],
+   "category": "Classifier",
+   "manufacturer": "TSI",
+   "variants": [
+    "dma-2"
+   ]
+  },
+  {
+   "id": "dma-2",
+   "file": "svg/dma-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dma-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Differential mobility analyzer",
+   "aliases": [
+    "DMA",
+    "SMPS"
+   ],
+   "category": "Classifier",
+   "manufacturer": "TSI",
+   "variants": [
+    "dma-1"
+   ]
+  },
+  {
+   "id": "dma--column",
+   "file": "svg/dma--column.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dma--column.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Classifier column",
+   "aliases": [
+    "DMA"
+   ],
+   "category": "Classifier",
+   "variants": []
+  },
+  {
+   "id": "dma--nano",
+   "file": "svg/dma--nano.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dma--nano.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Nano differential mobility analyzer with neutralizer",
+   "aliases": [
+    "nanoDMA",
+    "DMA"
+   ],
+   "category": "Classifier",
+   "manufacturer": "TSI",
+   "models": [
+    "3085"
+   ],
+   "variants": []
+  },
+  {
+   "id": "dma--neutralizer",
+   "file": "svg/dma--neutralizer.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dma--neutralizer.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Differential mobility analyzer with neutralizer",
+   "aliases": [
+    "DMA"
+   ],
+   "category": "Classifier",
+   "variants": []
+  },
+  {
+   "id": "dms-500",
+   "file": "svg/dms-500.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dms-500.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Exhaust particulate analyser (DMS500)",
+   "aliases": [
+    "DMS500",
+    "DMS",
+    "differential mobility spectrometer",
+    "fast particle analyser"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Cambustion",
+   "models": [
+    "DMS500"
+   ],
+   "variants": []
+  },
+  {
+   "id": "drx",
+   "file": "svg/drx.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/drx.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "DustTrak",
+   "aliases": [
+    "DustTrak DRX"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "TSI",
+   "models": [
+    "8533"
+   ],
+   "variants": []
+  },
+  {
+   "id": "drx--handheld",
+   "file": "svg/drx--handheld.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/drx--handheld.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "DustTrak (handheld)",
+   "aliases": [
+    "DustTrak DRX"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "TSI",
+   "models": [
+    "8534"
+   ],
+   "variants": []
+  },
+  {
+   "id": "dryer-1",
+   "file": "svg/dryer-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dryer-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Dryer",
+   "aliases": [
+    "diffusion dryer"
+   ],
+   "category": "Conditioner",
+   "variants": [
+    "dryer-2",
+    "dryer-3"
+   ]
+  },
+  {
+   "id": "dryer-2",
+   "file": "svg/dryer-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dryer-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Dryer",
+   "aliases": [
+    "diffusion dryer"
+   ],
+   "category": "Conditioner",
+   "variants": [
+    "dryer-1",
+    "dryer-3"
+   ]
+  },
+  {
+   "id": "dryer-3",
+   "file": "svg/dryer-3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dryer-3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Dryer",
+   "aliases": [
+    "diffusion dryer"
+   ],
+   "category": "Conditioner",
+   "variants": [
+    "dryer-1",
+    "dryer-2"
+   ]
+  },
+  {
+   "id": "e-diluter",
+   "file": "svg/e-diluter.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/e-diluter.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "eDiluter",
+   "category": "Diluter",
+   "manufacturer": "Dekati",
+   "variants": []
+  },
+  {
+   "id": "electrical-aerosol-spectrometer",
+   "file": "svg/electrical-aerosol-spectrometer.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/electrical-aerosol-spectrometer.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Electrical aerosol spectrometer",
+   "aliases": [
+    "EAS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Airel",
+   "variants": []
+  },
+  {
+   "id": "electrospray",
+   "file": "svg/electrospray.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/electrospray.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Electrospray aerosol generator",
+   "aliases": [
+    "EAG",
+    "electrospray"
+   ],
+   "category": "Source",
+   "manufacturer": "TSI",
+   "models": [
+    "3480"
+   ],
+   "variants": []
+  },
+  {
+   "id": "elpi",
+   "file": "svg/elpi.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/elpi.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Electrical low pressure impactor",
+   "aliases": [
+    "ELPI"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Dekati",
+   "variants": []
+  },
+  {
+   "id": "engine",
+   "file": "svg/engine.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/engine.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Engine",
+   "category": "Source",
+   "variants": []
+  },
+  {
+   "id": "esp",
+   "file": "svg/esp.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/esp.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Electrostatic aerosol precipitator",
+   "aliases": [
+    "ESP",
+    "electrostatic precipitator"
+   ],
+   "category": "Sampler",
+   "manufacturer": "Cambustion",
+   "variants": []
+  },
+  {
+   "id": "esp-nano",
+   "file": "svg/esp-nano.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/esp-nano.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "ESPnano electrostatic precipitator",
+   "aliases": [
+    "ESPnano",
+    "ESP"
+   ],
+   "category": "Sampler",
+   "variants": []
+  },
+  {
+   "id": "fcae",
+   "file": "svg/fcae.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/fcae.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Faraday cup aerosol electrometer",
+   "aliases": [
+    "FCAE",
+    "aerosol electrometer",
+    "charge density"
+   ],
+   "category": "Charge",
+   "manufacturer": "TSI",
+   "variants": []
+  },
+  {
+   "id": "filter-holder-1",
+   "file": "svg/filter-holder-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/filter-holder-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Filter holder",
+   "category": "Sampler",
+   "variants": [
+    "filter-holder-2",
+    "filter-holder-3"
+   ]
+  },
+  {
+   "id": "filter-holder-2",
+   "file": "svg/filter-holder-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/filter-holder-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Filter holder",
+   "category": "Sampler",
+   "variants": [
+    "filter-holder-1",
+    "filter-holder-3"
+   ]
+  },
+  {
+   "id": "filter-holder-3",
+   "file": "svg/filter-holder-3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/filter-holder-3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Filter holder",
+   "category": "Sampler",
+   "variants": [
+    "filter-holder-1",
+    "filter-holder-2"
+   ]
+  },
+  {
+   "id": "fluidized-bed-generator",
+   "file": "svg/fluidized-bed-generator.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/fluidized-bed-generator.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Fluidized bed aerosol generator",
+   "category": "Source",
+   "manufacturer": "TSI",
+   "variants": []
+  },
+  {
+   "id": "fmps",
+   "file": "svg/fmps.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/fmps.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Fast mobility particle sizer",
+   "aliases": [
+    "FMPS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "TSI",
+   "models": [
+    "3091"
+   ],
+   "variants": []
+  },
+  {
+   "id": "gas-cylinder",
+   "file": "svg/gas-cylinder.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/gas-cylinder.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Gas cylinder",
+   "category": "Flow",
+   "variants": []
+  },
+  {
+   "id": "gas-turbine",
+   "file": "svg/gas-turbine.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/gas-turbine.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Gas turbine",
+   "category": "Source",
+   "variants": []
+  },
+  {
+   "id": "hepa-1",
+   "file": "svg/hepa-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/hepa-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "HEPA filter",
+   "aliases": [
+    "HEPA"
+   ],
+   "category": "Flow",
+   "variants": [
+    "hepa-2"
+   ]
+  },
+  {
+   "id": "hepa-2",
+   "file": "svg/hepa-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/hepa-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "HEPA filter",
+   "aliases": [
+    "HEPA"
+   ],
+   "category": "Flow",
+   "variants": [
+    "hepa-1"
+   ]
+  },
+  {
+   "id": "impactor",
+   "file": "svg/impactor.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/impactor.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Impactor",
+   "category": "Classifier",
+   "variants": []
+  },
+  {
+   "id": "lap",
+   "file": "svg/lap.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/lap.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "LAP aerosol spectrometer",
+   "aliases": [
+    "LAP"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Topas",
+   "variants": []
+  },
+  {
+   "id": "lii-300",
+   "file": "svg/lii-300.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/lii-300.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Laser-induced incandescence (LII 300)",
+   "aliases": [
+    "LII"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Artium Technologies",
+   "models": [
+    "LII 300"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ma200",
+   "file": "svg/ma200.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ma200.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro-aethalometer (MA200)",
+   "aliases": [
+    "microAeth",
+    "aethalometer"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "AethLabs",
+   "models": [
+    "MA200"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ma300",
+   "file": "svg/ma300.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ma300.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro-aethalometer (MA300)",
+   "aliases": [
+    "microAeth",
+    "aethalometer"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "AethLabs",
+   "models": [
+    "MA300"
+   ],
+   "variants": []
+  },
+  {
+   "id": "mfc",
+   "file": "svg/mfc.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/mfc.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Mass flow controller",
+   "aliases": [
+    "MFC"
+   ],
+   "category": "Flow",
+   "variants": []
+  },
+  {
+   "id": "minicast",
+   "file": "svg/minicast.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/minicast.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "miniCAST soot generator",
+   "aliases": [
+    "CAST",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Jing",
+   "variants": [
+    "minicast--d"
+   ]
+  },
+  {
+   "id": "minicast--5200",
+   "file": "svg/minicast--5200.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/minicast--5200.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "miniCAST 5200 soot generator",
+   "aliases": [
+    "CAST",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Jing",
+   "models": [
+    "5200"
+   ],
+   "variants": []
+  },
+  {
+   "id": "minicast--5203",
+   "file": "svg/minicast--5203.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/minicast--5203.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "miniCAST 5203 soot generator",
+   "aliases": [
+    "CAST",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Jing",
+   "models": [
+    "5203"
+   ],
+   "variants": []
+  },
+  {
+   "id": "minicast--bc",
+   "file": "svg/minicast--bc.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/minicast--bc.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "miniCAST BC soot generator",
+   "aliases": [
+    "CAST",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Jing",
+   "models": [
+    "miniCAST BC"
+   ],
+   "variants": []
+  },
+  {
+   "id": "minicast--d",
+   "file": "svg/minicast--d.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/minicast--d.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "miniCAST soot generator",
+   "aliases": [
+    "CAST",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Jing",
+   "variants": [
+    "minicast"
+   ]
+  },
+  {
+   "id": "misg",
+   "file": "svg/misg.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/misg.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Miniature inverted soot generator",
+   "aliases": [
+    "MISG",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Argonaut Scientific",
+   "variants": []
+  },
+  {
+   "id": "misg--liquid",
+   "file": "svg/misg--liquid.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/misg--liquid.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Liquid fuel burner",
+   "aliases": [
+    "MISG",
+    "soot generator"
+   ],
+   "category": "Source",
+   "manufacturer": "Argonaut Scientific",
+   "variants": []
+  },
+  {
+   "id": "mobility-separator",
+   "file": "svg/mobility-separator.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/mobility-separator.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Mobility separator electrometer",
+   "aliases": [
+    "mobility separator"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Cambustion",
+   "variants": []
+  },
+  {
+   "id": "moudi",
+   "file": "svg/moudi.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/moudi.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro-orifice uniform deposit impactor",
+   "aliases": [
+    "MOUDI",
+    "cascade impactor"
+   ],
+   "category": "Sampler",
+   "manufacturer": "MSP (now TSI)",
+   "variants": []
+  },
+  {
+   "id": "mss",
+   "file": "svg/mss.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/mss.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Micro soot sensor",
+   "aliases": [
+    "MSS"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "AVL",
+   "variants": []
+  },
+  {
+   "id": "nebulizer-1",
+   "file": "svg/nebulizer-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/nebulizer-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Nebulizer",
+   "aliases": [
+    "atomizer",
+    "ATM"
+   ],
+   "category": "Source",
+   "manufacturer": "Topas",
+   "models": [
+    "ATM 226"
+   ],
+   "variants": []
+  },
+  {
+   "id": "nebulizer-2",
+   "file": "svg/nebulizer-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/nebulizer-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Nebulizer",
+   "aliases": [
+    "atomizer",
+    "constant output atomizer"
+   ],
+   "category": "Source",
+   "manufacturer": "TSI",
+   "models": [
+    "3076"
+   ],
+   "variants": []
+  },
+  {
+   "id": "nebulizer-3",
+   "file": "svg/nebulizer-3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/nebulizer-3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Nebulizer",
+   "aliases": [
+    "atomizer"
+   ],
+   "category": "Source",
+   "variants": []
+  },
+  {
+   "id": "neutralizer-1",
+   "file": "svg/neutralizer-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/neutralizer-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Neutralizer",
+   "aliases": [
+    "charge conditioner",
+    "bipolar charger",
+    "aerosol neutralizer"
+   ],
+   "category": "Conditioner",
+   "variants": [
+    "neutralizer-2"
+   ]
+  },
+  {
+   "id": "neutralizer-2",
+   "file": "svg/neutralizer-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/neutralizer-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Neutralizer",
+   "aliases": [
+    "charge conditioner",
+    "bipolar charger",
+    "aerosol neutralizer"
+   ],
+   "category": "Conditioner",
+   "variants": [
+    "neutralizer-1"
+   ]
+  },
+  {
+   "id": "opc--handheld",
+   "file": "svg/opc--handheld.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/opc--handheld.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Optical particle counter (handheld)",
+   "aliases": [
+    "OPC"
+   ],
+   "category": "Size distribution",
+   "variants": []
+  },
+  {
+   "id": "ops",
+   "file": "svg/ops.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ops.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Optical particle sizer",
+   "aliases": [
+    "OPS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "TSI",
+   "models": [
+    "3330"
+   ],
+   "variants": []
+  },
+  {
+   "id": "organic-coating-unit",
+   "file": "svg/organic-coating-unit.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/organic-coating-unit.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Organic coating unit / humidifier",
+   "category": "Conditioner",
+   "variants": []
+  },
+  {
+   "id": "oxidation-flow-reactor",
+   "file": "svg/oxidation-flow-reactor.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/oxidation-flow-reactor.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Oxidation flow reactor",
+   "aliases": [
+    "OFR"
+   ],
+   "category": "Conditioner",
+   "variants": []
+  },
+  {
+   "id": "paas",
+   "file": "svg/paas.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/paas.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Photoacoustic aerosol absorption spectrometer (PAAS-4λ)",
+   "aliases": [
+    "PAAS"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Schnaitec",
+   "models": [
+    "PAAS-4λ"
+   ],
+   "variants": []
+  },
+  {
+   "id": "partector",
+   "file": "svg/partector.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/partector.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Partector",
+   "category": "Number concentration",
+   "manufacturer": "naneos",
+   "variants": []
+  },
+  {
+   "id": "partector--tem",
+   "file": "svg/partector--tem.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/partector--tem.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Partector TEM",
+   "category": "Sampler",
+   "manufacturer": "naneos",
+   "variants": []
+  },
+  {
+   "id": "particle-sintering",
+   "file": "svg/particle-sintering.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/particle-sintering.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Particle sintering device (S8000)",
+   "category": "Conditioner",
+   "manufacturer": "Catalytic Instruments",
+   "models": [
+    "S8000"
+   ],
+   "variants": []
+  },
+  {
+   "id": "pax",
+   "file": "svg/pax.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pax.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Photoacoustic extinctiometer",
+   "aliases": [
+    "PAX"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Droplet Measurement Technologies (now Envea)",
+   "variants": []
+  },
+  {
+   "id": "pine",
+   "file": "svg/pine.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pine.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Portable ice nucleation experiment",
+   "aliases": [
+    "PINE"
+   ],
+   "category": "Ice nucleation",
+   "manufacturer": "Bilfinger Noell",
+   "variants": []
+  },
+  {
+   "id": "pms1003",
+   "file": "svg/pms1003.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pms1003.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "PMS1003 particulate matter sensor",
+   "aliases": [
+    "PMS1003",
+    "low-cost sensor",
+    "PM sensor",
+    "PM2.5",
+    "OPC"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Plantower",
+   "models": [
+    "PMS1003"
+   ],
+   "variants": []
+  },
+  {
+   "id": "pms5003",
+   "file": "svg/pms5003.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pms5003.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "PMS5003 particulate matter sensor",
+   "aliases": [
+    "PMS5003",
+    "low-cost sensor",
+    "PM sensor",
+    "PM2.5",
+    "OPC"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Plantower",
+   "models": [
+    "PMS5003"
+   ],
+   "variants": []
+  },
+  {
+   "id": "pms6003",
+   "file": "svg/pms6003.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pms6003.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "PMS6003 particulate matter sensor",
+   "aliases": [
+    "PMS6003",
+    "low-cost sensor",
+    "PM sensor",
+    "PM2.5",
+    "OPC"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Plantower",
+   "models": [
+    "PMS6003"
+   ],
+   "variants": []
+  },
+  {
+   "id": "psmps",
+   "file": "svg/psmps.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/psmps.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "PSMPS nano mobility particle size spectrometer",
+   "aliases": [
+    "PSMPS",
+    "SMPS",
+    "MPSS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "GRIMM",
+   "models": [
+    "PSMPS"
+   ],
+   "variants": []
+  },
+  {
+   "id": "ptaam",
+   "file": "svg/ptaam.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/ptaam.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Photothermal aerosol absorption monitor (PTAAM-2λ)",
+   "aliases": [
+    "PTAAM"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Haze Instruments",
+   "models": [
+    "PTAAM-2λ"
+   ],
+   "variants": []
+  },
+  {
+   "id": "pump-1",
+   "file": "svg/pump-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pump-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Pump",
+   "category": "Flow",
+   "variants": [
+    "pump-2",
+    "pump-3"
+   ]
+  },
+  {
+   "id": "pump-2",
+   "file": "svg/pump-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pump-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Pump",
+   "category": "Flow",
+   "variants": [
+    "pump-1",
+    "pump-3"
+   ]
+  },
+  {
+   "id": "pump-3",
+   "file": "svg/pump-3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pump-3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Pump",
+   "category": "Flow",
+   "variants": [
+    "pump-1",
+    "pump-2"
+   ]
+  },
+  {
+   "id": "pump--syringe",
+   "file": "svg/pump--syringe.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/pump--syringe.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Syringe pump",
+   "category": "Flow",
+   "variants": []
+  },
+  {
+   "id": "rotating-disk-diluter-1",
+   "file": "svg/rotating-disk-diluter-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/rotating-disk-diluter-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Rotating disk diluter",
+   "category": "Diluter",
+   "variants": []
+  },
+  {
+   "id": "rotating-disk-diluter-2",
+   "file": "svg/rotating-disk-diluter-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/rotating-disk-diluter-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Rotating disk thermodiluter",
+   "aliases": [
+    "rotating disk diluter",
+    "thermodiluter",
+    "thermal conditioner"
+   ],
+   "category": "Diluter",
+   "manufacturer": "TSI",
+   "models": [
+    "379020A"
+   ],
+   "variants": []
+  },
+  {
+   "id": "six-jet-atomizer",
+   "file": "svg/six-jet-atomizer.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/six-jet-atomizer.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Six-jet atomizer",
+   "aliases": [
+    "atomizer"
+   ],
+   "category": "Source",
+   "manufacturer": "TSI",
+   "models": [
+    "9306"
+   ],
+   "variants": []
+  },
+  {
+   "id": "smoke-meter",
+   "file": "svg/smoke-meter.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/smoke-meter.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Smoke meter",
+   "category": "Optical / black carbon",
+   "manufacturer": "AVL",
+   "variants": []
+  },
+  {
+   "id": "smoke-meter--opacimeter",
+   "file": "svg/smoke-meter--opacimeter.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/smoke-meter--opacimeter.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Opacimeter",
+   "category": "Optical / black carbon",
+   "manufacturer": "AVL",
+   "variants": []
+  },
+  {
+   "id": "smps",
+   "file": "svg/smps.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/smps.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Scanning mobility particle sizer",
+   "aliases": [
+    "SMPS",
+    "mobility particle size spectrometer",
+    "MPSS"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "TSI",
+   "variants": []
+  },
+  {
+   "id": "sp2",
+   "file": "svg/sp2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/sp2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Single particle soot photometer",
+   "aliases": [
+    "SP2"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Droplet Measurement Technologies (now Envea)",
+   "variants": []
+  },
+  {
+   "id": "sp2--xr",
+   "file": "svg/sp2--xr.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/sp2--xr.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Single particle soot photometer (SP2-XR)",
+   "aliases": [
+    "SP2"
+   ],
+   "category": "Optical / black carbon",
+   "manufacturer": "Droplet Measurement Technologies (now Envea)",
+   "models": [
+    "SP2-XR"
+   ],
+   "variants": []
+  },
+  {
+   "id": "spark-ablation-generator",
+   "file": "svg/spark-ablation-generator.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/spark-ablation-generator.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Spark ablation generator",
+   "aliases": [
+    "spark discharge generator",
+    "DNP"
+   ],
+   "category": "Source",
+   "manufacturer": "Palas",
+   "models": [
+    "DNP digital 3000"
+   ],
+   "variants": []
+  },
+  {
+   "id": "spg",
+   "file": "svg/spg.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/spg.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Standard particle generator",
+   "aliases": [
+    "silver particle generator",
+    "SPG"
+   ],
+   "category": "Source",
+   "manufacturer": "Catalytic Instruments",
+   "variants": []
+  },
+  {
+   "id": "sps30",
+   "file": "svg/sps30.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/sps30.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "SPS30 particulate matter sensor",
+   "aliases": [
+    "SPS30",
+    "low-cost sensor",
+    "PM sensor",
+    "PM2.5",
+    "OPC"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Sensirion",
+   "models": [
+    "SPS30"
+   ],
+   "variants": []
+  },
+  {
+   "id": "static-mixer-1",
+   "file": "svg/static-mixer-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/static-mixer-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Static mixer",
+   "category": "Flow",
+   "variants": [
+    "static-mixer-2"
+   ]
+  },
+  {
+   "id": "static-mixer-2",
+   "file": "svg/static-mixer-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/static-mixer-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Static mixer",
+   "category": "Flow",
+   "variants": [
+    "static-mixer-1"
+   ]
+  },
+  {
+   "id": "teom",
+   "file": "svg/teom.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/teom.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Tapered element oscillating microbalance",
+   "aliases": [
+    "TEOM"
+   ],
+   "category": "Mass concentration",
+   "manufacturer": "Thermo Fisher Scientific",
+   "variants": []
+  },
+  {
+   "id": "thermophoretic-sampler",
+   "file": "svg/thermophoretic-sampler.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/thermophoretic-sampler.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Thermophoretic electron microscopy sampler",
+   "aliases": [
+    "thermophoretic sampler"
+   ],
+   "category": "Sampler",
+   "variants": []
+  },
+  {
+   "id": "tube-furnace-1",
+   "file": "svg/tube-furnace-1.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/tube-furnace-1.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Tube furnace",
+   "category": "Conditioner",
+   "variants": [
+    "tube-furnace-2",
+    "tube-furnace-3"
+   ]
+  },
+  {
+   "id": "tube-furnace-2",
+   "file": "svg/tube-furnace-2.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/tube-furnace-2.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Tube furnace",
+   "category": "Conditioner",
+   "variants": [
+    "tube-furnace-1",
+    "tube-furnace-3"
+   ]
+  },
+  {
+   "id": "tube-furnace-3",
+   "file": "svg/tube-furnace-3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/tube-furnace-3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Tube furnace",
+   "category": "Conditioner",
+   "variants": [
+    "tube-furnace-1",
+    "tube-furnace-2"
+   ]
+  },
+  {
+   "id": "udac",
+   "file": "svg/udac.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/udac.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Unipolar diffusion aerosol charger",
+   "aliases": [
+    "UDAC",
+    "charge conditioner"
+   ],
+   "category": "Conditioner",
+   "manufacturer": "Cambustion",
+   "variants": []
+  },
+  {
+   "id": "vocus",
+   "file": "svg/vocus.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/vocus.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Vocus PTR-TOF mass spectrometer",
+   "aliases": [
+    "Vocus",
+    "PTR-TOF",
+    "PTR-MS"
+   ],
+   "category": "Gas analyzer",
+   "manufacturer": "Tofwerk",
+   "variants": []
+  },
+  {
+   "id": "wibs-neo",
+   "file": "svg/wibs-neo.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/wibs-neo.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Wideband integrated bioaerosol sensor (WIBS-NEO)",
+   "aliases": [
+    "WIBS",
+    "WIBS-NEO",
+    "bioaerosol sensor",
+    "UV-LIF",
+    "fluorescence"
+   ],
+   "category": "Composition",
+   "manufacturer": "Droplet Measurement Technologies (now Envea)",
+   "models": [
+    "WIBS-NEO"
+   ],
+   "variants": []
+  }
+ ]
+}

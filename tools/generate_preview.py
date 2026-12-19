@@ -2,7 +2,7 @@
 """
 Generates a static icon-grid preview for the README.
 
-    python3 docs/generate_preview.py [svg_dir] [out_dir]
+    python3 tools/generate_preview.py [svg_dir] [out_dir]
 
 Defaults: svg_dir = "svg", out_dir = "docs"
 Writes:   <out_dir>/icons-light.svg  and  <out_dir>/icons-dark.svg
