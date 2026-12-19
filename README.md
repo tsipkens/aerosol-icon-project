@@ -117,13 +117,13 @@ The icons are drawn in `icons.pptx` and exported to `svg/` with the scripts in `
 
 ```bash
 pip install python-pptx lxml pyyaml          # plus LibreOffice (`soffice`) on your PATH
-python tools/export_icons_from_pptx.py icons.pptx -o raw --incremental   # PPTX -> raw/ (LibreOffice)
+python tools/export_icons_from_pptx.py icons.pptx -o raw --incremental --compare svg   # PPTX -> raw/ (LibreOffice)
 python tools/gen_bound_box.py raw svg                                    # raw/ -> svg/ (standardize)
 python tools/verify_svgs.py <old svg folder> svg                         # optional: prove nothing moved
 python tools/build_manifest.py                                           # check meta.yaml, write docs/icons.json
 ```
 
-- **Export** runs several LibreOffice processes at once; `--incremental` skips icons that have not changed since the last run.
+- **Export** runs several LibreOffice processes at once; `--incremental` skips icons that have not changed since the last run. Afterwards it deletes *stale* SVGs in `raw/` (and `svg/`, with `--compare svg`) whose names are no longer in the deck, e.g. after renaming or deleting an icon, removes their entries from `docs/meta.yaml` (comments and formatting are kept), and lists what it removed; `--no-prune` only lists them. A renamed icon still needs a new `meta.yaml` entry under its new name.
 - **Standardize** puts every icon on the same fixed 112 × 98 canvas (set by `DEFAULT_CANVAS` in `tools/gen_bound_box.py`; an icon that does not fit stops the run) with `viewBox="0 0 W H"`, one outline weight (1.5), real coordinates rather than a scaling wrapper, `#RRGGBB` colors, and an invisible `bounding-box` rectangle that keeps the frame when an SVG is imported into PowerPoint or an editor. Running it again on its own output changes nothing.
 - **Manifest** fails if `docs/meta.yaml` and `svg/` disagree (an icon without a record, a record without a file, an unknown category) or if any SVG is not on the standard canvas.
 

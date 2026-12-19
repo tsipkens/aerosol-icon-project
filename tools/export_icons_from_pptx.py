@@ -39,6 +39,14 @@ Usage:
     python export_icons_from_pptx.py icons.pptx -o raw --padding 0.04
     python export_icons_from_pptx.py icons.pptx -o raw --incremental
     python export_icons_from_pptx.py icons.pptx -o raw --incremental --force   # redo everything
+    python export_icons_from_pptx.py icons.pptx -o raw --compare svg              # also prune stale svg/ files
+    python export_icons_from_pptx.py icons.pptx -o raw --compare svg --no-prune   # only list them
+
+Stale files: after exporting, SVGs in the output folder (and any --compare
+folder) whose names are no longer icons in the deck -- deleted or renamed
+icons -- are deleted and listed. Their entries are also removed from
+docs/meta.yaml (when they have no file left in svg/), so build_manifest.py
+does not fail on them. With --no-prune nothing is deleted; they are only listed.
 """
 import argparse
 import copy
@@ -547,6 +555,15 @@ def main():
     ap.add_argument("--force", action="store_true",
                     help="with --incremental: ignore the cache and convert every icon again "
                          "(the cache is refreshed). Without --incremental everything is converted anyway")
+    ap.add_argument("--prune", action=argparse.BooleanOptionalAction, default=True,
+                    help="delete stale SVGs (names no longer in the deck) from the output folder and any --compare "
+                         "folder (default). With --no-prune they are only listed")
+    ap.add_argument("--compare", action="append", default=[], metavar="DIR",
+                    help="also look for stale SVGs in DIR, e.g. the standardized svg/ folder (repeatable)")
+    ap.add_argument("--meta", default=str(Path(__file__).resolve().parent.parent / "docs" / "meta.yaml"),
+                    help="metadata file to update when pruning: icons no longer in the deck and without a file in "
+                         "the svg/ folder next to its docs/ folder are removed (default: this repo's docs/meta.yaml; "
+                         "pass --meta '' to leave it alone)")
     ap.add_argument("-q", "--quiet", action="store_true", help="don't print one line per icon")
     args = ap.parse_args()
 
@@ -608,7 +625,94 @@ def main():
             if not args.quiet:
                 print(f"  slide {ic['slide'] + 1}: {dest}")
 
+    names = [ic["name"] for ic in icons]
+    report_stale(names, [out_dir, *map(Path, args.compare)], prune=args.prune)
+    if args.prune and args.meta and Path(args.meta).is_file():
+        meta = Path(args.meta)
+        prune_meta(meta, names, meta.resolve().parent.parent / "svg")
     print(f"Done in {time.time() - t0:.1f} s. SVGs are in {out_dir.resolve()}")
+
+
+def report_stale(names, folders, prune=False):
+    """List (or, with prune, delete) SVGs in `folders` whose names are not icons in the deck.
+
+    Only top-level *.svg files are considered; subfolders such as .cache are left alone.
+    Names are compared case-insensitively, as Windows file systems do. Returns the stale paths.
+    """
+    expected = {f"{n}.svg".lower() for n in names}
+    stale = []
+    for folder in folders:
+        if not folder.is_dir():
+            print(f"  (stale check: {folder} does not exist, skipped)")
+            continue
+        stale += sorted((p for p in folder.glob("*.svg") if p.name.lower() not in expected),
+                        key=lambda p: p.name.lower())
+    if not stale:
+        print("No stale SVGs: every file name matches an icon in the deck.")
+        return stale
+    verb = "Deleting" if prune else "Found"
+    print(f"{verb} {len(stale)} stale SVG(s) whose names are no longer in the deck:")
+    for p in stale:
+        print(f"  {p}")
+        if prune:
+            p.unlink()
+    if not prune:
+        print("  Re-run without --no-prune to delete them (and their docs/meta.yaml entries).")
+    return stale
+
+
+def prune_meta(meta_path, names, svg_dir):
+    """Drop icons from meta.yaml that are no longer in the deck and have no file in svg_dir.
+
+    Keeps build_manifest.py from failing on a record whose SVG was just pruned. Icons still in
+    the deck are never touched, so a typo in meta.yaml is still caught by the manifest check.
+    meta.yaml is edited as text so comments and formatting survive: the name is removed from its
+    `icons: [...]` list, and a record whose list becomes empty is removed together with the comment
+    lines directly above it. Returns the removed icon names.
+    """
+    expected = {n.lower() for n in names}
+    keep = lambda n: n.lower() in expected or (svg_dir / f"{n}.svg").exists()
+    lines = meta_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    icons_re = re.compile(r"^(\s+icons:\s*\[)([^\]]*)(\].*)$", re.S)
+    removed, drop = [], set()
+    for i, line in enumerate(lines):
+        m = icons_re.match(line)
+        if not m:
+            continue
+        items = [s.strip() for s in m.group(2).split(",") if s.strip()]
+        kept = [s for s in items if keep(s.strip("'\""))]
+        if kept == items:
+            continue
+        removed += [s.strip("'\"") for s in items if s not in kept]
+        if kept:
+            lines[i] = m.group(1) + ", ".join(kept) + m.group(3)
+            continue
+        # Empty list: drop the whole record, its leading comments, and one blank line after it.
+        start = i
+        while start > 0 and not lines[start].lstrip().startswith("- "):
+            start -= 1
+        while start > 0 and lines[start - 1].lstrip().startswith("#") and not lines[start - 1].startswith("# Metadata"):
+            start -= 1
+        end = i + 1
+        while end < len(lines) and lines[end].strip() and not lines[end].lstrip().startswith(("- ", "#")):
+            end += 1
+        if end < len(lines) and not lines[end].strip():
+            end += 1
+        drop.update(range(start, end))
+    if not removed:
+        return removed
+    text = "".join(l for k, l in enumerate(lines) if k not in drop)
+    try:
+        import yaml
+        yaml.safe_load(text)
+    except ImportError:
+        pass
+    except yaml.YAMLError as err:
+        print(f"  NOT updating {meta_path}: the edited file would not parse ({err})", file=sys.stderr)
+        return []
+    meta_path.write_text(text, encoding="utf-8", newline="")
+    print(f"Removed {len(removed)} pruned icon(s) from {meta_path}: {', '.join(removed)}")
+    return removed
 
 
 if __name__ == "__main__":
