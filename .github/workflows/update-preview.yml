@@ -2,7 +2,7 @@ name: Update icon preview
 
 on:
   push:
-    branches: [main developer]
+    branches: [main, developer]
     # only re-run when icons or the generator change (this also prevents loops)
     paths:
       - 'svg/**'
