@@ -465,12 +465,26 @@
   manufacturer: Bilfinger Noell
   icons: [pine]
 
+- name: PMS1003 particulate matter sensor
+  aliases: [PMS1003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS1003]
+  icons: [pms1003]
+
 - name: PMS5003 particulate matter sensor
   aliases: [PMS5003, low-cost sensor, PM sensor, PM2.5, OPC]
   category: Mass concentration
   manufacturer: Plantower
   models: [PMS5003]
   icons: [pms5003]
+
+- name: PMS6003 particulate matter sensor
+  aliases: [PMS6003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS6003]
+  icons: [pms6003]
 
 - name: PSMPS nano mobility particle size spectrometer
   aliases: [PSMPS, SMPS, MPSS]
