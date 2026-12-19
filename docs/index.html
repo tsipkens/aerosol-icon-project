@@ -315,8 +315,9 @@ function openPanel(i) {
   $('pName').textContent = ic.name;
   $('pCat').textContent = ic.cat ? prettyCat(ic.cat) : '';
   const rows = extraFields(ic);
-  $('pMeta').hidden = !rows.length;
-  $('pMeta').innerHTML = rows.map(f => `<dt>${esc(prettyCat(f.key))}</dt><dd>${esc(f.entries.map(e => e.text).join(', '))}</dd>`).join('');
+  $('pMeta').hidden = false;   // always has at least the file row
+  $('pMeta').innerHTML = rows.map(f => `<dt>${esc(prettyCat(f.key))}</dt><dd>${esc(f.entries.map(e => e.text).join(', '))}</dd>`).join('')
+    + `<dt>File</dt><dd><code>${esc((ic.cat ? ic.cat + '/' : '') + ic.name)}.svg</code></dd>`;
   $('pStage').innerHTML = ic.svg;
   $('pCode').textContent = ic.svg;
   panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
