@@ -172,7 +172,14 @@
   category: Diluter
   manufacturer: Dekati
   models: [DI-1000]
-  icons: [diluter--di-1000]
+  icons: [di-1000]
+
+- name: DIL 550 dilution system
+  aliases: [DIL 550, diluter, dilution system]
+  category: Diluter
+  manufacturer: Topas
+  models: [DIL 550]
+  icons: [dil-550]
 
 - name: Classifier column
   aliases: [DMA]

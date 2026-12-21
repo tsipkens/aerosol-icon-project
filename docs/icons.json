@@ -70,14 +70,14 @@
   },
   {
    "name": "Diluter",
-   "count": 4
+   "count": 5
   },
   {
    "name": "Flow",
    "count": 6
   }
  ],
- "count": 119,
+ "count": 120,
  "icons": [
   {
    "id": "aac",
@@ -530,9 +530,9 @@
    ]
   },
   {
-   "id": "diluter--di-1000",
-   "file": "svg/diluter--di-1000.svg",
-   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/diluter--di-1000.svg",
+   "id": "di-1000",
+   "file": "svg/di-1000.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/di-1000.svg",
    "viewBox": "0 0 112 98",
    "width": 112,
    "height": 98,
@@ -541,6 +541,26 @@
    "manufacturer": "Dekati",
    "models": [
     "DI-1000"
+   ],
+   "variants": []
+  },
+  {
+   "id": "dil-550",
+   "file": "svg/dil-550.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/dil-550.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "DIL 550 dilution system",
+   "aliases": [
+    "DIL 550",
+    "diluter",
+    "dilution system"
+   ],
+   "category": "Diluter",
+   "manufacturer": "Topas",
+   "models": [
+    "DIL 550"
    ],
    "variants": []
   },
