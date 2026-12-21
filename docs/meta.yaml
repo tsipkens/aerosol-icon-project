@@ -5,7 +5,8 @@
 #                 keep their official spelling (e.g. DustTrak, eDiluter, miniCAST).
 #   aliases       Other names and abbreviations people search for.
 #   category      One of: Source, Classifier, Size distribution, Number concentration,
-#                 Mass concentration, Charge, Optical / black carbon, Composition,
+#                 Mass concentration, Charge, Absorption / black carbon,
+#                 Integrating nephelometer / scattering, Composition,
 #                 Gas analyzer, Ice nucleation, Sampler, Conditioner, Diluter, Flow.
 #   manufacturer  Only for icons of a specific commercial product, and only when certain.
 #   models        Model names or numbers the icon depicts, only when certain.
@@ -24,28 +25,28 @@
 # Discontinued; succeeded by the AE33.
 - name: Aethalometer (AE31)
   aliases: [AE31, black carbon monitor]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Magee Scientific
   models: [AE31]
   icons: [ae31]
 
 - name: Aethalometer (AE33)
   aliases: [AE33, black carbon monitor]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Magee Scientific
   models: [AE33]
   icons: [ae33]
 
 - name: Aethalometer (AE36)
   aliases: [AE36, AE36s, black carbon monitor]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Magee Scientific
   models: [AE36]
   icons: [ae36]
 
 - name: Micro-aethalometer (AE51)
   aliases: [microAeth, aethalometer]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AethLabs
   models: [AE51]
   icons: [ae51]
@@ -59,7 +60,7 @@
 
 - name: Micro-aethalometer (AL30)
   aliases: [microAeth, aethalometer]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AethLabs
   models: [AL30]
   icons: [al30]
@@ -92,7 +93,7 @@
 
 - name: Cavity attenuated phase shift monitor
   aliases: [CAPS]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Aerodyne Research
   icons: [caps]
 
@@ -302,21 +303,21 @@
 
 - name: Laser-induced incandescence (LII 300)
   aliases: [LII]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Artium Technologies
   models: [LII 300]
   icons: [lii-300]
 
 - name: Micro-aethalometer (MA200)
   aliases: [microAeth, aethalometer]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AethLabs
   models: [MA200]
   icons: [ma200]
 
 - name: Micro-aethalometer (MA300)
   aliases: [microAeth, aethalometer]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AethLabs
   models: [MA300]
   icons: [ma300]
@@ -379,7 +380,7 @@
 
 - name: Micro soot sensor
   aliases: [MSS]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AVL
   icons: [mss]
 
@@ -404,6 +405,13 @@
   category: Source
   icons: [nebulizer-3]
 
+- name: Nephelometer (Aurora 3000)
+  aliases: [nephelometer, Aurora, integrating nephelometer, light scattering]
+  category: Integrating nephelometer / scattering
+  manufacturer: Ecotech
+  models: [Aurora 3000]
+  icons: [neph--aurora3000]
+
 - name: Neutralizer
   aliases: [charge conditioner, bipolar charger, aerosol neutralizer]
   category: Conditioner
@@ -413,6 +421,13 @@
   aliases: [OPC]
   category: Size distribution
   icons: [opc--handheld]
+
+- name: Optical particle counter (OPC-N3)
+  aliases: [OPC, low-cost sensor, particle sensor]
+  category: Size distribution
+  manufacturer: Alphasense
+  models: [OPC-N3]
+  icons: [opc-n3]
 
 - name: Optical particle sizer
   aliases: [OPS]
@@ -432,7 +447,7 @@
 
 - name: Photoacoustic aerosol absorption spectrometer (PAAS-4λ)
   aliases: [PAAS]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Schnaitec
   models: [PAAS-4λ]
   icons: [paas]
@@ -455,7 +470,7 @@
 
 - name: Photoacoustic extinctiometer
   aliases: [PAX]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Droplet Measurement Technologies (now Envea)
   icons: [pax]
 
@@ -495,7 +510,7 @@
 
 - name: Photothermal aerosol absorption monitor (PTAAM-2λ)
   aliases: [PTAAM]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Haze Instruments
   models: [PTAAM-2λ]
   icons: [ptaam]
@@ -528,12 +543,12 @@
   icons: [six-jet-atomizer]
 
 - name: Smoke meter
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AVL
   icons: [smoke-meter]
 
 - name: Opacimeter
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: AVL
   icons: [smoke-meter--opacimeter]
 
@@ -545,13 +560,13 @@
 
 - name: Single particle soot photometer
   aliases: [SP2]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Droplet Measurement Technologies (now Envea)
   icons: [sp2]
 
 - name: Single particle soot photometer (SP2-XR)
   aliases: [SP2]
-  category: Optical / black carbon
+  category: Absorption / black carbon
   manufacturer: Droplet Measurement Technologies (now Envea)
   models: [SP2-XR]
   icons: [sp2--xr]

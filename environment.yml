@@ -1,0 +1,15 @@
+# Python environment for the tools in tools/.
+#   conda env create -f environment.yml
+#   conda env update -f environment.yml --prune   # after editing this file
+# LibreOffice is also needed for export_icons_from_pptx.py (not installed by conda).
+name: aerosol-icons
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - python-pptx      # export_icons_from_pptx.py
+  - lxml             # export_icons_from_pptx.py
+  - pyyaml           # build_manifest.py
+  - tqdm             # optional progress bars
+  - numpy            # verify_svgs.py
+  - pillow           # verify_svgs.py (also needs rsvg-convert, resvg or cairosvg)

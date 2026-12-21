@@ -52,8 +52,8 @@ from gen_bound_box import DEFAULT_CANVAS  # noqa: E402  the one place the standa
 # Keep in step with the header of docs/meta.yaml.
 CATEGORIES = [
     "Source", "Classifier", "Size distribution", "Number concentration", "Mass concentration",
-    "Charge", "Optical / black carbon", "Composition", "Gas analyzer", "Ice nucleation",
-    "Sampler", "Conditioner", "Diluter", "Flow",
+    "Charge", "Absorption / black carbon", "Integrating nephelometer / scattering", "Composition",
+    "Gas analyzer", "Ice nucleation", "Sampler", "Conditioner", "Diluter", "Flow",
 ]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$")
 SCHEMA_VERSION = 1

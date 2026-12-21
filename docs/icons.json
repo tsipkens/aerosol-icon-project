@@ -26,7 +26,7 @@
   },
   {
    "name": "Size distribution",
-   "count": 11
+   "count": 12
   },
   {
    "name": "Number concentration",
@@ -41,8 +41,12 @@
    "count": 1
   },
   {
-   "name": "Optical / black carbon",
+   "name": "Absorption / black carbon",
    "count": 17
+  },
+  {
+   "name": "Integrating nephelometer / scattering",
+   "count": 1
   },
   {
    "name": "Composition",
@@ -73,7 +77,7 @@
    "count": 6
   }
  ],
- "count": 115,
+ "count": 117,
  "icons": [
   {
    "id": "aac",
@@ -102,7 +106,7 @@
     "AE31",
     "black carbon monitor"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Magee Scientific",
    "models": [
     "AE31"
@@ -121,7 +125,7 @@
     "AE33",
     "black carbon monitor"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Magee Scientific",
    "models": [
     "AE33"
@@ -141,7 +145,7 @@
     "AE36s",
     "black carbon monitor"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Magee Scientific",
    "models": [
     "AE36"
@@ -160,7 +164,7 @@
     "microAeth",
     "aethalometer"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AethLabs",
    "models": [
     "AE51"
@@ -198,7 +202,7 @@
     "microAeth",
     "aethalometer"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AethLabs",
    "models": [
     "AL30"
@@ -288,7 +292,7 @@
    "aliases": [
     "CAPS"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Aerodyne Research",
    "variants": []
   },
@@ -995,7 +999,7 @@
    "aliases": [
     "LII"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Artium Technologies",
    "models": [
     "LII 300"
@@ -1014,7 +1018,7 @@
     "microAeth",
     "aethalometer"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AethLabs",
    "models": [
     "MA200"
@@ -1033,7 +1037,7 @@
     "microAeth",
     "aethalometer"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AethLabs",
    "models": [
     "MA300"
@@ -1221,7 +1225,7 @@
    "aliases": [
     "MSS"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AVL",
    "variants": []
   },
@@ -1278,6 +1282,27 @@
    "variants": []
   },
   {
+   "id": "neph--aurora3000",
+   "file": "svg/neph--aurora3000.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/neph--aurora3000.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Nephelometer (Aurora 3000)",
+   "aliases": [
+    "nephelometer",
+    "Aurora",
+    "integrating nephelometer",
+    "light scattering"
+   ],
+   "category": "Integrating nephelometer / scattering",
+   "manufacturer": "Ecotech",
+   "models": [
+    "Aurora 3000"
+   ],
+   "variants": []
+  },
+  {
    "id": "neutralizer-1",
    "file": "svg/neutralizer-1.svg",
    "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/neutralizer-1.svg",
@@ -1325,6 +1350,26 @@
     "OPC"
    ],
    "category": "Size distribution",
+   "variants": []
+  },
+  {
+   "id": "opc-n3",
+   "file": "svg/opc-n3.svg",
+   "url": "https://raw.githubusercontent.com/tsipkens/aerosol-icon-project/main/svg/opc-n3.svg",
+   "viewBox": "0 0 112 98",
+   "width": 112,
+   "height": 98,
+   "name": "Optical particle counter (OPC-N3)",
+   "aliases": [
+    "OPC",
+    "low-cost sensor",
+    "particle sensor"
+   ],
+   "category": "Size distribution",
+   "manufacturer": "Alphasense",
+   "models": [
+    "OPC-N3"
+   ],
    "variants": []
   },
   {
@@ -1381,7 +1426,7 @@
    "aliases": [
     "PAAS"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Schnaitec",
    "models": [
     "PAAS-4λ"
@@ -1438,7 +1483,7 @@
    "aliases": [
     "PAX"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Droplet Measurement Technologies (now Envea)",
    "variants": []
   },
@@ -1554,7 +1599,7 @@
    "aliases": [
     "PTAAM"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Haze Instruments",
    "models": [
     "PTAAM-2λ"
@@ -1671,7 +1716,7 @@
    "width": 112,
    "height": 98,
    "name": "Smoke meter",
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AVL",
    "variants": []
   },
@@ -1683,7 +1728,7 @@
    "width": 112,
    "height": 98,
    "name": "Opacimeter",
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "AVL",
    "variants": []
   },
@@ -1715,7 +1760,7 @@
    "aliases": [
     "SP2"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Droplet Measurement Technologies (now Envea)",
    "variants": []
   },
@@ -1730,7 +1775,7 @@
    "aliases": [
     "SP2"
    ],
-   "category": "Optical / black carbon",
+   "category": "Absorption / black carbon",
    "manufacturer": "Droplet Measurement Technologies (now Envea)",
    "models": [
     "SP2-XR"
