@@ -273,17 +273,18 @@
   aliases: [diffusion dryer]
   category: Conditioner
   icons: [dryer-1]
-  setup_designer_ids: [silicadryer, nafion]
 
 - name: Dryer
-  aliases: [diffusion dryer]
+  aliases: [nafion dryer]
   category: Conditioner
   icons: [dryer-2]
+  setup_designer_ids: [nafion]
 
 - name: Dryer
-  aliases: [diffusion dryer]
+  aliases: [silica dryer]
   category: Conditioner
   icons: [dryer-3]
+  setup_designer_ids: [silicadryer]
 
 - name: eDiluter
   category: Diluter
@@ -725,11 +726,11 @@
 - name: Static mixer
   category: Flow
   icons: [static-mixer-1]
-  setup_designer_ids: [mixer]
 
 - name: Static mixer
   category: Flow
   icons: [static-mixer-2]
+  setup_designer_ids: [mixer]
 
 - name: Tapered element oscillating microbalance
   aliases: [TEOM]

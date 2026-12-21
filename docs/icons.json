@@ -730,7 +730,7 @@
    "height": 98,
    "name": "Dryer",
    "aliases": [
-    "diffusion dryer"
+    "nafion dryer"
    ],
    "category": "Conditioner",
    "variants": [
@@ -747,7 +747,7 @@
    "height": 98,
    "name": "Dryer",
    "aliases": [
-    "diffusion dryer"
+    "silica dryer"
    ],
    "category": "Conditioner",
    "variants": [
