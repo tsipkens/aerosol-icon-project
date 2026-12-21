@@ -127,10 +127,11 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 const prettyCat = c => c.replace(/[-_]+/g, ' ').replace(/^./, m => m.toUpperCase());
 
 /* ---------- metadata (meta.yaml) ----------
-   A list of records, one per instrument; `icons` lists the SVG file names (without ".svg") it applies to:
+   A list of records, one per icon; `icons` names the SVG file (without ".svg") it applies to.
+   A record that lists several icons still works and applies to each of them:
      - name: Condensation particle counter
        manufacturer: TSI
-       icons: [cpc-1, cpc-2]
+       icons: [cpc-1]
    Every other field is searched automatically, so a new field needs no code change.
    Values can be strings, numbers, lists or nested maps. Keys starting with "_" are ignored.
    An object keyed by file name ({ "aac": { ... } }) and JSON also work. */
@@ -138,6 +139,8 @@ const prettyCat = c => c.replace(/[-_]+/g, ' ').replace(/^./, m => m.toUpperCase
 // the rest come from meta.yaml (name, aliases, category, manufacturer, models, ...).
 const FIELD_WEIGHTS = { file: 1, name: 1, aliases: 1, models: 0.9, manufacturer: 0.8, category: 0.6, folder: 0.5 };
 const DEFAULT_WEIGHT = 0.7;                                   // for any field not listed above
+// Fields of meta.yaml for other tools, neither shown nor searched here.
+const HIDDEN_FIELDS = new Set(['setup_designer_ids']);
 const META_FILE = 'meta.yaml';
 const metaUrls = () => [META_FILE,
   `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${GITHUB.branch}/docs/${META_FILE}`];
@@ -179,7 +182,7 @@ const flatten = (v, out = []) => {
 function buildFields(name, cat, meta) {
   const raw = { file: [name], folder: cat ? [cat] : [] };
   for (const [k, v] of Object.entries(meta || {})) {
-    if (k === 'file' || k === 'icons' || k.startsWith('_')) continue;
+    if (k === 'file' || k === 'icons' || k.startsWith('_') || HIDDEN_FIELDS.has(k)) continue;
     (raw[k] ||= []).push(...flatten(v));
   }
   return Object.entries(raw).filter(([, vals]) => vals.length).map(([key, vals]) => ({

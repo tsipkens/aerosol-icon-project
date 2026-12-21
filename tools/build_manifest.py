@@ -27,8 +27,11 @@ Problems that are only reported (warnings):
   * meta.yaml records not sorted by their first icon, as its header promises
   * icons whose viewBox does not start at 0 0
   * scripts, event handlers or external references inside an SVG
-  * two records with the same name, manufacturer and models (likely one instrument
-    entered twice; records that share only a name are fine)
+  * a record that lists more than one icon (each icon gets its own record)
+
+Records may repeat the same metadata (e.g. dryer-1, dryer-2, dryer-3). Icons whose
+records share name, manufacturer and models are listed as each other's "variants"
+in icons.json.
 
 Every message starts with the SVG file(s) it is about.
 
@@ -62,6 +65,9 @@ CATEGORIES = [
 ]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$")
 SCHEMA_VERSION = 1
+# Fields of meta.yaml that stay out of icons.json: 'icons' (each entry is one icon already) and
+# fields for other tools, such as setup_designer_ids (the Aerosol Setup Designer reads meta.yaml).
+MANIFEST_SKIP = {"icons", "setup_designer_ids"}
 
 
 def natural_key(text):
@@ -144,7 +150,8 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
     svgs = lambda icons: ", ".join(svg(i) for i in icons) or "(no icons)"  # noqa: E731
 
     owner = {}                      # icon id -> record index
-    names = defaultdict(list)       # name -> icons of every record using it
+    family = {}                     # record index -> (name, manufacturer, models), for named records
+    members = defaultdict(list)     # (name, manufacturer, models) -> icons of every record with it
     kept = []                       # (record index, icons) of usable records, in file order
     for i, rec in enumerate(records):
         if not isinstance(rec, dict):
@@ -173,6 +180,9 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
                 warnings.append(f"{svg(icon)}: file name does not follow the naming convention "
                                 "(lowercase, hyphens, '--' before a variant)")
         kept.append((i, clean))
+        if len(clean) > 1:
+            warnings.append(f"{svgs(clean)}: one record in {meta} lists {len(clean)} icons; "
+                            "give each icon its own record")
         missing = [f for f in ("name", "category") if not rec.get(f)]
         if missing:
             warnings.append(f"{svgs(clean)}: metadata incomplete in {meta} (missing {', '.join(missing)})")
@@ -180,15 +190,13 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
             errors.append(f"{svgs(clean)}: unknown category '{rec['category']}' in {meta} "
                           "(see the list in its header)")
         if rec.get("name"):
-            # Records may share a name if they describe different products (e.g. nebulizer-1/2/3),
-            # so only the same name + manufacturer + models looks like an accidental duplicate.
+            # One record per icon, so alternates of one instrument repeat its metadata. Records that
+            # share name + manufacturer + models are variants of each other (cpc-1/cpc-2); a shared
+            # name alone is not enough (nebulizer-1/2/3 are different products).
             models = rec.get("models")
             models = tuple(sorted(str(v) for v in (models if isinstance(models, list) else [models] if models else [])))
-            names[(str(rec["name"]), str(rec.get("manufacturer") or ""), models)].append(clean)
-    for (name, _maker, _models), groups in names.items():
-        if len(groups) > 1:
-            warnings.append(f"{svgs([i for g in groups for i in g])}: {len(groups)} records in {meta} have the "
-                            f"same name '{name}', manufacturer and models; merge them if they are one instrument")
+            family[i] = (str(rec["name"]), str(rec.get("manufacturer") or ""), models)
+            members[family[i]].extend(clean)
     firsts = [icons[0] for _i, icons in kept if icons]
     for a, b in zip(firsts, firsts[1:]):
         if a > b:
@@ -237,14 +245,16 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
         rec = records[owner[stem]] if stem in owner else {}
         group = [i for i in rec.get("icons", []) if isinstance(i, str)]
         group = [i[:-4] if i.endswith(".svg") else i for i in group]
+        if owner.get(stem) in family:
+            group += [i for i in members[family[owner[stem]]] if i not in group]
         vb, w, h = parsed[stem]
         entry = {"id": stem, "file": f"{svg_dir.name}/{stem}.svg"}
         if raw_base:
             entry["url"] = raw_base + f"{stem}.svg"
         entry.update({"viewBox": vb, "width": w if not float(w).is_integer() else int(w),
                       "height": h if not float(h).is_integer() else int(h)})
-        for key, value in rec.items():            # every record field except 'icons' passes through
-            if key != "icons":
+        for key, value in rec.items():            # every record field except MANIFEST_SKIP passes through
+            if key not in MANIFEST_SKIP:
                 entry[key] = value
         entry["variants"] = [i for i in group if i != stem and i in parsed]
         entries.append(entry)
