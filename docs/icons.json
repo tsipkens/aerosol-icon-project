@@ -4,7 +4,7 @@
   "name": "Aerosol icon project",
   "version": "v26.11",
   "doi": "10.5281/zenodo.22691988",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "repository": "https://github.com/tsipkens/aerosol-icon-project",
   "website": "https://tsipkens.github.io/aerosol-icon-project/"
  },
@@ -18,11 +18,11 @@
  "categories": [
   {
    "name": "Source",
-   "count": 17
+   "count": 18
   },
   {
    "name": "Classifier",
-   "count": 9
+   "count": 11
   },
   {
    "name": "Size distribution",
@@ -30,7 +30,7 @@
   },
   {
    "name": "Number concentration",
-   "count": 7
+   "count": 8
   },
   {
    "name": "Mass concentration",
@@ -62,11 +62,11 @@
   },
   {
    "name": "Sampler",
-   "count": 6
+   "count": 8
   },
   {
    "name": "Conditioner",
-   "count": 10
+   "count": 15
   },
   {
    "name": "Diluter",
@@ -74,7 +74,7 @@
   },
   {
    "name": "Flow",
-   "count": 6
+   "count": 10
   }
  ],
  "count": 120,

@@ -8,7 +8,7 @@ authors:
 doi: 10.5281/zenodo.22691988
 repository-code: "https://github.com/tsipkens/aerosol-icon-project"
 url: "https://tsipkens.github.io/aerosol-icon-project/"
-license: GPL-3.0-only
+license: MIT
 keywords:
   - aerosol
   - instrumentation

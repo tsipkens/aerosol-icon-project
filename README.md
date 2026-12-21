@@ -7,7 +7,7 @@
 **An open source set of icons for aerosol instrumentation.**
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22691988-2F6BFF?style=flat&labelColor=0B1220)](https://doi.org/10.5281/zenodo.22691988)
-![License](https://img.shields.io/badge/license-GPL--3.0-2F6BFF?style=flat&labelColor=0B1220)
+![License](https://img.shields.io/badge/license-MIT-2F6BFF?style=flat&labelColor=0B1220)
 <!-- ![Formats](https://img.shields.io/badge/formats-SVG%20%C2%B7%20PPTX-2F6BFF?style=flat&labelColor=0B1220)
 
 [Browse](https://tsipkens.github.io/aerosol-icon-project/) · [Use](#using-the-icons) · [Style guide](#style-guide) · [Contribute](#contributing) · [Cite](#citing) -->
@@ -148,4 +148,4 @@ If you use these icons in a publication or presentation, please cite the project
 ```
 
 
-Released under the <a href="LICENSE">GPL-3.0 license</a>. The mark and icons are part of this repository.
+Released under the <a href="LICENSE">MIT license</a>. The mark and icons are part of this repository.
