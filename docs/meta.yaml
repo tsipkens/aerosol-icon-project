@@ -185,6 +185,7 @@
   category: Conditioner
   manufacturer: Catalytic Instruments
   icons: [cs--10-15]
+  setup_designer_ids: [catstripper]
 
 - name: Catalytic stripper (CCS004)
   aliases: [CS]
