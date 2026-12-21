@@ -92,7 +92,7 @@
   icons: [aps]
 
 - name: Cavity attenuated phase shift monitor
-  aliases: [CAPS]
+  aliases: [CAPS, CAPS PMSSA, CAPS NO2]
   category: Absorption / black carbon
   manufacturer: Aerodyne Research
   icons: [caps]
@@ -121,6 +121,12 @@
   category: Number concentration
   manufacturer: Aerosol Dynamics
   icons: [cpc--magic]
+
+- name: Mixing condensation particle counter
+  aliases: [MCPC, CPC, mixing CPC]
+  category: Number concentration
+  manufacturer: Brechtel
+  icons: [cpc--mcpc]
 
 - name: openCPC condensation particle counter
   aliases: [openCPC, open CPC, CPC]
@@ -534,6 +540,13 @@
   manufacturer: TSI
   models: [379020A]
   icons: [rotating-disk-diluter-2]
+
+- name: Semi-continuous OC-EC field analyzer
+  aliases: [OC/EC analyzer, EC/OC analyzer, OCEC, Sunset analyzer, organic carbon, elemental carbon]
+  category: Absorption / black carbon
+  manufacturer: Sunset Laboratory
+  models: [Model 4]
+  icons: [semicontinuous-ec-oc]
 
 - name: Six-jet atomizer
   aliases: [atomizer]

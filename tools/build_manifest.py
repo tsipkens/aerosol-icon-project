@@ -13,19 +13,24 @@ or the GitHub tree: one record per icon, with its URL, canvas (viewBox) and the
 instrument's name, category, aliases, manufacturer and models.
 
 Problems that stop the build (exit status 1):
-  * meta.yaml is unreadable, or a record lacks name / category / icons, or uses a
-    category that is not on the list below
+  * meta.yaml is unreadable, or a record lacks icons, or uses a category that is not
+    on the list below
   * a record names an icon with no file in svg/, or two records claim the same icon
-  * an SVG in svg/ is not described by any record
+  * an SVG in svg/ is not described by any record (tools/add_meta_placeholders.py
+    fixes this by adding a record with only the file name)
   * an SVG cannot be parsed, has no viewBox, or is not on the standard canvas
     (112 x 98, set by DEFAULT_CANVAS in gen_bound_box.py; override with --canvas)
 
 Problems that are only reported (warnings):
+  * placeholder records: icons listed, but name and/or category still missing
   * file names that break the naming convention (README "Naming")
   * meta.yaml records not sorted by their first icon, as its header promises
   * icons whose viewBox does not start at 0 0
   * scripts, event handlers or external references inside an SVG
-  * the same instrument name used by two records
+  * two records with the same name, manufacturer and models (likely one instrument
+    entered twice; records that share only a name are fine)
+
+Every message starts with the SVG file(s) it is about.
 
 Needs Python 3.8+ and PyYAML. The output has no timestamps, so unchanged inputs give
 an unchanged file (which keeps CI commits quiet).
@@ -37,7 +42,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
@@ -134,69 +139,86 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
     if not isinstance(records, list):
         return None, [f"{meta_path.name}: expected a list of records"], []
 
+    meta = meta_path.name
+    svg = lambda icon: f"{svg_dir.name}/{icon}.svg"                       # noqa: E731
+    svgs = lambda icons: ", ".join(svg(i) for i in icons) or "(no icons)"  # noqa: E731
+
     owner = {}                      # icon id -> record index
-    names = Counter()
+    names = defaultdict(list)       # name -> icons of every record using it
+    kept = []                       # (record index, icons) of usable records, in file order
     for i, rec in enumerate(records):
-        where = f"{meta_path.name} record {i + 1}"
         if not isinstance(rec, dict):
-            errors.append(f"{where}: not a mapping")
+            errors.append(f"{meta} record {i + 1}: not a mapping")
             continue
-        where = f"{meta_path.name}: '{rec.get('name', f'record {i + 1}')}'"
-        for field in ("name", "category", "icons"):
-            if not rec.get(field):
-                errors.append(f"{where}: missing '{field}'")
-        if rec.get("category") and rec["category"] not in CATEGORIES:
-            errors.append(f"{where}: unknown category '{rec['category']}' (see header of meta.yaml)")
         icons = rec.get("icons")
-        if icons is not None and (not isinstance(icons, list) or not all(isinstance(v, str) for v in icons)):
-            errors.append(f"{where}: 'icons' must be a list of file names without '.svg'")
+        label = f"{meta} record {i + 1} ('{rec.get('name') or '?'}')"
+        if not icons:
+            errors.append(f"{label}: no 'icons' listed")
             continue
-        for icon in icons or []:
+        if not isinstance(icons, list) or not all(isinstance(v, str) for v in icons):
+            errors.append(f"{label}: 'icons' must be a list of file names without '.svg'")
+            continue
+        clean = []
+        for icon in icons:
             if icon.endswith(".svg"):
-                errors.append(f"{where}: '{icon}' should be written without '.svg'")
+                errors.append(f"{svg(icon[:-4])}: written as '{icon}' in {meta}; drop the '.svg'")
+                icon = icon[:-4]
             if icon in owner:
-                errors.append(f"{where}: icon '{icon}' is already used by record {owner[icon] + 1}")
+                errors.append(f"{svg(icon)}: listed by two records in {meta} "
+                              f"(records {owner[icon] + 1} and {i + 1})")
+                continue
             owner[icon] = i
+            clean.append(icon)
             if not NAME_RE.match(icon):
-                warnings.append(f"{icon}: file name does not follow the naming convention "
+                warnings.append(f"{svg(icon)}: file name does not follow the naming convention "
                                 "(lowercase, hyphens, '--' before a variant)")
+        kept.append((i, clean))
+        missing = [f for f in ("name", "category") if not rec.get(f)]
+        if missing:
+            warnings.append(f"{svgs(clean)}: metadata incomplete in {meta} (missing {', '.join(missing)})")
+        if rec.get("category") and rec["category"] not in CATEGORIES:
+            errors.append(f"{svgs(clean)}: unknown category '{rec['category']}' in {meta} "
+                          "(see the list in its header)")
         if rec.get("name"):
-            names[rec["name"]] += 1
-    for name, n in names.items():
-        if n > 1:
-            warnings.append(f"{meta_path.name}: the name '{name}' is used by {n} records")
-    firsts = [r["icons"][0] for r in records if isinstance(r, dict) and r.get("icons")]
+            # Records may share a name if they describe different products (e.g. nebulizer-1/2/3),
+            # so only the same name + manufacturer + models looks like an accidental duplicate.
+            models = rec.get("models")
+            models = tuple(sorted(str(v) for v in (models if isinstance(models, list) else [models] if models else [])))
+            names[(str(rec["name"]), str(rec.get("manufacturer") or ""), models)].append(clean)
+    for (name, _maker, _models), groups in names.items():
+        if len(groups) > 1:
+            warnings.append(f"{svgs([i for g in groups for i in g])}: {len(groups)} records in {meta} have the "
+                            f"same name '{name}', manufacturer and models; merge them if they are one instrument")
+    firsts = [icons[0] for _i, icons in kept if icons]
     for a, b in zip(firsts, firsts[1:]):
         if a > b:
-            warnings.append(f"{meta_path.name}: records are not sorted by first icon ('{a}' comes before '{b}')")
+            warnings.append(f"{svg(b)}: its record in {meta} is out of order (should come before {svg(a)})")
             break
 
     # ---- svg/ ----
     files = {p.stem: p for p in sorted(svg_dir.glob("*.svg"))}
     for icon in owner:
         if icon not in files:
-            errors.append(f"{meta_path.name}: icon '{icon}' has no file {svg_dir.name}/{icon}.svg")
+            errors.append(f"{svg(icon)}: listed in {meta} but the file does not exist")
     for stem in files:
         if stem not in owner:
-            errors.append(f"{svg_dir.name}/{stem}.svg is not described in {meta_path.name}")
+            errors.append(f"{svg(stem)}: not described in {meta} "
+                          "(tools/add_meta_placeholders.py adds a placeholder record)")
 
-    canvases, parsed = Counter(), {}
+    parsed = {}
     for stem, path in files.items():
         try:
             vb, w, h, problems = parse_svg(path)
         except ValueError as err:
-            errors.append(f"{svg_dir.name}/{path.name}: {err}")
+            errors.append(f"{svg(stem)}: {err}")
             continue
         parsed[stem] = (vb, w, h)
-        canvases[(w, h)] += 1
         for p in problems:
-            warnings.append(f"{svg_dir.name}/{path.name}: {p}")
+            warnings.append(f"{svg(stem)}: {p}")
     odd = sorted((stem for stem, (_vb, w, h) in parsed.items() if (w, h) != tuple(canvas)), key=natural_key)
-    if odd:
-        errors.append(f"{len(odd)} icon(s) do not have the standard {canvas[0]:g} x {canvas[1]:g} canvas: "
-                      + ", ".join(f"{s} ({parsed[s][1]:g} x {parsed[s][2]:g})" for s in odd[:8])
-                      + (" ..." if len(odd) > 8 else "")
-                      + ". Fix with: python tools/gen_bound_box.py svg svg")
+    for s in odd:
+        errors.append(f"{svg(s)}: canvas is {parsed[s][1]:g} x {parsed[s][2]:g}, not the standard "
+                      f"{canvas[0]:g} x {canvas[1]:g} (fix with: python tools/gen_bound_box.py svg svg)")
 
     if errors:
         return None, errors, warnings
@@ -211,8 +233,10 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
     cdn_base = f"https://cdn.jsdelivr.net/gh/{repo[0]}/{repo[1]}@{ref}/{svg_dir.name}/" if repo else None
 
     entries = []
-    for stem in sorted(files, key=natural_key):
-        rec = records[owner[stem]]
+    for stem in sorted(parsed, key=natural_key):
+        rec = records[owner[stem]] if stem in owner else {}
+        group = [i for i in rec.get("icons", []) if isinstance(i, str)]
+        group = [i[:-4] if i.endswith(".svg") else i for i in group]
         vb, w, h = parsed[stem]
         entry = {"id": stem, "file": f"{svg_dir.name}/{stem}.svg"}
         if raw_base:
@@ -222,10 +246,10 @@ def build(svg_dir: Path, meta_path: Path, cff_path: Path, ref: str, canvas=DEFAU
         for key, value in rec.items():            # every record field except 'icons' passes through
             if key != "icons":
                 entry[key] = value
-        entry["variants"] = [i for i in rec["icons"] if i != stem]
+        entry["variants"] = [i for i in group if i != stem and i in parsed]
         entries.append(entry)
 
-    cats = Counter(r["category"] for r in records)
+    cats = Counter(records[i].get("category") for i, _icons in kept)
     common = tuple(canvas)
     manifest = {
         "schema": SCHEMA_VERSION,
@@ -266,29 +290,38 @@ def main(argv=None):
                                        (float(m.group(1)), float(m.group(2))))
     on_ci = os.environ.get("GITHUB_ACTIONS") == "true"
 
-    def show(kind, msgs):
-        for msg in msgs:
-            print(f"::{kind}::{msg}" if on_ci else f"{kind.upper()}: {msg}", file=sys.stderr)
+    def count(n, word):
+        return f"{n} {word}" + ("" if n == 1 else "s")
 
-    show("warning", warnings)
-    show("error", errors)
+    def report(summary, stream=sys.stdout):
+        """The summary line, then every error and warning under it, so the details are
+        never separated from the count. On GitHub Actions, also as annotations."""
+        print(f"[manifest] {summary}", file=stream)
+        for kind, msgs in (("error", errors), ("warning", warnings)):
+            for msg in msgs:
+                print(f"::{kind}::{msg}" if on_ci else f"  {kind.upper()}: {msg}", file=stream)
+
+    out = Path(args.out)
+    try:
+        shown = out.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        shown = str(out)
+    tally = ", ".join([count(len(errors), "error")] * bool(errors) + [count(len(warnings), "warning")])
     if errors or (warnings and args.strict):
-        print(f"[manifest] {len(errors)} error(s), {len(warnings)} warning(s); nothing written.", file=sys.stderr)
+        report(f"{tally}; nothing written.", sys.stderr)
         return 1
 
     text = render(manifest)
-    out = Path(args.out)
     current = out.read_text(encoding="utf-8") if out.exists() else None
     if args.check:
         if current != text:
-            print(f"[manifest] {out} is out of date; run python tools/build_manifest.py", file=sys.stderr)
+            report(f"{shown} is out of date ({tally}); run python tools/build_manifest.py", sys.stderr)
             return 1
-        print(f"[manifest] {out} is up to date ({manifest['count']} icons)")
+        report(f"{shown} is up to date: {count(manifest['count'], 'icon')}, {tally}")
         return 0
     if current != text:
         out.write_text(text, encoding="utf-8", newline="\n")
-    print(f"[manifest] {out}: {manifest['count']} icons, {len(warnings)} warning(s)"
-          + ("" if current != text else " (unchanged)"))
+    report(f"{shown}{'' if current != text else ' (unchanged)'}: {count(manifest['count'], 'icon')}, {tally}")
     return 0
 
 

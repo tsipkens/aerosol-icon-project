@@ -15,4 +15,5 @@ rem Stale SVGs (icons deleted or renamed in the deck) in raw/ and svg/ are delet
 rem from docs/meta.yaml; add --no-prune to only list them.
 "%ICON_PYTHON%" tools\export_icons_from_pptx.py icons.pptx --out raw --incremental --compare svg || exit /b 1
 "%ICON_PYTHON%" tools\gen_bound_box.py raw svg || exit /b 1
+"%ICON_PYTHON%" tools\add_meta_placeholders.py || exit /b 1
 "%ICON_PYTHON%" tools\build_manifest.py || exit /b 1
