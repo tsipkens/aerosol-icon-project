@@ -33,14 +33,9 @@ A public icon pack for a range of common aerosol-related devices: particle count
 
 Missing an instrument? [Open an issue](../../issues) and say which device you need. A photo or product page helps.
 
-## Style guide
+## Style guide and design principles 
 
 The icons are meant to read as one family. They keep the detail that makes each instrument recognizable and standardize everything around it. The principles below apply to new contributions, and existing icons are being brought in line over time.
-
-<!-- > [!NOTE]
-> **Migration in progress.** Some existing icons still use the earlier style (hairline 1.25 px outline, a wider range of colors, a landscape canvas). They’re being updated to this guide. Contributions should follow the guide below, not the older icons. -->
-
-### Principles
 
 1. **No manufacturer logos.** Logos are left out to avoid direct advertising and unwarranted use of marks.
 
@@ -48,11 +43,9 @@ The icons are meant to read as one family. They keep the detail that makes each 
 
 3. **A small, shared palette.** Five grays plus white and ink, and seven accents, across the whole set (below). One accent hue per instrument.
 
-4. **One signature detail.** Each icon keeps the one thing that makes it recognizable (a gauge, a droplet, a laser beam, a syringe) and drops the rest. Keep screens to two text lines at most, and leave out screws, vents, and secondary borders.
+4. **Flat and front-on.** No gradients, shadows, or 3D perspective. Orthographic front or side views only.
 
-5. **Flat and front-on.** No gradients, shadows, or 3D perspective. Orthographic front or side views only.
-
-6. **Room to breathe.** Every icon sits in a similar canvas with a consistent live area, so a pump and a particle sizer carry similar visual weight.
+5. **Room to breathe.** Every icon sits in a similar canvas with a consistent live area, so a pump and a particle sizer carry similar visual weight.
 
 <!-- ### At a glance
 
@@ -87,25 +80,6 @@ The icons are meant to read as one family. They keep the detail that makes each 
 | ![#6BD337](https://img.shields.io/badge/-%20%20%20%20-6BD337?style=flat) | Lime | `#6BD337` | Accent |
 
 **NOTE**: A few icons still use in-between grays (`#A6A6A6`, `#595959`) or pure black (`#000000`) and are being brought in line with this palette. Near-miss colors are snapped to the palette automatically when icons are exported from the PPTX. 
-
-<!-- <details>
-<summary><b>Updating an older icon? Color mapping</b></summary>
-
-<br>
-
-| Old fills | New |
-| :-- | :-- |
-| `#D9D9D9` `#D9D9D8` `#C6C6C5` `#F2F2F2` `#F3F3F3` `#FAFAFA` | Tint `#E6EDF8` |
-| `#BFBFBF` `#A6A6A6` | Mid tint `#C5D2EA` |
-| `#7F7F7F` `#595959` | Slate `#5B6B8A` |
-| `#404040` `#262626` and black outlines | Ink `#0B1220` |
-| Yellows (`#F6B803`, `#ECAE01`) | Amber `#F5B700` |
-| Blues (`#0070DA`, `#0083E6`, `#0F85C5`, `#1A80C3`, `#418FCD`, `#4472C4`, `#5B9BD5`) | Blue `#2F6BFF` |
-| Light blues (`#89C6DB`, `#66BFE2`, `#B5BBD0`) | Light blue `#9DBBFF` |
-| Reds (`#FF0000`, `#CF3131`, `#F21703`, `#CA2337`, `#E4281E`, `#ED1C32`, `#C21C23`, `#F04C4E`, `#B73C58`) | Red `#E5484D` |
-| Greens (`#00A44D`, `#00B050`, `#14A181`, `#70AD47`, `#69A93D`, `#65CBA4`) | Green `#12A579` |
-
-</details> -->
 
 ### Naming
 
