@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Icons</title>
+<title>aerosol icon project</title>
+<meta name="description" content="An open source set of icons for aerosol instrumentation.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M70 16H30a14 14 0 0 0-14 14v60a14 14 0 0 0 14 14h60a14 14 0 0 0 14-14V50' fill='none' stroke='%237A8CB4' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='74' r='15' fill='%237A8CB4'/%3E%3Ccircle cx='74' cy='46' r='9' fill='%234D82FF'/%3E%3Ccircle cx='94' cy='26' r='5.5' fill='%234D82FF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,19 +16,30 @@
 <div class="top">
   <div class="wrap">
     <div class="head">
-      <h1><span id="title">aerosol-icon-project</span><span class="count" id="count"></span></h1>
+      <h1>
+        <a class="brand" href="./" aria-label="aerosol icon project">
+          <img class="logo logo-light" src="logo-mark.svg" alt="aerosol icon project">
+          <img class="logo logo-dark" src="logo-mark-dark.svg" alt="" aria-hidden="true">
+        </a>
+        <span class="count" id="count"></span>
+      </h1>
       <div class="tools">
-        <label class="size">Size
-          <input type="range" id="size" min="48" max="128" value="128" aria-label="Icon size">
+        <label class="size" id="sizeLabel" title="Icon size: 82 px">Size
+          <input type="range" id="size" min="48" max="128" value="82" aria-label="Icon size" aria-valuetext="82 pixels">
         </label>
-        <button class="btn icon" id="theme" title="Toggle theme" aria-label="Toggle theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <label class="size tone" title="Accent colors: pastel (left) to vibrant (right)">Tone
+          <input type="range" id="tone" min="-100" max="100" value="0" aria-label="Accent tone, pastel to vibrant">
+        </label>
+        <button class="btn icon reset" id="toneReset" aria-label="Reset color palette" title="Reset color palette" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button class="dn" id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle theme">
+          <span class="dn-track"><span class="dn-stars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dn-cloud"></span></span>
+          <span class="dn-knob"><i></i><i></i><i></i></span>
         </button>
       </div>
     </div>
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" placeholder="Search icons" autocomplete="off" spellcheck="false" aria-label="Search icons">
+      <input id="q" placeholder="Search instruments" autocomplete="off" spellcheck="false" aria-label="Search icons">
       <button class="clear" id="clear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
@@ -47,6 +60,13 @@
   </div>
 </main>
 
+<footer class="foot">
+  <div class="foot-in">
+    <span>Open source icons for aerosol instrumentation. Released under the MIT license.</span>
+    <span class="links"><a href="https://github.com/tsipkens/aerosol-icon-project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>GitHub</a> &nbsp;·&nbsp; <a href="https://doi.org/10.5281/zenodo.22691988">DOI</a></span>
+  </div>
+</footer>
+
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Icon details">
   <header>
     <h2 id="pName"></h2>
@@ -55,13 +75,14 @@
     <button class="btn icon" id="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </header>
   <div class="cat" id="pCat"></div>
+  <dl class="meta" id="pMeta" hidden></dl>
   <div class="stage" id="pStage"></div>
-  <div class="sizes" id="pSizes"></div>
   <div class="actions">
     <button class="btn primary wide" id="copySvg">Copy SVG</button>
     <button class="btn" id="copyJsx">Copy JSX</button>
     <button class="btn" id="copyName">Copy name</button>
-    <button class="btn wide" id="download">Download .svg</button>
+    <button class="btn" id="download">Download .svg</button>
+    <button class="btn" id="downloadPng">Download .png</button>
   </div>
   <pre id="pCode"></pre>
 </aside>
@@ -105,6 +126,76 @@ function normalize(text) {
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const prettyCat = c => c.replace(/[-_]+/g, ' ').replace(/^./, m => m.toUpperCase());
 
+/* ---------- metadata (meta.yaml) ----------
+   A list of records, one per icon; `icons` names the SVG file (without ".svg") it applies to.
+   A record that lists several icons still works and applies to each of them:
+     - name: Condensation particle counter
+       manufacturer: TSI
+       icons: [cpc-1]
+   Every other field is searched automatically, so a new field needs no code change.
+   Values can be strings, numbers, lists or nested maps. Keys starting with "_" are ignored.
+   An object keyed by file name ({ "aac": { ... } }) and JSON also work. */
+// Ranking weight per field. `file` (SVG name) and `folder` (subfolder of svg/) are built in;
+// the rest come from meta.yaml (name, aliases, category, manufacturer, models, ...).
+const FIELD_WEIGHTS = { file: 1, name: 1, aliases: 1, models: 0.9, manufacturer: 0.8, category: 0.6, folder: 0.5 };
+const DEFAULT_WEIGHT = 0.7;                                   // for any field not listed above
+// Fields of meta.yaml for other tools, neither shown nor searched here.
+const HIDDEN_FIELDS = new Set(['setup_designer_ids']);
+const META_FILE = 'meta.yaml';
+const metaUrls = () => [META_FILE,
+  `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${GITHUB.branch}/docs/${META_FILE}`];
+const JS_YAML = 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.mjs';
+const parseYaml = async text => (await import(JS_YAML)).load(text);   // YAML is a superset of JSON
+let META = {};
+const metaKey = s => String(s).replace(/\.svg$/i, '').trim().toLowerCase();
+function parseMeta(data) {
+  const out = {};
+  if (Array.isArray(data)) data.forEach(r => {
+    if (!r || typeof r !== 'object') return;
+    const { icons, file, ...rest } = r;
+    [].concat(icons ?? file ?? []).forEach(k => { out[metaKey(k)] = rest; });
+  });
+  else if (data && typeof data === 'object') Object.entries(data).forEach(([k, v]) => { if (v && typeof v === 'object') out[metaKey(k)] = v; });
+  return out;
+}
+async function loadMeta() {
+  for (const url of metaUrls()) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const meta = parseMeta(await parseYaml(await res.text()));
+      console.info(`[icons] metadata for ${Object.keys(meta).length} icons from ${url}`);
+      return meta;
+    } catch (err) { console.warn(`[icons] couldn’t read metadata from ${url}: ${err.message}`); }
+  }
+  console.info(`[icons] no ${META_FILE} found; searching file names only`);
+  return {};
+}
+const flatten = (v, out = []) => {
+  if (v == null || v === '') return out;
+  if (Array.isArray(v)) v.forEach(x => flatten(x, out));
+  else if (typeof v === 'object') Object.values(v).forEach(x => flatten(x, out));
+  else out.push(String(v));
+  return out;
+};
+// One searchable field per key: the file name, the folder, plus whatever meta.yaml holds.
+function buildFields(name, cat, meta) {
+  const raw = { file: [name], folder: cat ? [cat] : [] };
+  for (const [k, v] of Object.entries(meta || {})) {
+    if (k === 'file' || k === 'icons' || k.startsWith('_') || HIDDEN_FIELDS.has(k)) continue;
+    (raw[k] ||= []).push(...flatten(v));
+  }
+  return Object.entries(raw).filter(([, vals]) => vals.length).map(([key, vals]) => ({
+    key,
+    weight: FIELD_WEIGHTS[key] ?? DEFAULT_WEIGHT,
+    entries: vals.map(text => {
+      const norm = text.toLowerCase();
+      return { text, norm, words: norm.split(/[\s\-_.]+/).filter(Boolean) };
+    })
+  }));
+}
+const extraFields = ic => ic.fields.filter(f => f.key !== 'file' && f.key !== 'folder');
+
 /* ---------- state ---------- */
 let ICONS = [], list = [], category = 'all', selected = -1, loading = true;
 const $ = id => document.getElementById(id);
@@ -115,8 +206,10 @@ function load(items) {
   ICONS = items.map(i => {
     const svg = normalize(i.s);
     if (!svg) return null;
-    const terms = (i.n + ' ' + i.c).toLowerCase();
-    return { name: i.n, cat: i.c, svg, terms, words: i.n.toLowerCase().split(/[\s\-_.]+/) };
+    const fields = buildFields(i.n, i.c, META[metaKey(i.n)]);
+    const ic = { name: i.n, cat: i.c, base: svg, svg: recolor(svg), fields };   // base = as drawn, svg = with accent tone applied
+    ic.tip = [i.n, ...extraFields(ic).map(f => `${f.key}: ${f.entries.map(e => e.text).join(', ')}`)].join('\n');
+    return ic;
   }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   category = 'all'; q.value = ''; closePanel(); buildChips(); render();
 }
@@ -132,16 +225,26 @@ function buildChips() {
     [...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([c, n]) => mk(c, prettyCat(c), n)).join('');
 }
 
+// Every query word must match at least one field (any field, file name or metadata).
+// Each word scores by its best match: whole word 10, word prefix 6, substring 2, scaled by the field's weight.
+// An exact match of the whole query against a field adds a bonus. Returns null for no match, otherwise
+// { score, via } where via lists the non-name values that were needed to match (shown under the result).
 function score(ic, tokens, whole) {
-  let s = 0;
-  if (ic.name.toLowerCase() === whole) s += 100;
+  let total = 0, bonus = 0;
+  const via = [];
+  for (const f of ic.fields) for (const e of f.entries) if (e.norm === whole) bonus = Math.max(bonus, 100 * f.weight);
   for (const t of tokens) {
-    if (ic.words.includes(t)) s += 10;
-    else if (ic.words.some(w => w.startsWith(t))) s += 6;
-    else if (ic.terms.includes(t)) s += 2;
-    else return -1;
+    let best = 0, from = null;
+    for (const f of ic.fields) for (const e of f.entries) {
+      const base = e.words.includes(t) ? 10 : e.words.some(w => w.startsWith(t)) ? 6 : e.norm.includes(t) ? 2 : 0;
+      const s = base * f.weight;
+      if (s > best) { best = s; from = { key: f.key, text: e.text }; }   // strict ">": file name wins ties
+    }
+    if (!best) return null;
+    total += best;
+    if (from.key !== 'file' && !via.some(v => v.key === from.key && v.text === from.text)) via.push(from);
   }
-  return s;
+  return { score: total + bonus, via };
 }
 
 function highlight(name, tokens) {
@@ -162,9 +265,11 @@ function render() {
   const tokens = whole.split(/\s+/).filter(Boolean);
   $('searchBox').classList.toggle('has-text', !!whole);
   let pool = category === 'all' ? ICONS : ICONS.filter(i => i.cat === category);
+  const via = new Map();
   if (tokens.length) {
-    list = pool.map(ic => [ic, score(ic, tokens, whole)]).filter(x => x[1] >= 0)
-      .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(x => x[0]);
+    list = pool.map(ic => [ic, score(ic, tokens, whole)]).filter(x => x[1])
+      .sort((a, b) => b[1].score - a[1].score || a[0].name.localeCompare(b[0].name))
+      .map(([ic, r]) => (via.set(ic, r.via), ic));
   } else list = pool;
 
   const none = !ICONS.length;
@@ -184,8 +289,9 @@ function render() {
   $('emptyTitle').textContent = whole ? `No icons match “${q.value.trim()}”` : 'No icons in this category';
   $('count').textContent = none ? '' : (list.length === ICONS.length ? `${ICONS.length} icons` : `${list.length} of ${ICONS.length} icons`);
 
+  const subline = ic => { const v = via.get(ic); return v && v.length ? `<span class="sub">${v.map(x => highlight(x.text, tokens)).join(' · ')}</span>` : ''; };
   grid.innerHTML = list.map((ic, i) =>
-    `<button class="cell" role="option" data-i="${i}" aria-selected="false" title="${esc(ic.name)}"><span class="glyph">${ic.svg}</span><span class="label">${highlight(ic.name, tokens)}</span></button>`
+    `<button class="cell" role="option" data-i="${i}" aria-selected="false" title="${esc(ic.tip)}"><span class="glyph">${ic.svg}</span><span class="label">${highlight(ic.name, tokens)}</span>${subline(ic)}</button>`
   ).join('');
   chipsSync();
   selected = -1;
@@ -211,9 +317,11 @@ function openPanel(i) {
   cell.scrollIntoView({ block: 'nearest' });
   $('pName').textContent = ic.name;
   $('pCat').textContent = ic.cat ? prettyCat(ic.cat) : '';
+  const rows = extraFields(ic);
+  $('pMeta').hidden = false;   // always has at least the file row
+  $('pMeta').innerHTML = rows.map(f => `<dt>${esc(prettyCat(f.key))}</dt><dd>${esc(f.entries.map(e => e.text).join(', '))}</dd>`).join('')
+    + `<dt>File</dt><dd><code>${esc((ic.cat ? ic.cat + '/' : '') + ic.name)}.svg</code></dd>`;
   $('pStage').innerHTML = ic.svg;
-  $('pSizes').innerHTML = [24, 32, 48, 72].map(s =>
-    `<figure><span style="display:block;width:${s}px;height:${s}px">${ic.svg.replace('<svg ', `<svg width="${s}" height="${s}" `)}</span><figcaption>${s}</figcaption></figure>`).join('');
   $('pCode').textContent = ic.svg;
   panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
 }
@@ -244,10 +352,39 @@ $('download').onclick = () => {
   a.href = URL.createObjectURL(new Blob([cur().svg], { type: 'image/svg+xml' }));
   a.download = cur().name + '.svg'; a.click(); URL.revokeObjectURL(a.href);
 };
+// PNG export: rasterise the SVG on a canvas (transparent background, 1024 px on the long side).
+$('downloadPng').onclick = () => {
+  const ic = cur(), vb = (ic.svg.match(/viewBox="([^"]+)"/) || [])[1];
+  const [, , vw, vh] = (vb || '').split(/[\s,]+/).map(Number);
+  if (!vw || !vh) { toast('Couldn’t export PNG'); return; }
+  const k = 1024 / Math.max(vw, vh), w = Math.round(vw * k), h = Math.round(vh * k);
+  const url = URL.createObjectURL(new Blob([ic.svg.replace(/<svg /, `<svg width="${w}" height="${h}" `)], { type: 'image/svg+xml' }));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ic.name + '.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Couldn’t export PNG'); };
+  img.src = url;
+};
 $('close').onclick = closePanel; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 
 /* ---------- events ---------- */
-grid.addEventListener('click', e => { const c = e.target.closest('.cell'); if (c) openPanel(+c.dataset.i); });
+// Clicking the selected icon again deselects it and closes the panel.
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  const i = +c.dataset.i;
+  if (i === selected && panel.classList.contains('open')) closePanel(); else openPanel(i);
+});
+// Pressing anywhere outside the open panel closes it; pressing another icon switches to it instead.
+document.addEventListener('pointerdown', e => {
+  if (panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.cell')) closePanel();
+});
 $('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { category = c.dataset.cat; render(); } });
 let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 60); });
 $('clear').onclick = () => { q.value = ''; render(); q.focus(); };
@@ -263,20 +400,108 @@ document.addEventListener('keydown', e => {
 /* ---------- appearance ---------- */
 const root = document.documentElement;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function setSize(v) { root.style.setProperty('--size', v + 'px'); $('size').value = v; store.set('ig-size', v); }
+function setSize(v) {
+  root.style.setProperty('--size', v + 'px'); $('size').value = v; store.set('ig-size', v);
+  $('sizeLabel').title = `Icon size: ${v} px`;              // hover text shows the current size
+  $('size').setAttribute('aria-valuetext', `${v} pixels`);   // and screen readers announce it
+}
 $('size').oninput = e => setSize(e.target.value);
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches;
+const syncTheme = () => $('theme').setAttribute('aria-checked', String(isDark()));
 $('theme').onclick = () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark'; store.set('ig-theme', root.dataset.theme);
+  root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('ig-theme', root.dataset.theme); syncTheme();
 };
 if (store.get('ig-theme')) root.dataset.theme = store.get('ig-theme');
+syncTheme();
+darkQuery.addEventListener('change', syncTheme);
+// enable the slide animation only after the initial state is set, so it doesn't animate on load
+requestAnimationFrame(() => requestAnimationFrame(() => $('theme').classList.add('ready')));
 if (store.get('ig-size')) setSize(store.get('ig-size'));
 
+/* ---------- accent tone ----------
+   One slider from pastel (-100) through the default palette (0) to vibrant (+100). Only the seven palette
+   accents are changed; grays, ink and any other colors stay as drawn. Shifts happen in OKLCH so the accents
+   stay balanced against each other. Exports (copy / download) use the adjusted colors, since they read ic.svg. */
+const ACCENTS = ['47,107,255', '159,213,253', '245,183,0', '237,125,49', '217,37,58', '2,178,86', '107,211,55'];
+const toLin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const toGam = c => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function toOklch(rgb) {
+  const [r, g, b] = rgb.map(toLin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+}
+function fromOklch(L, C, h) {   // -> linear sRGB, possibly out of gamut
+  const A = C * Math.cos(h), B = C * Math.sin(h);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.2914855480 * B) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+}
+// t in [-1, 1]: negative = lighter and softer (pastel), positive = more saturated (vibrant).
+// The pastel end is kept mild (past this the accents wash out); the vibrant end mostly adds chroma,
+// with only a slight darkening to give the already-saturated accents room inside the sRGB gamut.
+const PASTEL = 0.14, VIVID_CHROMA = 0.8, VIVID_DARKEN = 0.06;
+function shiftTone(rgb, t) {
+  let [L, C, h] = toOklch(rgb);
+  if (t < 0) { L += (0.93 - L) * PASTEL * -t; C *= 1 + PASTEL * t; }
+  else { L *= 1 - VIVID_DARKEN * t; C *= 1 + VIVID_CHROMA * t; }
+  const inGamut = c => fromOklch(L, c, h).every(v => v >= -1e-4 && v <= 1 + 1e-4);
+  if (!inGamut(C)) {   // pull chroma back until the color fits in sRGB, keeping lightness and hue
+    let lo = 0, hi = C;
+    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (inGamut(mid)) lo = mid; else hi = mid; }
+    C = lo;
+  }
+  return fromOklch(L, C, h).map(v => Math.round(toGam(Math.min(1, Math.max(0, v)))));
+}
+let toneMap = null;   // 'r,g,b' -> [r, g, b] for the accents, or null at the default palette
+const hex2 = n => n.toString(16).padStart(2, '0').toUpperCase();
+function recolor(svg) {
+  if (!toneMap) return svg;
+  return svg.replace(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)|#([0-9a-f]{6})\b/gi, (m, r, g, b, hex) => {
+    const rgb = hex ? [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)) : [+r, +g, +b];
+    const out = toneMap.get(rgb.join(','));
+    if (!out) return m;
+    return hex ? '#' + out.map(hex2).join('') : `rgb(${out.join(',')})`;   // keep the original notation
+  });
+}
+function setTone(v) {
+  const tone = Math.max(-100, Math.min(100, Math.round(+v) || 0));
+  $('tone').value = tone; $('toneReset').disabled = !tone; store.set('ig-tone', tone || null);
+  toneMap = tone ? new Map(ACCENTS.map(k => [k, shiftTone(k.split(',').map(Number), tone / 100)])) : null;
+  ICONS.forEach(ic => { ic.svg = recolor(ic.base); });
+  // update the existing tiles in place, so scroll position and selection survive
+  grid.querySelectorAll('.cell').forEach((c, i) => { if (list[i]) c.querySelector('.glyph').innerHTML = list[i].svg; });
+  if (panel.classList.contains('open') && cur()) { $('pStage').innerHTML = cur().svg; $('pCode').textContent = cur().svg; }
+}
+let tonePending = null;   // coalesce slider drags to one repaint per frame
+$('tone').oninput = e => {
+  if (tonePending === null) requestAnimationFrame(() => { setTone(tonePending); tonePending = null; });
+  tonePending = e.target.value;
+};
+$('toneReset').onclick = () => setTone(0);
+if (store.get('ig-tone')) setTone(store.get('ig-tone'));
+
 /* ---------- icon sources ----------
-   Tried in order: 1) GitHub repo  2) local folder next to this page  3) folder picker / drag-and-drop */
-const GITHUB = { owner: 'tsipkens', repo: 'aerosol-icon-project', branch: 'main', path: 'svg' };
-const LOCAL_DIR = 'raw/';
+   Online (github.io etc.):        1) GitHub repo  2) local folder  3) folder picker / drag-and-drop
+   On localhost (a dev server):    1) local folder (svg/ in this repo) 2) GitHub repo  3) folder picker
+   Override with ?source=local or ?source=github, e.g. http://localhost:8000/docs/?source=github
+   To work on icons locally, serve the repository root so that ../svg/ is reachable:
+       python -m http.server 8000      then open  http://localhost:8000/docs/
+   (opening index.html straight from disk can't read files; use the folder picker there.) */
+const GITHUB = { owner: 'tsipkens', repo: 'aerosol-icon-project', branch: 'developer', path: 'svg' };
+const LOCAL_DIRS = ['../svg/', 'svg/', 'raw/'];   // tried in order, relative to this page; first one with SVGs wins
+const MANIFEST_FILE = 'icons.json';                // fallback when the server has no directory listing
 const MAX_DEPTH = 4;
+const IS_LOCALHOST = /^(localhost|127(\.\d+){3}|\[::1\]|::1)$/.test(location.hostname);
+const SOURCE_PARAM = new URLSearchParams(location.search).get('source');
+const PREFER_LOCAL = SOURCE_PARAM ? SOURCE_PARAM === 'local' : IS_LOCALHOST;
 
 // Each source returns a list of { n: name, c: category, url } for fetchAll().
 async function githubRefs() {
@@ -299,7 +524,7 @@ async function githubRefs() {
 }
 
 // Reads the web server's directory listing (python -m http.server, nginx autoindex, Apache, …).
-async function localRefs(dirUrl = LOCAL_DIR, depth = 0, cat = '') {
+async function localRefs(dirUrl, depth = 0, cat = '') {
   const res = await fetch(dirUrl, { cache: 'no-cache' });
   if (!res.ok || !(res.headers.get('content-type') || '').includes('html')) throw new Error('no directory listing');
   const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
@@ -313,16 +538,38 @@ async function localRefs(dirUrl = LOCAL_DIR, depth = 0, cat = '') {
     const rel = decodeURIComponent(u.pathname.slice(base.pathname.length));
     if (u.pathname.endsWith('/')) {
       if (depth < MAX_DEPTH) out.push(...await localRefs(u.href, depth + 1, cat || rel.replace(/\/$/, '')));
-    } else if (/\.svg$/i.test(rel)) out.push({ n: rel.replace(/\.svg$/i, ''), c: cat, url: u.href });
+    } else if (/\.svg$/i.test(rel)) out.push({ n: rel.replace(/\.svg$/i, ''), c: cat, url: u.href, local: true });
   }
   return out;
+}
+
+// A local dev server: look for svg/ next to or above this page. Without a directory listing,
+// fall back to docs/icons.json (written by tools/build_manifest.py), whose paths are relative to the repo root.
+async function localAnyRefs() {
+  const problems = [];
+  for (const dir of LOCAL_DIRS) {
+    try {
+      const refs = await localRefs(dir);
+      if (refs.length) { console.info(`[icons] using ${new URL(dir, location.href).pathname}`); return refs; }
+      problems.push(`${dir}: no SVG files`);
+    } catch (err) { problems.push(`${dir}: ${err.message}`); }
+  }
+  try {
+    const res = await fetch(MANIFEST_FILE, { cache: 'no-cache' });
+    if (res.ok) {
+      const refs = ((await res.json()).icons || []).map(i => ({
+        n: i.id, c: '', url: new URL('../' + i.file, location.href).href, local: true }));
+      if (refs.length) { console.info(`[icons] using ${MANIFEST_FILE}`); return refs; }
+    }
+  } catch (err) { problems.push(`${MANIFEST_FILE}: ${err.message}`); }
+  throw new Error(problems.join('; '));
 }
 
 async function fetchAll(refs) {
   const items = [], queue = [...refs];
   const worker = async () => {
     for (let m; (m = queue.shift());) {
-      try { const r = await fetch(m.url); if (r.ok) items.push({ n: m.n, c: m.c, s: await r.text() }); } catch {}
+      try { const r = await fetch(m.url, m.local ? { cache: 'no-cache' } : undefined); if (r.ok) items.push({ n: m.n, c: m.c, s: await r.text() }); } catch {}
     }
   };
   await Promise.all(Array.from({ length: 12 }, worker));
@@ -336,6 +583,7 @@ async function tryLoad(label, getRefs) {
     const items = await fetchAll(refs);
     if (!items.length) throw new Error('none of the SVG files could be fetched');
     console.info(`[icons] ${items.length} icons from ${label}`);
+    items.label = label;
     return items;
   } catch (err) {
     console.warn(`[icons] ${label} unavailable: ${err.message}`);
@@ -347,6 +595,8 @@ async function tryLoad(label, getRefs) {
 const picker = $('picker');
 $('choose').onclick = () => picker.click();
 async function fromFiles(files) {
+  const metaFile = [...files].find(f => /\.(ya?ml|json)$/i.test(f.name));
+  if (metaFile) { try { META = parseMeta(await parseYaml(await metaFile.text())); } catch { toast(`Couldn’t read ${metaFile.name}`); } }
   const svgs = [...files].filter(f => /\.svg$/i.test(f.name));
   if (!svgs.length) { toast('No SVG files found in that folder'); return; }
   const items = await Promise.all(svgs.map(async f => {
@@ -385,10 +635,19 @@ addEventListener('drop', async e => {
 /* ---------- boot ---------- */
 async function boot() {
   render();
-  const items =
-    await tryLoad(`GitHub (${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}/${GITHUB.path})`, githubRefs) ||
-    await tryLoad(`local folder (${LOCAL_DIR})`, () => localRefs());
-  if (items) { load(items); return; }
+  const metaPromise = loadMeta();
+  const sources = [
+    [`GitHub (${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}/${GITHUB.path})`, githubRefs],
+    [`local folder (${LOCAL_DIRS.join(', ')})`, localAnyRefs],
+  ];
+  if (PREFER_LOCAL) sources.reverse();
+  let items = null;
+  for (const [label, getRefs] of sources) { items = await tryLoad(label, getRefs); if (items) break; }
+  META = await metaPromise;
+  if (items) {
+    if (items.label.startsWith('local')) document.title += ' (local)';
+    load(items); return;
+  }
   loading = false;
   $('dropTitle').textContent = 'Couldn’t load the icons';
   $('dropText').textContent = 'GitHub and the local folder were both unavailable. Choose a folder of SVGs, or drop one here. It’s only read in your browser.';

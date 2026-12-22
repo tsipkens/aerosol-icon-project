@@ -9,3 +9,10 @@ output_emfs/*
 icons-2.pptx
 code/pptx2svg.py
 .vscode/
+docs/__pycache__/export_icons_from_pptx.cpython-313.pyc
+
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,813 @@
+# Metadata for the icons in svg/.
+#
+# One record per icon. Alternates of one instrument (e.g. dryer-1, dryer-2) get a record
+# each and may repeat the same metadata; records with the same name, manufacturer and
+# models are listed as variants of each other in icons.json. Fields:
+#   name          What the icon shows. Sentence case; acronyms and product names
+#                 keep their official spelling (e.g. DustTrak, eDiluter, miniCAST).
+#   aliases       Other names and abbreviations people search for.
+#   category      One of: Source, Classifier, Size distribution, Number concentration,
+#                 Mass concentration, Charge, Absorption / black carbon,
+#                 Integrating nephelometer / scattering, Composition,
+#                 Gas analyzer, Ice nucleation, Sampler, Conditioner, Diluter, Flow.
+#   manufacturer  Only for icons of a specific commercial product, and only when certain.
+#   models        Model names or numbers the icon depicts, only when certain.
+#   icons         The SVG file name in svg/ (without ".svg"), as a one-item list.
+#   setup_designer_ids
+#                 Ids of the components in the Aerosol Setup Designer (its
+#                 components.js, or a generic part such as cpc) that show this
+#                 record's icon. An id belongs to one record at most. A
+#                 component that is not listed falls back to the icon its entry
+#                 in components.js names. Not shown or searched in the gallery.
+#
+# Every field except `icons` and `setup_designer_ids` is searchable in the gallery (docs/index.html),
+# so new fields can be added without code changes.
+# Records are sorted by their icon name.
+
+- name: Aerodynamic aerosol classifier
+  aliases: [AAC]
+  category: Classifier
+  manufacturer: Cambustion
+  icons: [aac]
+  setup_designer_ids: [aac]
+
+# Discontinued; succeeded by the AE33.
+- name: Aethalometer (AE31)
+  aliases: [AE31, black carbon monitor]
+  category: Absorption / black carbon
+  manufacturer: Magee Scientific
+  models: [AE31]
+  icons: [ae31]
+  setup_designer_ids: [ae31]
+
+- name: Aethalometer (AE33)
+  aliases: [AE33, black carbon monitor]
+  category: Absorption / black carbon
+  manufacturer: Magee Scientific
+  models: [AE33]
+  icons: [ae33]
+  setup_designer_ids: [aeth, ae33]
+
+- name: Aethalometer (AE36)
+  aliases: [AE36, AE36s, black carbon monitor]
+  category: Absorption / black carbon
+  manufacturer: Magee Scientific
+  models: [AE36]
+  icons: [ae36]
+  setup_designer_ids: [ae36, ae36s]
+
+- name: Micro-aethalometer (AE51)
+  aliases: [microAeth, aethalometer]
+  category: Absorption / black carbon
+  manufacturer: AethLabs
+  models: [AE51]
+  icons: [ae51]
+  setup_designer_ids: [ae51]
+
+- name: Aerosol generator
+  aliases: [ATM]
+  category: Source
+  manufacturer: Topas
+  models: [ATM 230, ATM 231]
+  icons: [aerosol-generator]
+
+- name: Micro-aethalometer (AL30)
+  aliases: [microAeth, aethalometer]
+  category: Absorption / black carbon
+  manufacturer: AethLabs
+  models: [AL30]
+  icons: [al30]
+
+- name: Aerosol mass spectrometer
+  aliases: [AMS, Aerodyne AMS]
+  category: Composition
+  manufacturer: Aerodyne Research
+  icons: [ams]
+  setup_designer_ids: [ams]
+
+- name: PM mass monitor (T640x)
+  aliases: [T640x, T640, API T640x, PM2.5, PM10, particulate matter monitor]
+  category: Mass concentration
+  manufacturer: Teledyne API
+  models: [T640x]
+  icons: [api-t640x]
+  setup_designer_ids: [t640]
+
+- name: Aerosol particle mass analyzer
+  aliases: [APM]
+  category: Classifier
+  manufacturer: Kanomax
+  icons: [apm]
+
+- name: Aerodynamic particle sizer
+  aliases: [APS]
+  category: Size distribution
+  manufacturer: TSI
+  models: ['3321']
+  icons: [aps]
+  setup_designer_ids: [aps, tsi3321]
+
+- name: Cavity attenuated phase shift monitor
+  aliases: [CAPS, CAPS PMSSA, CAPS NO2]
+  category: Absorption / black carbon
+  manufacturer: Aerodyne Research
+  icons: [caps]
+  setup_designer_ids: [capsssa, capsno2]
+
+- name: Cloud condensation nuclei counter (CCN-100)
+  aliases: [CCN, CCNC, CCN counter]
+  category: Number concentration
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [CCN-100]
+  icons: [ccn-100]
+  setup_designer_ids: [ccn100]
+
+- name: CO₂ analyzer
+  aliases: [CO2 analyzer, carbon dioxide analyzer]
+  category: Gas analyzer
+  icons: [co2-analyzer]
+
+- name: A30 condensation particle counter
+  aliases: [A30, Airmodus A30, CPC, condensation nucleus counter]
+  category: Number concentration
+  manufacturer: Airmodus (now Envea)
+  models: [A30]
+  icons: [cpc--a30]
+
+- name: MAGIC condensation particle counter
+  aliases: [MAGIC, CPC, water-based CPC]
+  category: Number concentration
+  manufacturer: Aerosol Dynamics
+  icons: [cpc--magic]
+  setup_designer_ids: [magic210]
+
+- name: Mixing condensation particle counter
+  aliases: [MCPC, CPC, mixing CPC]
+  category: Number concentration
+  manufacturer: Brechtel
+  icons: [cpc--mcpc]
+  setup_designer_ids: [mcpc1720]
+
+- name: openCPC condensation particle counter
+  aliases: [openCPC, open CPC, CPC]
+  category: Number concentration
+  manufacturer: OpenAeros
+  icons: [cpc--open]
+
+- name: Condensation particle counter
+  aliases: [CPC, condensation nucleus counter, CNC]
+  category: Number concentration
+  manufacturer: TSI
+  icons: [cpc-1]
+  setup_designer_ids: [cpc, tsi3750, tsi3752, tsi3756, tsi3772, tsi3775, tsi3776, tsi3789, tsi3783, tsi3010, tsi3025a, tsi3787, tsi3788, tsi3790a]
+
+- name: Condensation particle counter
+  aliases: [CPC, condensation nucleus counter, CNC]
+  category: Number concentration
+  manufacturer: TSI
+  icons: [cpc-2]
+
+- name: Centrifugal particle mass analyzer
+  aliases: [CPMA]
+  category: Classifier
+  manufacturer: Cambustion
+  icons: [cpma]
+  setup_designer_ids: [cpma]
+
+- name: Catalytic stripper (03-015)
+  aliases: [CS]
+  category: Conditioner
+  manufacturer: Catalytic Instruments
+  icons: [cs--03-015]
+
+- name: Catalytic stripper (10-15)
+  aliases: [CS]
+  category: Conditioner
+  manufacturer: Catalytic Instruments
+  icons: [cs--10-15]
+  setup_designer_ids: [catstripper]
+
+- name: Catalytic stripper (CCS004)
+  aliases: [CS]
+  category: Conditioner
+  manufacturer: Catalytic Instruments
+  icons: [cs--ccs004]
+
+- name: Cyclone
+  category: Classifier
+  icons: [cyclone-1]
+  setup_designer_ids: [cyclone, pm1cyclone]
+
+- name: Cyclone
+  category: Classifier
+  icons: [cyclone-2]
+
+- name: DI-1000 diluter
+  category: Diluter
+  manufacturer: Dekati
+  models: [DI-1000]
+  icons: [di-1000]
+
+- name: DIL 550 dilution system
+  aliases: [DIL 550, diluter, dilution system]
+  category: Diluter
+  manufacturer: Topas
+  models: [DIL 550]
+  icons: [dil-550]
+  setup_designer_ids: [dil550]
+
+- name: Classifier column
+  aliases: [DMA]
+  category: Classifier
+  icons: [dma--column]
+
+- name: Nano differential mobility analyzer with neutralizer
+  aliases: [nanoDMA, DMA]
+  category: Classifier
+  manufacturer: TSI
+  models: ['3085']
+  icons: [dma--nano]
+  setup_designer_ids: [tsi3085a, tsi3086]
+
+- name: Differential mobility analyzer with neutralizer
+  aliases: [DMA]
+  category: Classifier
+  icons: [dma--neutralizer]
+
+- name: Differential mobility analyzer
+  aliases: [DMA, SMPS]
+  category: Classifier
+  manufacturer: TSI
+  icons: [dma-1]
+  setup_designer_ids: [dma, tsi3081a]
+
+- name: Differential mobility analyzer
+  aliases: [DMA, SMPS]
+  category: Classifier
+  manufacturer: TSI
+  icons: [dma-2]
+
+- name: Exhaust particulate analyser (DMS500)
+  aliases: [DMS500, DMS, differential mobility spectrometer, fast particle analyser]
+  category: Size distribution
+  manufacturer: Cambustion
+  models: [DMS500]
+  icons: [dms-500]
+  setup_designer_ids: [dms500]
+
+- name: Oxidation flow reactor (DOFR)
+  aliases: [DOFR, OFR, Dekati oxidation flow reactor, secondary aerosol, SOA]
+  category: Conditioner
+  manufacturer: Dekati
+  models: [DOFR]
+  icons: [dofr]
+  setup_designer_ids: [dofr]
+
+- name: DustTrak
+  aliases: [DustTrak DRX]
+  category: Mass concentration
+  manufacturer: TSI
+  models: ['8533']
+  icons: [drx]
+  setup_designer_ids: [tsi8533]
+
+- name: DustTrak (handheld)
+  aliases: [DustTrak DRX]
+  category: Mass concentration
+  manufacturer: TSI
+  models: ['8534']
+  icons: [drx--handheld]
+
+- name: Dryer
+  aliases: [diffusion dryer]
+  category: Conditioner
+  icons: [dryer-1]
+
+- name: Dryer
+  aliases: [nafion dryer]
+  category: Conditioner
+  icons: [dryer-2]
+  setup_designer_ids: [nafion]
+
+- name: Dryer
+  aliases: [silica dryer]
+  category: Conditioner
+  icons: [dryer-3]
+  setup_designer_ids: [silicadryer]
+
+- name: eDiluter
+  category: Diluter
+  manufacturer: Dekati
+  icons: [e-diluter]
+  setup_designer_ids: [ediluter]
+
+- name: Electrical aerosol spectrometer
+  aliases: [EAS]
+  category: Size distribution
+  manufacturer: Airel
+  icons: [electrical-aerosol-spectrometer]
+
+- name: Electrospray aerosol generator
+  aliases: [EAG, electrospray]
+  category: Source
+  manufacturer: TSI
+  models: ['3480']
+  icons: [electrospray]
+
+- name: Electrical low pressure impactor
+  aliases: [ELPI]
+  category: Size distribution
+  manufacturer: Dekati
+  icons: [elpi]
+  setup_designer_ids: [elpi, elpiplus, hrelpiplus]
+
+- name: Engine
+  category: Source
+  icons: [engine]
+
+- name: Electrostatic aerosol precipitator
+  aliases: [ESP, electrostatic precipitator]
+  category: Sampler
+  manufacturer: Cambustion
+  icons: [esp]
+
+- name: ESPnano electrostatic precipitator
+  aliases: [ESPnano, ESP]
+  category: Sampler
+  icons: [esp-nano]
+
+- name: Faraday cup aerosol electrometer
+  aliases: [FCAE, aerosol electrometer, charge density]
+  category: Charge
+  manufacturer: TSI
+  icons: [fcae]
+  setup_designer_ids: [tsi3068b]
+
+- name: Filter holder
+  category: Sampler
+  icons: [filter-holder-1]
+
+- name: Filter holder
+  category: Sampler
+  icons: [filter-holder-2]
+
+- name: Filter holder
+  category: Sampler
+  icons: [filter-holder-3]
+
+- name: Fluidized bed aerosol generator
+  category: Source
+  manufacturer: TSI
+  icons: [fluidized-bed-generator]
+
+- name: Fast mobility particle sizer
+  aliases: [FMPS]
+  category: Size distribution
+  manufacturer: TSI
+  models: ['3091']
+  icons: [fmps]
+  setup_designer_ids: [tsi3091]
+
+- name: Gas cylinder
+  category: Flow
+  icons: [gas-cylinder]
+
+- name: Gas turbine
+  category: Source
+  icons: [gas-turbine]
+
+- name: HEPA filter
+  aliases: [HEPA]
+  category: Flow
+  icons: [hepa-1]
+
+- name: HEPA filter
+  aliases: [HEPA]
+  category: Flow
+  icons: [hepa-2]
+
+- name: Impactor
+  category: Classifier
+  icons: [impactor]
+  setup_designer_ids: [dekatipm10, impactor]
+
+- name: LAP aerosol spectrometer
+  aliases: [LAP]
+  category: Size distribution
+  manufacturer: Topas
+  icons: [lap]
+
+- name: Laser-induced incandescence (LII 300)
+  aliases: [LII]
+  category: Absorption / black carbon
+  manufacturer: Artium Technologies
+  models: [LII 300]
+  icons: [lii-300]
+  setup_designer_ids: [lii300]
+
+- name: Micro-aethalometer (MA200)
+  aliases: [microAeth, aethalometer]
+  category: Absorption / black carbon
+  manufacturer: AethLabs
+  models: [MA200]
+  icons: [ma200]
+  setup_designer_ids: [ma200]
+
+- name: Micro-aethalometer (MA300)
+  aliases: [microAeth, aethalometer]
+  category: Absorption / black carbon
+  manufacturer: AethLabs
+  models: [MA300]
+  icons: [ma300]
+  setup_designer_ids: [ma300]
+
+- name: Mass flow controller
+  aliases: [MFC]
+  category: Flow
+  icons: [mfc]
+  setup_designer_ids: [mfc]
+
+- name: miniCAST soot generator
+  aliases: [CAST, soot generator]
+  category: Source
+  manufacturer: Jing
+  icons: [minicast]
+
+- name: miniCAST 5200 soot generator
+  aliases: [CAST, soot generator]
+  category: Source
+  manufacturer: Jing
+  models: ['5200']
+  icons: [minicast--5200]
+
+- name: miniCAST 5203 soot generator
+  aliases: [CAST, soot generator]
+  category: Source
+  manufacturer: Jing
+  models: ['5203']
+  icons: [minicast--5203]
+
+- name: miniCAST BC soot generator
+  aliases: [CAST, soot generator]
+  category: Source
+  manufacturer: Jing
+  models: [miniCAST BC]
+  icons: [minicast--bc]
+
+- name: miniCAST soot generator
+  aliases: [CAST, soot generator]
+  category: Source
+  manufacturer: Jing
+  icons: [minicast--d]
+
+- name: Miniature inverted soot generator
+  aliases: [MISG, soot generator]
+  category: Source
+  manufacturer: Argonaut Scientific
+  icons: [misg]
+
+- name: Liquid fuel burner
+  aliases: [MISG, soot generator]
+  category: Source
+  manufacturer: Argonaut Scientific
+  icons: [misg--liquid]
+
+- name: Mobility separator electrometer
+  aliases: [mobility separator]
+  category: Size distribution
+  manufacturer: Cambustion
+  icons: [mobility-separator]
+
+- name: Micro-orifice uniform deposit impactor
+  aliases: [MOUDI, cascade impactor]
+  category: Sampler
+  manufacturer: MSP (now TSI)
+  icons: [moudi]
+  setup_designer_ids: [moudi110]
+
+- name: Micro soot sensor
+  aliases: [MSS]
+  category: Absorption / black carbon
+  manufacturer: AVL
+  icons: [mss]
+  setup_designer_ids: [mss483]
+
+- name: Nano MOUDI II impactor
+  aliases: [Nano MOUDI, MOUDI, cascade impactor, rotating impactor]
+  category: Sampler
+  manufacturer: MSP (now TSI)
+  models: [125R]
+  icons: [nanomoudi]
+  setup_designer_ids: [nanomoudi]
+
+# Roughly modelled on the Topas ATM 226.
+- name: Nebulizer
+  aliases: [atomizer, ATM]
+  category: Source
+  manufacturer: Topas
+  models: [ATM 226]
+  icons: [nebulizer-1]
+
+# Roughly modelled on the TSI 3076.
+- name: Nebulizer
+  aliases: [atomizer, constant output atomizer]
+  category: Source
+  manufacturer: TSI
+  models: ['3076']
+  icons: [nebulizer-2]
+
+- name: Nebulizer
+  aliases: [atomizer]
+  category: Source
+  icons: [nebulizer-3]
+
+- name: Nephelometer (Aurora 3000)
+  aliases: [nephelometer, Aurora, integrating nephelometer, light scattering]
+  category: Integrating nephelometer / scattering
+  manufacturer: Ecotech
+  models: [Aurora 3000]
+  icons: [neph--aurora3000]
+  setup_designer_ids: [aurora3000]
+
+- name: Aerosol charge conditioner (ACC-EL2)
+  aliases: [ACC, ACC-EL2, neutralizer, charge conditioner, bipolar charger]
+  category: Conditioner
+  manufacturer: Atmose
+  models: [ACC-EL2]
+  icons: [neutralizer--acc-el2]
+
+- name: Neutralizer
+  aliases: [charge conditioner, bipolar charger, aerosol neutralizer]
+  category: Conditioner
+  icons: [neutralizer-1]
+  setup_designer_ids: [neutralizer]
+
+- name: Neutralizer
+  aliases: [charge conditioner, bipolar charger, aerosol neutralizer]
+  category: Conditioner
+  icons: [neutralizer-2]
+
+- name: Optical particle counter (handheld)
+  aliases: [OPC]
+  category: Size distribution
+  icons: [opc--handheld]
+
+- name: Optical particle counter (OPC-N3)
+  aliases: [OPC, low-cost sensor, particle sensor]
+  category: Size distribution
+  manufacturer: Alphasense
+  models: [OPC-N3]
+  icons: [opc-n3]
+  setup_designer_ids: [opcn3]
+
+- name: Optical particle sizer
+  aliases: [OPS]
+  category: Size distribution
+  manufacturer: TSI
+  models: ['3330']
+  icons: [ops]
+  setup_designer_ids: [opc, tsi3330]
+
+- name: Organic coating unit / humidifier
+  category: Conditioner
+  icons: [organic-coating-unit]
+
+- name: Photoacoustic aerosol absorption spectrometer (PAAS-4λ)
+  aliases: [PAAS]
+  category: Absorption / black carbon
+  manufacturer: Schnaitec
+  models: [PAAS-4λ]
+  icons: [paas]
+
+- name: Partector
+  category: Number concentration
+  manufacturer: naneos
+  icons: [partector]
+  setup_designer_ids: [partector, partector2]
+
+- name: Partector TEM
+  category: Sampler
+  manufacturer: naneos
+  icons: [partector--tem]
+
+- name: Particle sintering device (S8000)
+  category: Conditioner
+  manufacturer: Catalytic Instruments
+  models: [S8000]
+  icons: [particle-sintering]
+
+- name: Photoacoustic extinctiometer
+  aliases: [PAX]
+  category: Absorption / black carbon
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  icons: [pax]
+  setup_designer_ids: [pax]
+
+- name: Portable ice nucleation experiment
+  aliases: [PINE]
+  category: Ice nucleation
+  manufacturer: Bilfinger Noell
+  icons: [pine]
+
+- name: PMS1003 particulate matter sensor
+  aliases: [PMS1003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS1003]
+  icons: [pms1003]
+
+- name: PMS5003 particulate matter sensor
+  aliases: [PMS5003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS5003]
+  icons: [pms5003]
+  setup_designer_ids: [pms5003]
+
+- name: PMS6003 particulate matter sensor
+  aliases: [PMS6003, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Plantower
+  models: [PMS6003]
+  icons: [pms6003]
+
+- name: PSMPS nano mobility particle size spectrometer
+  aliases: [PSMPS, SMPS, MPSS]
+  category: Size distribution
+  manufacturer: GRIMM
+  models: [PSMPS]
+  icons: [psmps]
+
+- name: Photothermal aerosol absorption monitor (PTAAM-2λ)
+  aliases: [PTAAM]
+  category: Absorption / black carbon
+  manufacturer: Haze Instruments
+  models: [PTAAM-2λ]
+  icons: [ptaam]
+
+- name: Syringe pump
+  category: Flow
+  icons: [pump--syringe]
+
+- name: Pump
+  category: Flow
+  icons: [pump-1]
+
+- name: Pump
+  category: Flow
+  icons: [pump-2]
+
+- name: Pump
+  category: Flow
+  icons: [pump-3]
+
+- name: Rotating disk diluter
+  category: Diluter
+  icons: [rotating-disk-diluter-1]
+  setup_designer_ids: [rotdisk]
+
+# Discontinued.
+- name: Rotating disk thermodiluter
+  aliases: [rotating disk diluter, thermodiluter, thermal conditioner]
+  category: Diluter
+  manufacturer: TSI
+  models: [379020A]
+  icons: [rotating-disk-diluter-2]
+
+- name: Semi-continuous OC-EC field analyzer
+  aliases: [OC/EC analyzer, EC/OC analyzer, OCEC, Sunset analyzer, organic carbon, elemental carbon]
+  category: Absorption / black carbon
+  manufacturer: Sunset Laboratory
+  models: [Model 4]
+  icons: [semicontinuous-ec-oc]
+  setup_designer_ids: [sunsetocec]
+
+- name: Six-jet atomizer
+  aliases: [atomizer]
+  category: Source
+  manufacturer: TSI
+  models: ['9306']
+  icons: [six-jet-atomizer]
+
+- name: Smoke meter
+  category: Absorption / black carbon
+  manufacturer: AVL
+  icons: [smoke-meter]
+
+- name: Opacimeter
+  category: Absorption / black carbon
+  manufacturer: AVL
+  icons: [smoke-meter--opacimeter]
+
+- name: Scanning mobility particle sizer
+  aliases: [SMPS, mobility particle size spectrometer, MPSS]
+  category: Size distribution
+  manufacturer: TSI
+  icons: [smps]
+  setup_designer_ids: [smps, tsi3938]
+
+- name: Single particle soot photometer
+  aliases: [SP2]
+  category: Absorption / black carbon
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  icons: [sp2]
+  setup_designer_ids: [sp2]
+
+- name: Single particle soot photometer (SP2-XR)
+  aliases: [SP2]
+  category: Absorption / black carbon
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [SP2-XR]
+  icons: [sp2--xr]
+
+- name: Spark ablation generator
+  aliases: [spark discharge generator, DNP]
+  category: Source
+  manufacturer: Palas
+  models: [DNP digital 3000]
+  icons: [spark-ablation-generator]
+
+- name: Standard particle generator
+  aliases: [silver particle generator, SPG]
+  category: Source
+  manufacturer: Catalytic Instruments
+  icons: [spg]
+
+- name: Spider MAGIC particle mobility spectrometer
+  aliases: [Spider MAGIC, Spider, MAGIC, radial DMA, water-based CPC, SMPS, mobility spectrometer]
+  category: Size distribution
+  manufacturer: Aerosol Dynamics
+  models: ['810']
+  icons: [spider-magic]
+  setup_designer_ids: [spidermagic]
+
+- name: SPS30 particulate matter sensor
+  aliases: [SPS30, low-cost sensor, PM sensor, PM2.5, OPC]
+  category: Mass concentration
+  manufacturer: Sensirion
+  models: [SPS30]
+  icons: [sps30]
+  setup_designer_ids: [sps30]
+
+- name: Static mixer
+  category: Flow
+  icons: [static-mixer-1]
+
+- name: Static mixer
+  category: Flow
+  icons: [static-mixer-2]
+  setup_designer_ids: [mixer]
+
+- name: Tapered element oscillating microbalance
+  aliases: [TEOM]
+  category: Mass concentration
+  manufacturer: Thermo Fisher Scientific
+  icons: [teom]
+  setup_designer_ids: [teom1405]
+
+- name: Thermophoretic electron microscopy sampler
+  aliases: [thermophoretic sampler]
+  category: Sampler
+  icons: [thermophoretic-sampler]
+
+- name: Tube furnace
+  category: Conditioner
+  icons: [tube-furnace-1]
+
+- name: Tube furnace
+  category: Conditioner
+  icons: [tube-furnace-2]
+
+- name: Tube furnace
+  category: Conditioner
+  icons: [tube-furnace-3]
+
+- name: Unipolar diffusion aerosol charger
+  aliases: [UDAC, charge conditioner]
+  category: Conditioner
+  manufacturer: Cambustion
+  icons: [udac]
+
+- name: Ultra high sensitivity aerosol spectrometer
+  aliases: [UHSAS, optical particle counter, OPC]
+  category: Size distribution
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [UHSAS]
+  icons: [uhsas]
+  setup_designer_ids: [uhsas]
+
+- name: Vocus PTR-TOF mass spectrometer
+  aliases: [Vocus, PTR-TOF, PTR-MS]
+  category: Gas analyzer
+  manufacturer: Tofwerk
+  icons: [vocus]
+  setup_designer_ids: [vocus]
+
+# Sister instrument to the WIBS-5, but not the same instrument.
+- name: Wideband integrated bioaerosol sensor (WIBS-NEO)
+  aliases: [WIBS, WIBS-NEO, bioaerosol sensor, UV-LIF, fluorescence]
+  category: Composition
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [WIBS-NEO]
+  icons: [wibs-neo]
+  setup_designer_ids: [wibsneo]
