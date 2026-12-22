@@ -24,8 +24,8 @@
         <span class="count" id="count"></span>
       </h1>
       <div class="tools">
-        <label class="size">Size
-          <input type="range" id="size" min="48" max="128" value="96" aria-label="Icon size">
+        <label class="size" id="sizeLabel" title="Icon size: 82 px">Size
+          <input type="range" id="size" min="48" max="128" value="82" aria-label="Icon size" aria-valuetext="82 pixels">
         </label>
         <label class="size tone" title="Accent colors: pastel (left) to vibrant (right)">Tone
           <input type="range" id="tone" min="-100" max="100" value="0" aria-label="Accent tone, pastel to vibrant">
@@ -400,7 +400,11 @@ document.addEventListener('keydown', e => {
 /* ---------- appearance ---------- */
 const root = document.documentElement;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function setSize(v) { root.style.setProperty('--size', v + 'px'); $('size').value = v; store.set('ig-size', v); }
+function setSize(v) {
+  root.style.setProperty('--size', v + 'px'); $('size').value = v; store.set('ig-size', v);
+  $('sizeLabel').title = `Icon size: ${v} px`;              // hover text shows the current size
+  $('size').setAttribute('aria-valuetext', `${v} pixels`);   // and screen readers announce it
+}
 $('size').oninput = e => setSize(e.target.value);
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches;

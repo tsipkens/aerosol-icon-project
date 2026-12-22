@@ -21,7 +21,7 @@
   --tile-hover: #EAF0FD;
   --tile-sel: #E3ECFF;
   --tile-ink: #0B1220;
-  --size: 96px;
+  --size: 82px;
   --stroke: 1.25pt;   /* line weight for every outline and rule on the page */
   --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
