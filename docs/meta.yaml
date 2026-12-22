@@ -139,7 +139,7 @@
   category: Number concentration
   manufacturer: Aerosol Dynamics
   icons: [cpc--magic]
-  setup_designer_ids: [magic210, spidermagic]
+  setup_designer_ids: [magic210]
 
 - name: Mixing condensation particle counter
   aliases: [MCPC, CPC, mixing CPC]
@@ -254,6 +254,14 @@
   models: [DMS500]
   icons: [dms-500]
   setup_designer_ids: [dms500]
+
+- name: Oxidation flow reactor (DOFR)
+  aliases: [DOFR, OFR, Dekati oxidation flow reactor, secondary aerosol, SOA]
+  category: Conditioner
+  manufacturer: Dekati
+  models: [DOFR]
+  icons: [dofr]
+  setup_designer_ids: [dofr]
 
 - name: DustTrak
   aliases: [DustTrak DRX]
@@ -484,6 +492,14 @@
   icons: [mss]
   setup_designer_ids: [mss483]
 
+- name: Nano MOUDI II impactor
+  aliases: [Nano MOUDI, MOUDI, cascade impactor, rotating impactor]
+  category: Sampler
+  manufacturer: MSP (now TSI)
+  models: [125R]
+  icons: [nanomoudi]
+  setup_designer_ids: [nanomoudi]
+
 # Roughly modelled on the Topas ATM 226.
 - name: Nebulizer
   aliases: [atomizer, ATM]
@@ -512,6 +528,13 @@
   models: [Aurora 3000]
   icons: [neph--aurora3000]
   setup_designer_ids: [aurora3000]
+
+- name: Aerosol charge conditioner (ACC-EL2)
+  aliases: [ACC, ACC-EL2, neutralizer, charge conditioner, bipolar charger]
+  category: Conditioner
+  manufacturer: Atmose
+  models: [ACC-EL2]
+  icons: [neutralizer--acc-el2]
 
 - name: Neutralizer
   aliases: [charge conditioner, bipolar charger, aerosol neutralizer]
@@ -548,12 +571,6 @@
 - name: Organic coating unit / humidifier
   category: Conditioner
   icons: [organic-coating-unit]
-
-- name: Oxidation flow reactor
-  aliases: [OFR]
-  category: Conditioner
-  icons: [oxidation-flow-reactor]
-  setup_designer_ids: [dofr]
 
 - name: Photoacoustic aerosol absorption spectrometer (PAAS-4λ)
   aliases: [PAAS]
@@ -716,6 +733,14 @@
   manufacturer: Catalytic Instruments
   icons: [spg]
 
+- name: Spider MAGIC particle mobility spectrometer
+  aliases: [Spider MAGIC, Spider, MAGIC, radial DMA, water-based CPC, SMPS, mobility spectrometer]
+  category: Size distribution
+  manufacturer: Aerosol Dynamics
+  models: ['810']
+  icons: [spider-magic]
+  setup_designer_ids: [spidermagic]
+
 - name: SPS30 particulate matter sensor
   aliases: [SPS30, low-cost sensor, PM sensor, PM2.5, OPC]
   category: Mass concentration
@@ -762,6 +787,14 @@
   category: Conditioner
   manufacturer: Cambustion
   icons: [udac]
+
+- name: Ultra high sensitivity aerosol spectrometer
+  aliases: [UHSAS, optical particle counter, OPC]
+  category: Size distribution
+  manufacturer: Droplet Measurement Technologies (now Envea)
+  models: [UHSAS]
+  icons: [uhsas]
+  setup_designer_ids: [uhsas]
 
 - name: Vocus PTR-TOF mass spectrometer
   aliases: [Vocus, PTR-TOF, PTR-MS]
